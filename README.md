@@ -36,3 +36,10 @@ git worktree add --detach ../zoomcharts-powerbi-baseline baseline-2026-11-26
 The new worktree contains the captured source. To roll back a pushed improvement
 on the development branch, use `git revert <commit>` and push the new commit.
 Reinstall the selected tested skill version when an installed rollback is needed.
+
+## Maintainer investigations
+
+Unverified explanations and proposed reproductions are kept in
+[maintenance/unverified-findings.md](maintenance/unverified-findings.md). This
+repository-only directory is excluded from the installed skill. Validated
+findings belong in the relevant visual guide or troubleshooting procedure.

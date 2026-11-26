@@ -46,7 +46,7 @@ When interaction testing is authorized, change representative slicers, native fi
 
 Compare equivalent title, axis, category, value and legend roles across every chart and affected page, including native visuals. Resolve apparent size, weight and contrast from actual rendering, accounting for px/pt, responsiveness and customized overrides. Matching numeric settings is insufficient. Do not fix a Timeline in isolation while leaving its legends or neighboring charts inconsistent.
 
-Compare neighboring charts as a pair before accepting either one. At normal whole-page size, compare titles, axis titles, tick/category labels, values, legends and toolbar text role by role. Check available room and relative prominence: a spacious Timeline with small text beside a Bubble with dominant axis text fails even when both are individually readable. Adjust the two charts toward the chosen hierarchy; do not automatically enlarge every chart to the largest text or reduce everything to the smallest. Preserve the product's font units and responsive behavior, convert pt/px intentionally, and verify the resulting apparent sizes. Record exact local increments in the experiment record rather than making a single report's +1 pt change a global preset.
+Compare neighboring charts as a pair before accepting either one. At normal whole-page size, compare titles, axis titles, tick/category labels, values, legends and toolbar text role by role. Check available room and relative prominence: a spacious Timeline with small text beside a Bubble with dominant axis text fails even when both are individually readable. Adjust the two charts toward the chosen hierarchy; do not automatically enlarge every chart to the largest text or reduce everything to the smallest. Preserve the product's font units and responsive behavior, convert pt/px intentionally, and verify the resulting apparent sizes. Record exact local increments in the report's working notes rather than making a single report's +1 pt change a global preset.
 
 Optional value labels must be readable or deliberately suppressed through supported settings. Dense Timeline values are a common candidate for selective labels or no value labels. Retain readable axes, series/category identity and individual-value access through tooltips or detail. Required labels need a readable treatment; suppressing them does not satisfy the requirement. Recheck value access when interaction is authorized; otherwise distinguish configured access from tested behavior.
 
@@ -62,7 +62,7 @@ This controls legend swatches, not analytical marks: employee cards stay cards a
 
 Resolve each product's exact native legend controls independently. A property on Combo Bar does not establish the same property on Graph or Scatter. Do not change node/series shapes merely to force a legend shape, invent properties, or replace native legends with static shapes. If the current version cannot express the required native marker shape, record the tested limitation and affected visuals, continue independent corrections, and leave that requirement unresolved unless the user accepts an alternative.
 
-Compare apparent marker size, filled area, contrast, spacing and shape at intended whole-page scale. Equivalent numeric marker sizes do not guarantee equivalent appearance. Hairline strokes, barely visible swatches or inconsistent circles/squares fail review even if text and color identities are correct. Check opening and relevant filtered states; enlargement is diagnostic evidence, not a readability pass. Use the [effective-formatting evidence rules](effective-formatting.md), including the unresolved Graph thin-marker hypothesis.
+Compare apparent marker size, filled area, contrast, spacing and shape at intended whole-page scale. Equivalent numeric marker sizes do not guarantee equivalent appearance. Hairline strokes, barely visible swatches or inconsistent circles/squares fail review even if text and color identities are correct. Check opening and relevant filtered states; enlargement is diagnostic evidence, not a readability pass. Use the [effective-formatting diagnosis](effective-formatting.md) to check the exact native controls and verify the rendered correction without assuming a cause.
 
 ## Acceptance checks
 
@@ -102,7 +102,7 @@ Do not infer live behavior from a root screenshot. Exercise relevant states only
 
 ## Compact controls and complete small-category review
 
-These checks supplement the existing density, control-scope, legend and typography rules. They apply to planning and saved renders at normal whole-page size; use representative authorized drill/filter states where relevant. Do not invent fixed panel dimensions, font sizes, category-count ceilings or universal palettes from one experiment.
+These checks supplement the existing density, control-scope, legend and typography rules. They apply to planning and saved renders at normal whole-page size; use representative authorized drill/filter states where relevant. Do not invent fixed panel dimensions, font sizes, category-count ceilings or universal palettes from one report.
 
 | Area | Acceptance condition | Design failure requiring correction within authorized scope |
 |---|---|---|
@@ -122,6 +122,6 @@ Apply the [organizational-chart design and acceptance guidance](../recipes/graph
 
 ## Compact native controls and summary cards
 
-Use a Desktop-generated minimal native page navigator as a baseline when valid authored formatting produces blank buttons. Preserve its identity, destinations, active state and host schema; add formatting incrementally with a saved-render check. Do not reuse experiment-specific visual IDs or freeze a host schema version as a universal template. A generated navigator that validates but renders blank is still failed.
+Use a Desktop-generated minimal native page navigator as a baseline when valid authored formatting produces blank buttons. Preserve its identity, destinations, active state and host schema; add formatting incrementally with a saved-render check. Do not reuse report-specific visual IDs or freeze a host schema version as a universal template. A generated navigator that validates but renders blank is still failed.
 
 When a multivalue native card ignores the intended grid or truncates labels, consider separate single-value cards arranged in the desired compact grid. Use actual label length and viewing scale to decide; do not impose four cards, fixed dimensions or one typography setting on unrelated reports. Preserve bookmark references/visibility intentionally and recheck totals, labels and whole-page balance.

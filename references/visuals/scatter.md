@@ -65,4 +65,8 @@ Axis titles must be subordinate to the chart title and proportionate to ticks, l
 
 ## Persisted legend colors
 
-If supported Legend Colors settings do not affect the rendered marks/native legend, follow the [Scatter persistence case and diagnostic procedure](../shared/effective-formatting.md#scatter-legend-color-persistence-case). Compare a setting saved through the native format pane with the current file, and inspect effective member selectors and cached state. The observed persistence case is version-scoped evidence, not permission to populate internal caches from a catalog or a universal cache-writing recipe. Verify every required member and representative filtered states after correction.
+### Diagnose legend colors that do not persist
+
+If declared Legend Colors settings do not change the rendered marks or native legend, edit one member through the supported native Legend Colors control, save, and compare the host-generated payload with the existing settings. Check query identity, member selectors, category/series overrides and persisted state before writing further overrides. Let the visual manage internal caches; do not synthesize `colors1.propertyCache` or populate it from a catalog. Preserve unknown state and verify matching member colors in both marks and legend, including relevant filtered/drilled states when authorized. Changing the theme to match the current legend order does not establish stable member-color identity.
+
+Version limit: this symptom was documented with Scatter Filter AppSource offer 1.8.312.0 and Power BI Desktop 2.160.1151.0. Cache-versus-selector precedence was not isolated and must not be assumed across releases. Apply the [effective-formatting diagnosis](../shared/effective-formatting.md) to the target version.

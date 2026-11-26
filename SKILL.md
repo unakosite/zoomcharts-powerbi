@@ -5,7 +5,7 @@ description: Build and edit Power BI reports with ZoomCharts visuals using PBIR/
 
 # ZoomCharts Power BI
 
-Use this skill with the installed Power BI report authoring workflow for PBIR/PBIP creation, validation and capture. Use the semantic-model authoring workflow for model or DAX changes. If those capabilities are unavailable, perform the supported file work and identify the exact missing capability. Follow current task permissions and local execution instructions; this skill grants no installation, publishing or Desktop interaction permission. Keep the Microsoft report and semantic-model plugin files unmodified; maintain ZoomCharts-specific guidance and experiment refinements in this separate skill.
+Use this skill with the installed Power BI report authoring workflow for PBIR/PBIP creation, validation and capture. Use the semantic-model authoring workflow for model or DAX changes. If those capabilities are unavailable, perform the supported file work and identify the exact missing capability. Follow current task permissions and local execution instructions; this skill grants no installation, publishing or Desktop interaction permission. Keep the Microsoft report and semantic-model plugin files unmodified; maintain ZoomCharts-specific guidance and technical refinements in this separate skill.
 
 ## Licensing and preview testing
 
@@ -55,11 +55,11 @@ If Desktop writes a schema version not yet available at Microsoft's public URL, 
 
 Apply the [report-wide legend marker contract](references/shared/layout-and-readability-review.md#report-wide-legend-marker-contract): use one marker shape across chart legends; if any chart uses nodes, default all chart legend markers to circles. Preserve analytical mark shapes and meaningful shape/size encodings, use native controls, and disclose unresolved product limitations. Hairline or indistinct swatches fail design review even when labels and colors are correct.
 
-When saved formatting does not match rendering, use [effective formatting diagnosis](references/shared/effective-formatting.md). Keep observations, tested corrections and hypotheses separate; do not promote an inferred cause into a product rule. For requested experiments, follow the [continuous timing and milestone protocol](references/shared/authoring.md#requested-experiment-logging), including later user feedback.
+When saved formatting does not match rendering, use [effective formatting diagnosis](references/shared/effective-formatting.md). Keep observations, tested corrections and hypotheses separate; do not promote an inferred cause into a product rule.
 
 ## Review every visual and the whole page
 
-Follow [legacy Power BI guidance compatibility](references/shared/authoring.md#compatibility-with-legacy-power-bi-guidance): current ZoomCharts defaults, product guides and the shared correction gate supersede legacy Run 1 pointers and mandatory acceptance-template instructions in the Power BI authoring skill. Do not require edits to that skill or treat missing legacy templates as blockers or defects. Detailed acceptance/audit records and user-maintained forms are optional unless explicitly requested; applicable review and corrections remain required.
+Follow the [review scope and chart-selection guidance](references/shared/authoring.md#review-scope-and-chart-selection). Detailed acceptance/audit records and user-maintained forms are optional unless explicitly requested; applicable review, correction of observed defects and disclosure of limitations remain required.
 
 Apply the [shared acceptance and correction gate](references/shared/authoring.md#design-and-formatting-correction-gate) to every visual and the whole page, including after corrections and when reusing styling across report pages. Keep structural, rendering, design and interaction outcomes separate; preserve warnings and authorized deferrals. Perform the applicable checks and correct observed defects without requiring the user to maintain a review form. Use concise report-specific notes when useful; detailed audit records are optional unless explicitly requested. Review supported optional features through [shared feature semantics](references/shared/feature-review.md), then apply the selected product's mechanisms.
 
