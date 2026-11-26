@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsDrillDownMapPro6AFEEB10499543F282BD06EF315D5EAA",
+  "query": {
+    "queryState": {
+      "latitude": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "latitude"
+              }
+            },
+            "queryRef": "ExampleModel.latitude"
+          }
+        ]
+      },
+      "longitude": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "longitude"
+              }
+            },
+            "queryRef": "ExampleModel.longitude"
+          }
+        ]
+      }
+    }
+  }
+}

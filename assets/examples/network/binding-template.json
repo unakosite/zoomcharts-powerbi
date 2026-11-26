@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsDrillDownNetworkProA2D748C23BD44BE2BB019402882BCA19",
+  "query": {
+    "queryState": {
+      "Nodes": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Nodes"
+              }
+            },
+            "queryRef": "ExampleModel.Nodes"
+          }
+        ]
+      },
+      "Size": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Size"
+              }
+            },
+            "queryRef": "ExampleModel.Size"
+          }
+        ]
+      }
+    }
+  }
+}

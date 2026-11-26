@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsAdvancedWaterfallE77E4ED357DC402ABA005987437CF900",
+  "query": {
+    "queryState": {
+      "Category": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Category"
+              }
+            },
+            "queryRef": "ExampleModel.Category"
+          }
+        ]
+      },
+      "Values1": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Values1"
+              }
+            },
+            "queryRef": "ExampleModel.Values1"
+          }
+        ]
+      }
+    }
+  }
+}

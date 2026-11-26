@@ -1,0 +1,368 @@
+{
+  "name": "combo-bar-standard",
+  "visualType": "ZoomChartsDrillDownComboBarProE77E4ED357DC402ABA005987437CF800",
+  "verifiedPackageVersion": "1.12.152.0",
+  "defaultsLayer": "skill-authoring-profile",
+  "status": "Declared base/profile properties and resolved styling scenarios are statically validated; actual rendering, inherited host effects and interactions still require report review.",
+  "objects": {
+    "toolbar": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "backBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "zoomOutBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "resetBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "logScale": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "properties": {
+          "displayMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'inline'"
+              }
+            }
+          },
+          "alignHorizontal": {
+            "expr": {
+              "Literal": {
+                "Value": "'left'"
+              }
+            }
+          },
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "properties": {
+          "fontSizeUnit": {
+            "expr": {
+              "Literal": {
+                "Value": "'pt'"
+              }
+            }
+          },
+          "responsiveFonts": {
+            "expr": {
+              "Literal": {
+                "Value": "'on'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "seriesDefault": [
+      {
+        "properties": {
+          "type": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          },
+          "valueLabelsEnabled": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "seriesValueLabelsDefault": [
+      {
+        "properties": {
+          "valueLabelPosition": {
+            "expr": {
+              "Literal": {
+                "Value": "'outsideTop'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "breadcrumb": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "side": {
+            "expr": {
+              "Literal": {
+                "Value": "'top'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "adaptation": {
+    "typography": "Preserve the encoded source font unit and responsive page sizing. Review apparent native/custom text at the intended viewing size. Change individual role sizes only for task requirements or demonstrated readability/balance defects.",
+    "colors": "Apply the authorized dimension/member palette through verified product selectors; inherited automatic colors are not evidence of compliance with a requested palette.",
+    "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
+    "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
+    "toolbar": "The bundled Combo Bar schema has no location key. Resolve supported placement/layout and verify plot/label clearance without copying the Combo property.",
+    "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
+    "series": "For requested stacks resolve the stacked profile, which supplies label/totals styling and bound-series stack assignments. Preserve ordinary automatic widths and base label placement otherwise. Requested mixed or percentage stacks require deliberate overrides and review.",
+    "stackContrast": "Inside stack labels default to white without a box. Reconcile their contrast with the actual series palette; use per-series label colors where light fills require dark text. Preserve bold outside totals."
+  },
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "typographyPolicy": {
+    "unit": "pt",
+    "responsiveFonts": "on",
+    "reason": "Preserve the product source new-setup unit and screen/page scaling; do not reinterpret inherited numeric font sizes in a different unit."
+  },
+  "conditionalProfiles": {
+    "legend": {
+      "objects": {
+        "legend": [
+          {
+            "properties": {
+              "show": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "displayMode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'inline'"
+                  }
+                }
+              },
+              "alignHorizontal": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'left'"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "stacked": {
+      "objects": {
+        "seriesDefault": [
+          {
+            "properties": {
+              "display": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'stacked'"
+                  }
+                }
+              },
+              "valueLabelsEnabled": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "totalValueLabelsEnabled": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "includeInStackedValue": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "seriesValueLabelsDefault": [
+          {
+            "properties": {
+              "valueLabelPosition": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'insideCenter'"
+                  }
+                }
+              },
+              "useStackedValue": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'false'"
+                  }
+                }
+              },
+              "backgroundColorOpacity": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
+              },
+              "fontColor": {
+                "solid": {
+                  "color": {
+                    "expr": {
+                      "Literal": {
+                        "Value": "'#FFFFFF'"
+                      }
+                    }
+                  }
+                }
+              },
+              "backgroundLineWidth": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "seriesTotalValueLabelsDefault": [
+          {
+            "properties": {
+              "valueLabelPosition": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'outsideTop'"
+                  }
+                }
+              },
+              "fontStyleBold": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "stacks": [
+          {
+            "properties": {
+              "mode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'normal'"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "boundSeriesProperties": {
+        "seriesDefault": {
+          "useDefaults{n}": false,
+          "customize{n}": true,
+          "type{n}": "columns",
+          "display{n}": "stacked",
+          "stack{n}": "s1",
+          "valueLabelsEnabled{n}": true,
+          "totalValueLabelsEnabled{n}": true,
+          "includeInStackedValue{n}": true
+        },
+        "seriesValueLabelsDefault": {
+          "useDefaults{n}": false
+        },
+        "seriesTotalValueLabelsDefault": {
+          "useDefaults{n}": false
+        }
+      },
+      "notes": "Additive stack styling. Center column/bar segment labels; Line retains line-value placement. Keep ordinary base labels unchanged when no stack is requested. Verify inherited/generated series, small-label suppression and one total per stack in the report."
+    }
+  },
+  "legendPolicy": {
+    "autoShowRoles": [
+      "Legend"
+    ],
+    "comparableSeriesRoles": [
+      "Values1",
+      "Values2",
+      "Values3",
+      "Values4",
+      "Values5",
+      "Values6",
+      "Values7",
+      "Values8",
+      "Values9",
+      "Values10",
+      "Values11",
+      "Values12",
+      "Values13",
+      "Values14",
+      "Values15",
+      "Values16",
+      "Values17",
+      "Values18",
+      "Values19",
+      "Values20",
+      "Values21",
+      "Values22",
+      "Values23",
+      "Values24",
+      "Values25"
+    ],
+    "explicitDecisionRequired": false,
+    "reason": "Show an identifying legend for a categorical encoding or multiple comparable series; hide redundant legends. Manual group/series styling needs an explicit show/hide decision."
+  }
+}

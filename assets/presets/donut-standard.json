@@ -1,0 +1,421 @@
+{
+  "name": "donut-standard",
+  "visualType": "ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500",
+  "verifiedPackageVersion": "1.12.101.0",
+  "defaultsLayer": "skill-authoring-profile",
+  "status": "Declared base/profile properties and resolved styling scenarios are statically validated; actual rendering, inherited host effects and interactions still require report review.",
+  "objects": {
+    "toolbar": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "backBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "zoomOutBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "resetBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "location": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "properties": {
+          "displayMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'inline'"
+              }
+            }
+          },
+          "alignHorizontal": {
+            "expr": {
+              "Literal": {
+                "Value": "'left'"
+              }
+            }
+          },
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "properties": {
+          "fontSizeUnit": {
+            "expr": {
+              "Literal": {
+                "Value": "'pt'"
+              }
+            }
+          },
+          "responsiveFonts": {
+            "expr": {
+              "Literal": {
+                "Value": "'on'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "donut": [
+      {
+        "properties": {
+          "innerRadius": {
+            "expr": {
+              "Literal": {
+                "Value": "50L"
+              }
+            }
+          },
+          "dataSorting": {
+            "expr": {
+              "Literal": {
+                "Value": "'descending'"
+              }
+            }
+          },
+          "radius": {
+            "expr": {
+              "Literal": {
+                "Value": "85L"
+              }
+            }
+          },
+          "dataSortingBy": {
+            "expr": {
+              "Literal": {
+                "Value": "'value'"
+              }
+            }
+          },
+          "others": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "maxSlicesVisible": {
+            "expr": {
+              "Literal": {
+                "Value": "5L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "fillSettings": [
+      {
+        "properties": {
+          "gradient": {
+            "expr": {
+              "Literal": {
+                "Value": "'solid'"
+              }
+            }
+          },
+          "opacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "labels": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "mode": {
+            "expr": {
+              "Literal": {
+                "Value": "'name+value+perc'"
+              }
+            }
+          },
+          "ensureBackwardsCompatibility": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "enableDataNameLabel": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "enableValueLabel": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "enablePercentLabel": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "dataNameLabelPlacement": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          },
+          "valueLabelPlacement": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          },
+          "percentLabelPlacement": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          },
+          "enableMultiLineLabels": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "dataNameLabelLine": {
+            "expr": {
+              "Literal": {
+                "Value": "'1'"
+              }
+            }
+          },
+          "valueLabelLine": {
+            "expr": {
+              "Literal": {
+                "Value": "'2'"
+              }
+            }
+          },
+          "percentLabelLine": {
+            "expr": {
+              "Literal": {
+                "Value": "'2'"
+              }
+            }
+          },
+          "valueLabelOrder": {
+            "expr": {
+              "Literal": {
+                "Value": "'1'"
+              }
+            }
+          },
+          "percentLabelOrder": {
+            "expr": {
+              "Literal": {
+                "Value": "'2'"
+              }
+            }
+          },
+          "connectorType": {
+            "expr": {
+              "Literal": {
+                "Value": "'strictAngled'"
+              }
+            }
+          },
+          "dataNameLabelCustomizeFont": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "dataNameLabelFontStyleBold": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "fontStyleOutsideBold": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "dataNameLabelCustomizeBackground": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "dataNameLabelBackgroundColorMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'dynamic'"
+              }
+            }
+          },
+          "dataNameLabelBackgroundOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "40L"
+              }
+            }
+          },
+          "decimals": {
+            "expr": {
+              "Literal": {
+                "Value": "'auto'"
+              }
+            }
+          },
+          "displayUnits": {
+            "expr": {
+              "Literal": {
+                "Value": "'auto'"
+              }
+            }
+          },
+          "decimalsPercentage": {
+            "expr": {
+              "Literal": {
+                "Value": "'2'"
+              }
+            }
+          },
+          "placementMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'wrap'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "breadcrumb": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "adaptation": {
+    "typography": "Preserve the encoded source font unit and responsive page sizing. Review apparent native/custom text at the intended viewing size. Change individual role sizes only for task requirements or demonstrated readability/balance defects.",
+    "colors": "Apply the authorized dimension/member palette through verified product selectors; inherited automatic colors are not evidence of compliance with a requested palette.",
+    "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
+    "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
+    "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
+    "slices": "Review radius, Others cutoff, label precision and grouping against the brief and rendered coverage. Change encoded settings only under the application policy; preserve small slices and required hierarchy coverage.",
+    "center": "Empty unless center KPI/targets are requested; use the Donut feature and KPI references.",
+    "labelBackgrounds": "Off unless requested; dynamic slice-derived color at 40% opacity is an authored starting choice, not manufacturer behavior."
+  },
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "typographyPolicy": {
+    "unit": "pt",
+    "responsiveFonts": "on",
+    "reason": "Preserve the product source new-setup unit and screen/page scaling; do not reinterpret inherited numeric font sizes in a different unit."
+  },
+  "conditionalProfiles": {
+    "legend": {
+      "objects": {
+        "legend": [
+          {
+            "properties": {
+              "show": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "displayMode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'inline'"
+                  }
+                }
+              },
+              "alignHorizontal": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'left'"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "legendPolicy": {
+    "autoShowRoles": [],
+    "comparableSeriesRoles": [],
+    "explicitDecisionRequired": false,
+    "reason": "Show an identifying legend for a categorical encoding or multiple comparable series; hide redundant legends. Manual group/series styling needs an explicit show/hide decision."
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Network PRO AI Reference.docx",
+  "source_document_sha256": "07f2ae570aaa19f704c86a2b1d9357ce03965b1e259e39ba814cb7fdde51f94a",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 148,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 1177,
+  "hyperlink_occurrences": 495,
+  "unique_external_targets": 157,
+  "network_requests": 0,
+  "full_text_entry_count": 148,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [],
+  "purpose": "Drill Down Network PRO generates nodes and links from category-based data. Columns in Nodes define hierarchy levels, and Measure supplies numerical values used for node sizing and optional labels. Node and link styling, layouts, images, category overrides, navigation, and interactions can be customized.",
+  "key_relationships": [
+    "Nodes contains category columns that define hierarchy levels in their field order. Measure accepts one numerical column or measure. The Quickstart describes a category and subcategory plus a value as the basic network configuration.",
+    "Network builds relationships from categories. It does not use Graph PRO's explicit Source Nodes, Target Nodes, and Value data model.",
+    "Nodes (Default Category) establishes defaults. Each column in Nodes has a category-specific settings section; enable its toggle to override the defaults for that hierarchy level.",
+    "Image Field requires Base64 Data URI data and Show Images. The documentation limits image data to 32766 characters and describes first-assigned images being retained when nodes reappear in later rows.",
+    "Initial Mode chooses the initial layout. Layouts in Toolbar determines which layouts users can select. Additional layout controls depend on the enabled layout.",
+    "Highlighting controls whether node selections also apply a report filter. Fit to Screen adjusts the viewport while preserving layout; Rearrange changes node placement; Lock All freezes node positions.",
+    "Use the product-specific Free vs Paid Fields comparison. It documents two Nodes columns in Free Mode and nine with paid features."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Network PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Network PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Network PRO generates nodes and links from category-based data. Columns in Nodes define hierarchy levels, and Measure supplies numerical values used for node sizing and optional labels. Node and link styling, layouts, images, category overrides, navigation, and interactions can be customized."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Source examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, selected formatting group, and prerequisite fields or toggles before recommending a configuration. Preserve setting labels and distinguish shared defaults from overrides. Use this product's licensing comparison and observe the source inconsistencies identified in this reference."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Nodes and Measure are required. Optional fields are Image Field, Node Color Field, Link Color Field, and numeric or textual link-label fields."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers customizable nodes and links, images, up to nine categories, labels, legends, touch interactions, filtering, bookmarks, drillthrough, themes, and context menus."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers default and category-specific node styling, links, labels, fill colors, highlighting, layouts, navigation, legends, tooltips, the toolbar, and advanced settings."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains moving or locking nodes, hiding or collapsing nodes, context menus, zooming, selecting nodes and groups, clearing selection, fitting the network to the screen, and rearranging nodes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Nodes contains category columns that define hierarchy levels in their field order. Measure accepts one numerical column or measure. The Quickstart describes a category and subcategory plus a value as the basic network configuration."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Network builds relationships from categories. It does not use Graph PRO's explicit Source Nodes, Target Nodes, and Value data model."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Nodes (Default Category) establishes defaults. Each column in Nodes has a category-specific settings section; enable its toggle to override the defaults for that hierarchy level."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Image Field requires Base64 Data URI data and Show Images. The documentation limits image data to 32766 characters and describes first-assigned images being retained when nodes reappear in later rows."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Initial Mode chooses the initial layout. Layouts in Toolbar determines which layouts users can select. Additional layout controls depend on the enabled layout."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Highlighting controls whether node selections also apply a report filter. Fit to Screen adjusts the viewport while preserving layout; Rearrange changes node placement; Lock All freezes node positions."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use the product-specific Free vs Paid Fields comparison. It documents two Nodes columns in Free Mode and nine with paid features."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "The licensing table lists packed circle among paid layouts, while the main Layout article documents Dynamic, Big Data Dynamic, Hierarchy, Radial, and Static. Verify packed-circle availability for the visual version before recommending it."
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Highlighting"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Layout"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Nodes (Default Category)"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Links (Default Category)"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Inside Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Outside Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Fill Color Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Navigation"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Category-Specific Settings"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 148,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 3
+}

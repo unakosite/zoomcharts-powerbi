@@ -1,0 +1,248 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Map PRO AI Reference.docx",
+  "source_document_sha256": "d352427a599b8be898840c7897916d532c31e3ee1f7e27bd7e43a03834507607",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 178,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 1456,
+  "hyperlink_occurrences": 707,
+  "unique_external_targets": 190,
+  "network_requests": 0,
+  "full_text_entry_count": 178,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [
+    {
+      "topic": "Source URL does not belong to this visual",
+      "documentation_path": "Formatting Options > Node Settings > Label Position > Min Value",
+      "documented_url": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeline-pro/formatting-options/secondary-y-axis/custom-value-range/min-value/",
+      "local_entry_id": "docx://map/d352427a599b/formatting-options-node-settings-label-position-min-value/",
+      "handling": "Text retained as supplied under a DOCX-scoped ID. Do not treat this URL as product support or overwrite the other visual. Verify behavior before relying on this entry."
+    },
+    {
+      "topic": "Source URL does not belong to this visual",
+      "documentation_path": "Formatting Options > Node Settings > Label Position > Max Value",
+      "documented_url": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeline-pro/formatting-options/secondary-y-axis/custom-value-range/max-value/",
+      "local_entry_id": "docx://map/d352427a599b/formatting-options-node-settings-label-position-max-value/",
+      "handling": "Text retained as supplied under a DOCX-scoped ID. Do not treat this URL as product support or overwrite the other visual. Verify behavior before relying on this entry."
+    }
+  ],
+  "purpose": "Drill Down Map PRO plots location data using latitude and longitude. Nodes can display values, custom colors, images, categories, and labels; nearby nodes can cluster as the user zooms. Base layers, geographic shape layers, auras, and on-map selection provide additional ways to display and filter data.",
+  "key_relationships": [
+    "Latitude and Longitude must be numerical decimal-degree coordinates. The documentation recommends Don't summarize and the matching Power BI geographic data categories.",
+    "Value defaults to 1 if omitted and normally controls node size. Radius/Size overrides the default sizing mechanism. Category and Value also support pie-chart summaries on clustered nodes.",
+    "Cluster Nodes changes how individual properties are displayed. Global settings override individual name, color, shape, and aura while clustered; nodes regain their own appearance beyond Max Clustering Zoom Level.",
+    "Reference Value reveals Use Reference Value in shape-layer Conditional Formatting. This compares each shape against its own benchmark rather than only the minimum and maximum across shapes.",
+    "Base-layer and shape-layer options depend on the visual variant. The certified Shape Map variant restricts access to external resources; Map PRO and Map PIN have different documented layer capabilities.",
+    "Shape layers can be overlaid and limited by zoom range. Enable a layer to expose its settings; Type determines whether built-in shapes, KML, GeoJSON, or Node Reach controls are available.",
+    "Use As Filter controls report filtering. Node, shape, cluster, and pie tooltips have distinct settings and prerequisites; preserve the full setting path when giving instructions."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Map PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Map PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Map PRO plots location data using latitude and longitude. Nodes can display values, custom colors, images, categories, and labels; nearby nodes can cluster as the user zooms. Base layers, geographic shape layers, auras, and on-map selection provide additional ways to display and filter data."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, formatting group, selected series or layer, and prerequisite fields or toggles before recommending a configuration. Preserve setting labels, supported field types, and default inheritance. Use this product's licensing comparison when assessing feature availability."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Latitude and Longitude are required. Optional fields provide names, values, reference values, radius or size, node reach radius, colors, images, shapes, categories, auras, labels, and tooltip content."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers map layers, shape-based filtering, custom shapes, clustering, clustered-node tooltips, pie charts on nodes, images, auras, and Power BI interactions."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers node settings, labels, tooltips, the toolbar, base layers, shape layers, auras, category colors, filtering, licensing, and advanced settings."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains panning and zooming, point and shape selection, cluster tooltips, and drawing, editing, or deleting custom lasso shapes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Latitude and Longitude must be numerical decimal-degree coordinates. The documentation recommends Don't summarize and the matching Power BI geographic data categories."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Value defaults to 1 if omitted and normally controls node size. Radius/Size overrides the default sizing mechanism. Category and Value also support pie-chart summaries on clustered nodes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Cluster Nodes changes how individual properties are displayed. Global settings override individual name, color, shape, and aura while clustered; nodes regain their own appearance beyond Max Clustering Zoom Level."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Reference Value reveals Use Reference Value in shape-layer Conditional Formatting. This compares each shape against its own benchmark rather than only the minimum and maximum across shapes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Base-layer and shape-layer options depend on the visual variant. The certified Shape Map variant restricts access to external resources; Map PRO and Map PIN have different documented layer capabilities."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Shape layers can be overlaid and limited by zoom range. Enable a layer to expose its settings; Type determines whether built-in shapes, KML, GeoJSON, or Node Reach controls are available."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use As Filter controls report filtering. Node, shape, cluster, and pie tooltips have distinct settings and prerequisites; preserve the full setting path when giving instructions."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "The shape-layer overview documents up to nine independent shape layers, while the paid-features table states ten customizable layers. Verify the applicable limit for the visual version."
+    },
+    {
+      "style": "",
+      "text": "Min Value and Max Value appear under Node Settings > Label Position in the navigation, but link to Timeline Secondary Y-Axis range articles. They are retained for traceability and must not be treated as confirmed Map node-label settings."
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Use As Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Node Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Inside Node Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Outside Node Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Base Layer Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Shape Layer x Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Auras (General Settings)"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Aura X Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Category Colors"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 176,
+  "newly_indexed_urls": 2,
+  "replaced_cached_articles": 6
+}

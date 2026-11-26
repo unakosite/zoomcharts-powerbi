@@ -1,0 +1,508 @@
+{
+  "schemaVersion": 1,
+  "scope": "Fourteen supported Drill Down Filter products",
+  "excluded": [
+    "Stacked Bar",
+    "Gauge",
+    "Legend TimeSeries",
+    "Multiple TimeSeries"
+  ],
+  "lineScopeNote": "Line is included despite its workbook name lacking a Filter suffix.",
+  "visuals": [
+    {
+      "id": "donut",
+      "name": "Donut",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Donut PRO (Filter)",
+      "sourceDirectory": "ZoomChartsDonutChartPaid",
+      "defaultsFile": "references/defaults/donut.json",
+      "authoringReference": "references/visuals/donut.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-donut-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; Value",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500",
+      "capabilitiesFile": "references/capabilities/donut.json",
+      "packageVersion": "1.12.101.0",
+      "packageSHA256": "82725d612c35259db15214887b1b854232bbb0e791eb02352c4cd08954155227",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values"
+        ]
+      ],
+      "presetFile": "assets/presets/donut-standard.json"
+    },
+    {
+      "id": "pie",
+      "name": "Pie",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Pie PRO (Filter)",
+      "sourceDirectory": "ZoomChartsPieChartPaid",
+      "defaultsFile": "references/defaults/pie.json",
+      "authoringReference": "references/visuals/pie.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-pie-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; Value",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownPieProC062D62DA5CE45ECB95B7B1D0E5DA558",
+      "capabilitiesFile": "references/capabilities/pie.json",
+      "packageVersion": "1.12.100.0",
+      "packageSHA256": "55db8342f652edb5c2d489dd3359cad234167a09d302ff439f4af0faec80e3df",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values"
+        ]
+      ],
+      "presetFile": "assets/presets/pie-standard.json"
+    },
+    {
+      "id": "combo",
+      "name": "Combo",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Combo PRO (Filter)",
+      "sourceDirectory": "ZoomChartsFacetChartPaid",
+      "defaultsFile": "references/defaults/combo.json",
+      "authoringReference": "references/visuals/combo.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-combo-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; at least one Series (1–25)",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsFacetChartPaidE77E4ED357DC402ABA005987437CF500",
+      "capabilitiesFile": "references/capabilities/combo.json",
+      "packageVersion": "1.12.153.0",
+      "packageSHA256": "a57d9fe4d0ca4235caad369816bd91127188aed5e4d414239594746857deaad1",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values1",
+          "Values2",
+          "Values3",
+          "Values4",
+          "Values5",
+          "Values6",
+          "Values7",
+          "Values8",
+          "Values9",
+          "Values10",
+          "Values11",
+          "Values12",
+          "Values13",
+          "Values14",
+          "Values15",
+          "Values16",
+          "Values17",
+          "Values18",
+          "Values19",
+          "Values20",
+          "Values21",
+          "Values22",
+          "Values23",
+          "Values24",
+          "Values25"
+        ]
+      ],
+      "presetFile": "assets/presets/combo-standard.json"
+    },
+    {
+      "id": "combo-bar",
+      "name": "Combo Bar",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Combo Bar PRO (Filter)",
+      "sourceDirectory": "HorizontalChart",
+      "defaultsFile": "references/defaults/combo-bar.json",
+      "authoringReference": "references/visuals/combo-bar.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-combo-bar-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; at least one Series (1–25)",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownComboBarProE77E4ED357DC402ABA005987437CF800",
+      "capabilitiesFile": "references/capabilities/combo-bar.json",
+      "packageVersion": "1.12.152.0",
+      "packageSHA256": "87cd6c3bbc4e29546355e9f20c9de65e411cf6620a30baf55df3a31f7a6112f9",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values1",
+          "Values2",
+          "Values3",
+          "Values4",
+          "Values5",
+          "Values6",
+          "Values7",
+          "Values8",
+          "Values9",
+          "Values10",
+          "Values11",
+          "Values12",
+          "Values13",
+          "Values14",
+          "Values15",
+          "Values16",
+          "Values17",
+          "Values18",
+          "Values19",
+          "Values20",
+          "Values21",
+          "Values22",
+          "Values23",
+          "Values24",
+          "Values25"
+        ]
+      ],
+      "presetFile": "assets/presets/combo-bar-standard.json"
+    },
+    {
+      "id": "line",
+      "name": "Line",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Line Chart PRO",
+      "sourceDirectory": "ZoomChartsLineChartPaid",
+      "defaultsFile": "references/defaults/line.json",
+      "authoringReference": "references/visuals/line.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-line-pro/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; at least one Series (1–25)",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownLineChartPro31E9921959FD4A32A769BEDFE624D1B0",
+      "capabilitiesFile": "references/capabilities/line.json",
+      "packageVersion": "1.12.107.0",
+      "packageSHA256": "68881f8eb481b357750499cc41ffe468fcf72efc737dd35a0cc6b2b6fed31dce",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values1",
+          "Values2",
+          "Values3",
+          "Values4",
+          "Values5",
+          "Values6",
+          "Values7",
+          "Values8",
+          "Values9",
+          "Values10",
+          "Values11",
+          "Values12",
+          "Values13",
+          "Values14",
+          "Values15",
+          "Values16",
+          "Values17",
+          "Values18",
+          "Values19",
+          "Values20",
+          "Values21",
+          "Values22",
+          "Values23",
+          "Values24",
+          "Values25"
+        ]
+      ],
+      "presetFile": "assets/presets/line-standard.json"
+    },
+    {
+      "id": "scatter",
+      "name": "Scatter",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Scatter PRO (Filter)",
+      "sourceDirectory": "Scatter",
+      "defaultsFile": "references/defaults/scatter.json",
+      "authoringReference": "references/visuals/scatter.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-scatter-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "X-Axis; Y-Axis",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsScatterChartPaidA2C55E4B59078FDD51C4CD1C4D4E6623V9N8",
+      "capabilitiesFile": "references/capabilities/scatter.json",
+      "packageVersion": "1.8.310.0",
+      "packageSHA256": "13b91aa830756da0448283fd981cf257cc1bbff310ab9acc08abbae22e3a3474",
+      "requiredRoleGroups": [
+        [
+          "sourceNodes"
+        ],
+        [
+          "targetNodes"
+        ]
+      ],
+      "presetFile": "assets/presets/scatter-standard.json"
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Bubble PRO (Filter)",
+      "sourceDirectory": "ZoomChartsBubbleChartPaid",
+      "defaultsFile": "references/defaults/bubble.json",
+      "authoringReference": "references/visuals/bubble.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-bubble-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "X-Axis; Y-Axis",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownBubblePro2B1E93FCC33E4BE6A2BF7A8B1AA7FACA",
+      "capabilitiesFile": "references/capabilities/bubble.json",
+      "packageVersion": "1.9.115.0",
+      "packageSHA256": "a954c5ae045a2e5b9ff61158e97676cfe33c9d1aec99e63e03d9c43bd7e2a893",
+      "requiredRoleGroups": [
+        [
+          "sourceNodes"
+        ],
+        [
+          "targetNodes"
+        ]
+      ],
+      "presetFile": "assets/presets/bubble-standard.json"
+    },
+    {
+      "id": "waterfall",
+      "name": "Waterfall",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Waterfall PRO (Filter)",
+      "sourceDirectory": "Waterfall",
+      "defaultsFile": "references/defaults/waterfall.json",
+      "authoringReference": "references/visuals/waterfall.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-waterfall-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Category; Change",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsAdvancedWaterfallE77E4ED357DC402ABA005987437CF900",
+      "capabilitiesFile": "references/capabilities/waterfall.json",
+      "packageVersion": "1.12.115.0",
+      "packageSHA256": "36463ea779a3bdab32aafc5708dc344c86f4728ad81307dab542f30ae3277034",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values1"
+        ]
+      ],
+      "presetFile": "assets/presets/waterfall-standard.json"
+    },
+    {
+      "id": "graph",
+      "name": "Graph",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Graph PRO (Filter)",
+      "sourceDirectory": "ZoomChartsGraphChartPaid",
+      "defaultsFile": "references/defaults/graph.json",
+      "authoringReference": "references/visuals/graph.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-graph-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Source Nodes; Target Nodes; Value",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownGraphProA2C55E4B59078FDD51C4CD1C4D4E6623V8N8",
+      "capabilitiesFile": "references/capabilities/graph.json",
+      "packageVersion": "1.12.133.0",
+      "packageSHA256": "d74e2d6b38dec30c83b4a3f0ddfe98dab3f5c80088a81de657c18711dd66368e",
+      "requiredRoleGroups": [
+        [
+          "fromNodes"
+        ],
+        [
+          "toNodes"
+        ],
+        [
+          "Size"
+        ]
+      ],
+      "presetFile": "assets/presets/graph-standard.json"
+    },
+    {
+      "id": "network",
+      "name": "Network",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Network PRO (Filter)",
+      "sourceDirectory": "ZoomChartsNetChartPaid",
+      "defaultsFile": "references/defaults/network.json",
+      "authoringReference": "references/visuals/network.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-network-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Nodes; Measure",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownNetworkProA2D748C23BD44BE2BB019402882BCA19",
+      "capabilitiesFile": "references/capabilities/network.json",
+      "packageVersion": "1.12.74.0",
+      "packageSHA256": "1ebc8b9cb8e327af8e169828e927d78e13efa644abc9bfc9d2bdf52b8694464d",
+      "requiredRoleGroups": [
+        [
+          "Nodes"
+        ],
+        [
+          "Size"
+        ]
+      ],
+      "presetFile": "assets/presets/network-standard.json"
+    },
+    {
+      "id": "map",
+      "name": "Map",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Map PRO (Filter)",
+      "sourceDirectory": "ZoomChartsMapChartPaid",
+      "defaultsFile": "references/defaults/map.json",
+      "authoringReference": "references/visuals/map.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-map-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Latitude; Longitude",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownMapPro6AFEEB10499543F282BD06EF315D5EAA",
+      "capabilitiesFile": "references/capabilities/map.json",
+      "packageVersion": "1.12.78.0",
+      "packageSHA256": "7f1dd3c6fe6d41f0cc8c9ac3745ae5fdee09d79bc554204996b4fff32886a348",
+      "requiredRoleGroups": [
+        [
+          "latitude"
+        ],
+        [
+          "longitude"
+        ]
+      ],
+      "presetFile": "assets/presets/map-standard.json"
+    },
+    {
+      "id": "shape-map",
+      "name": "Shape Map",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Shape Map PRO (Filter)",
+      "sourceDirectory": "ZoomChartsShapeMapChartPaid",
+      "defaultsFile": "references/defaults/shape-map.json",
+      "authoringReference": "references/visuals/shape-map.md",
+      "officialFieldsUrl": null,
+      "documentedRequiredDisplayFields": "Latitude; Longitude",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownShapeMapPro6AFEEB10499543F282BD06EF315D5EAA",
+      "capabilitiesFile": "references/capabilities/shape-map.json",
+      "packageVersion": "1.12.74.0",
+      "packageSHA256": "13a24e6e54758a2a46b7b3c8d3d842cfbab8576769e2a40f97b8d51a5c8321c7",
+      "requiredRoleGroups": [
+        [
+          "latitude"
+        ],
+        [
+          "longitude"
+        ]
+      ],
+      "presetFile": "assets/presets/shape-map-standard.json"
+    },
+    {
+      "id": "timeseries",
+      "name": "TimeSeries",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down TimeSeries PRO (Filter)",
+      "sourceDirectory": "ZoomChartsTimeChartPaid",
+      "defaultsFile": "references/defaults/timeseries.json",
+      "authoringReference": "references/visuals/timeseries.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeseries-visual/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Date; at least one Series (up to 25)",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsTimeChartPaidE77E4ED357DC402ABA005987437CF500",
+      "capabilitiesFile": "references/capabilities/timeseries.json",
+      "packageVersion": "1.12.116.0",
+      "packageSHA256": "221b9e28b51fe1d06bc4bbf308bd9a4d3972cd11ebea867b0b42759a325ecfd7",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "Values1",
+          "Values2",
+          "Values3",
+          "Values4",
+          "Values5",
+          "Values6",
+          "Values7",
+          "Values8",
+          "Values9",
+          "Values10",
+          "Values11",
+          "Values12",
+          "Values13",
+          "Values14",
+          "Values15",
+          "Values16",
+          "Values17",
+          "Values18",
+          "Values19",
+          "Values20",
+          "Values21",
+          "Values22",
+          "Values23",
+          "Values24",
+          "Values25"
+        ]
+      ],
+      "presetFile": "assets/presets/timeseries-standard.json"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "variant": "Filter",
+      "workbookVisual": "Drill Down Timeline PRO (Filter)",
+      "sourceDirectory": "ZoomChartsTimeLineChartPaid",
+      "defaultsFile": "references/defaults/timeline.json",
+      "authoringReference": "references/visuals/timeline.md",
+      "officialFieldsUrl": "https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeline-pro/quickstart/setting-up-fields/",
+      "documentedRequiredDisplayFields": "Date Hierarchy; Date Value (X-Axis); at least one Series (1–25)",
+      "capabilityCoverage": "Full declared package dataRoles, dataViewMappings and object property schemas; metadata verified 2026-11-16; runtime not newly tested",
+      "runtimeAcceptance": "Not established by static metadata or presets; verify the target report.",
+      "verifiedGuid": "ZoomChartsDrillDownTimelinePro7F6C01BA1C534E9AB4A6BCCB44F591D6",
+      "capabilitiesFile": "references/capabilities/timeline.json",
+      "packageVersion": "1.12.155.0",
+      "packageSHA256": "9343c5c77a8ef139539bde49040b8fc83e5d37de226339ddcbd3244177ca214f",
+      "requiredRoleGroups": [
+        [
+          "Category"
+        ],
+        [
+          "DateValue"
+        ],
+        [
+          "Values1",
+          "Values2",
+          "Values3",
+          "Values4",
+          "Values5",
+          "Values6",
+          "Values7",
+          "Values8",
+          "Values9",
+          "Values10",
+          "Values11",
+          "Values12",
+          "Values13",
+          "Values14",
+          "Values15",
+          "Values16",
+          "Values17",
+          "Values18",
+          "Values19",
+          "Values20",
+          "Values21",
+          "Values22",
+          "Values23",
+          "Values24",
+          "Values25"
+        ]
+      ],
+      "presetFile": "assets/presets/timeline-standard.json"
+    }
+  ],
+  "variantPolicy": {
+    "default": "Filter",
+    "Pin": "Use only when explicitly requested; preserve intentional existing Pin visuals during edits.",
+    "bundledCoverage": "Filter metadata, presets and validator only; requested Pins require their own package contract."
+  }
+}

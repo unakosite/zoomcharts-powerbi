@@ -1,0 +1,229 @@
+{
+  "verifiedDate": "2026-11-16",
+  "method": "Read package.json and its single .pbiviz.json metadata resource without executing package code. Match product identity; preserve full declared roles, mappings, object property schemas and remaining capability flags.",
+  "sourceDirectory": "visuals",
+  "visuals": [
+    {
+      "visualId": "donut",
+      "guid": "ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500",
+      "packageVersion": "1.12.101.0",
+      "packageSHA256": "82725d612c35259db15214887b1b854232bbb0e791eb02352c4cd08954155227",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 8,
+      "objectGroupCount": 26,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "pie",
+      "guid": "ZoomChartsDrillDownPieProC062D62DA5CE45ECB95B7B1D0E5DA558",
+      "packageVersion": "1.12.100.0",
+      "packageSHA256": "55db8342f652edb5c2d489dd3359cad234167a09d302ff439f4af0faec80e3df",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 6,
+      "objectGroupCount": 25,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "combo",
+      "guid": "ZoomChartsFacetChartPaidE77E4ED357DC402ABA005987437CF500",
+      "packageVersion": "1.12.153.0",
+      "packageSHA256": "a57d9fe4d0ca4235caad369816bd91127188aed5e4d414239594746857deaad1",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 31,
+      "objectGroupCount": 115,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "combo-bar",
+      "guid": "ZoomChartsDrillDownComboBarProE77E4ED357DC402ABA005987437CF800",
+      "packageVersion": "1.12.152.0",
+      "packageSHA256": "87cd6c3bbc4e29546355e9f20c9de65e411cf6620a30baf55df3a31f7a6112f9",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 31,
+      "objectGroupCount": 114,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "line",
+      "guid": "ZoomChartsDrillDownLineChartPro31E9921959FD4A32A769BEDFE624D1B0",
+      "packageVersion": "1.12.107.0",
+      "packageSHA256": "68881f8eb481b357750499cc41ffe468fcf72efc737dd35a0cc6b2b6fed31dce",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 31,
+      "objectGroupCount": 113,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "scatter",
+      "guid": "ZoomChartsScatterChartPaidA2C55E4B59078FDD51C4CD1C4D4E6623V9N8",
+      "packageVersion": "1.8.310.0",
+      "packageSHA256": "13b91aa830756da0448283fd981cf257cc1bbff310ab9acc08abbae22e3a3474",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 11,
+      "objectGroupCount": 49,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "bubble",
+      "guid": "ZoomChartsDrillDownBubblePro2B1E93FCC33E4BE6A2BF7A8B1AA7FACA",
+      "packageVersion": "1.9.115.0",
+      "packageSHA256": "a954c5ae045a2e5b9ff61158e97676cfe33c9d1aec99e63e03d9c43bd7e2a893",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 12,
+      "objectGroupCount": 49,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "waterfall",
+      "guid": "ZoomChartsAdvancedWaterfallE77E4ED357DC402ABA005987437CF900",
+      "packageVersion": "1.12.115.0",
+      "packageSHA256": "36463ea779a3bdab32aafc5708dc344c86f4728ad81307dab542f30ae3277034",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 9,
+      "objectGroupCount": 38,
+      "undeclaredConditionRoles": [
+        "Values10",
+        "Values11",
+        "Values12",
+        "Values4",
+        "Values5",
+        "Values6",
+        "Values7",
+        "Values8",
+        "Values9",
+        "breakdown"
+      ],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "graph",
+      "guid": "ZoomChartsDrillDownGraphProA2C55E4B59078FDD51C4CD1C4D4E6623V8N8",
+      "packageVersion": "1.12.133.0",
+      "packageSHA256": "d74e2d6b38dec30c83b4a3f0ddfe98dab3f5c80088a81de657c18711dd66368e",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 31,
+      "objectGroupCount": 70,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "network",
+      "guid": "ZoomChartsDrillDownNetworkProA2D748C23BD44BE2BB019402882BCA19",
+      "packageVersion": "1.12.74.0",
+      "packageSHA256": "1ebc8b9cb8e327af8e169828e927d78e13efa644abc9bfc9d2bdf52b8694464d",
+      "mappingKinds": [
+        "categorical"
+      ],
+      "roleCount": 7,
+      "objectGroupCount": 25,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "map",
+      "guid": "ZoomChartsDrillDownMapPro6AFEEB10499543F282BD06EF315D5EAA",
+      "packageVersion": "1.12.78.0",
+      "packageSHA256": "7f1dd3c6fe6d41f0cc8c9ac3745ae5fdee09d79bc554204996b4fff32886a348",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 15,
+      "objectGroupCount": 34,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "shape-map",
+      "guid": "ZoomChartsDrillDownShapeMapPro6AFEEB10499543F282BD06EF315D5EAA",
+      "packageVersion": "1.12.74.0",
+      "packageSHA256": "13a24e6e54758a2a46b7b3c8d3d842cfbab8576769e2a40f97b8d51a5c8321c7",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 15,
+      "objectGroupCount": 34,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "timeseries",
+      "guid": "ZoomChartsTimeChartPaidE77E4ED357DC402ABA005987437CF500",
+      "packageVersion": "1.12.116.0",
+      "packageSHA256": "221b9e28b51fe1d06bc4bbf308bd9a4d3972cd11ebea867b0b42759a325ecfd7",
+      "mappingKinds": [
+        "categorical"
+      ],
+      "roleCount": 26,
+      "objectGroupCount": 98,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    },
+    {
+      "visualId": "timeline",
+      "guid": "ZoomChartsDrillDownTimelinePro7F6C01BA1C534E9AB4A6BCCB44F591D6",
+      "packageVersion": "1.12.155.0",
+      "packageSHA256": "9343c5c77a8ef139539bde49040b8fc83e5d37de226339ddcbd3244177ca214f",
+      "mappingKinds": [
+        "matrix"
+      ],
+      "roleCount": 31,
+      "objectGroupCount": 104,
+      "undeclaredConditionRoles": [],
+      "supportsHighlight": false,
+      "declaredBindingContract": "Verified against supplied package",
+      "runtime": "Not newly tested"
+    }
+  ],
+  "limitations": "Verification is of declared metadata, not actual saved-report bindings, numeric model semantics, rendering, selectors or live navigation/filtering. Package conditions may include legacy undeclared roles; these are retained as evidence, never exposed as supported wells."
+}

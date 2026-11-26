@@ -1,0 +1,90 @@
+# Product-specific standard presets
+
+Each of the fourteen bundled Filter products has `assets/presets/<slug>-standard.json`, linked in [visual routing](visual-routing.md). Apply the matching preset by default when creating a Filter visual, resolving its conditional profiles from the actual bindings first. These presets define the skill's authoring defaults. Validation covers base/profile schemas and static styling scenarios; applying them does not replace rendered review or establish manufacturer defaults.
+
+For explicitly requested Pin work, these Filter files are reference starting points only. Follow [Pin authoring](pin-variants.md), compare each property against the actual Pin schema and omit or adapt differences. Do not replace a Pin identity with a Filter GUID or claim Filter preset validation covers Pin.
+
+## Apply a preset
+
+Confirm `visualType` matches the target product, allowing the host's verified resource suffix where applicable. Merge only the resolved `objects` property-by-property into `visual.objects`. Preserve existing selectors, intentional overrides, bindings, resource registration and container formatting. Do not paste `conditionalProfiles`, policy notes, resolution metadata or the preset envelope into visual JSON. Presets contain no model fields, page geometry, saved state or license settings.
+
+Adjust individual preset settings only to satisfy explicit task requirements, preserve intentional existing-report styling, or correct a demonstrated rendering or design issue. Keep unrelated preset settings unchanged. Record the requirement or observed issue motivating a change in the report's review notes, then recheck the affected visual and whole page for regressions. Do not restyle a visual merely because another appearance is possible.
+
+Use [current defaults](preferred-defaults.md) for page composition and shared styling. Resolve settings the preset leaves unspecified, such as target-model bindings, theme-dependent colors, palette member mappings, precision and panel geometry, for the actual report. Completing unspecified settings is distinct from overriding encoded defaults. The `adaptation` entries describe checks and conditional feature needs, not permission to replace preset settings wholesale. Assess typography and geometry at the intended viewing size as part of the [coordinated page design](preferred-defaults.md#design-as-a-coordinated-system); review alone does not require changing settings that already satisfy the brief. Experiment-specific widths, axis heights and font sizes are not new preset defaults. Preserve product/preset baselines until a demonstrated need justifies a targeted override, then verify both the local effect and the page hierarchy. Repeated compensating overrides should trigger layout/chart-treatment review instead of wholesale preset changes.
+
+## Resolve conditional styling
+
+Create the actual bindings first, then run the read-only resolver against that visual, which can be newly authored or existing. It writes a separate preset artifact and never edits the input report:
+
+```text
+python <skill>/scripts/resolve-preset.py --visual combo --visual-json <visual.json> --output <resolved-preset.json>
+python <skill>/scripts/resolve-preset.py --visual combo-bar --visual-json <visual.json> --profile stacked --output <resolved-preset.json>
+python <skill>/scripts/resolve-preset.py --visual timeline --visual-json <visual.json> --label-series Values2 --output <resolved-preset.json>
+python <skill>/scripts/resolve-preset.py --visual network --visual-json <visual.json> --legend show --output <resolved-preset.json>
+```
+
+The standard profile remains the default. Select `--profile stacked` only for requested additive stacks in Combo, Combo Bar, Line or Timeline. It enables totals, uses bold top/end total labels, assigns the bound series to a shared stack and uses individual segment values. Column/bar segments use centered inside labels; Line preserves above-value line labels instead of inventing bar-like segments. Generated categorical series, actual stack totals and small-label suppression still require report review. Percentage stacks, mixed series and reference exclusions require deliberate task-specific overrides.
+
+`--legend auto` shows a legend for a bound categorical Legend/group/class encoding or multiple comparable plotted measures. It hides redundant single-encoding legends. Waterfall Sequence is not counted as a plotted series. Network requires `--legend show` or `--legend hide` because its node fields do not establish whether a legend is meaningful. Use the same explicit options for manual group/series encodings the bindings cannot reveal, or a task-requested legend exception. Make this author decision without asking the user to approve routine formatting. A binding-based decision does not prove palette/marker/label meaning; verify the actual rendered legend.
+
+A missing Legend binding is not proof that no legend is needed. Inspect field-driven semantic fill/outline colors and manually configured groups on every chart. Make an explicit `--legend show` decision where appropriate, then configure the supported class/series names and marker styling; auto-resolution cannot infer business meaning or prove legend coverage. Report exact native-legend limitations instead of fabricating a key.
+
+The resolver prepares new configuration; it does not reconcile saved customizations automatically. Stacked profiles materialize the resolved segment and total label styling for each bound measure slot, including colors, placement and box settings, rather than relying on inheritance flags that Desktop can normalize during saving. When editing an existing visual or switching profiles, identify and deliberately replace superseded profile properties while preserving unrelated styling. Inspect canonical suffixed overrides and generated series after saving; do not leave a previous stack's per-series overrides active under a standard profile.
+
+## Conditional value labels
+
+The [shared selective-label rule](preferred-defaults.md#shared-label-selection-and-number-formatting) overrides blanket label-enabling templates across applicable visual families. Choose labeled measures by analytical meaning and the report's purpose, not slot/binding order. For standard Combo, Combo Bar, Line, Timeline and TimeSeries with multiple series and an identifying legend, pass the chosen `--label-series ValuesN` or comma-separated bound-role list explicitly; the resolver cannot infer business meaning and must not choose the last slot. `--label-series auto` retains single-series labels and, without an identifying legend, retains labels rather than assuming equivalent context. `--label-series all` retains all bound-series labels for an actual need or explicit request. Additive stack profiles retain segment labels by default because their decomposition may require them; explicit role selection remains available. Generated categorical series and rendered density still need review.
+
+Raw presets contain label-style templates for candidate slots. Their enabled flags are not final acceptance requirements after binding-aware selection. The resolver materializes per-slot switches, including TimeSeries nonconsecutive slots, and records the decision in resolution metadata. For Combo, Combo Bar, Line and Timeline it sets both `seriesDefault.valueLabelsEnabledN` and `seriesValueLabelsDefault.showN` to the selected state. The PMO saved `showN=true` kept labels visible when only the series enabling flag was false. Merge both switches together; inspect direct `seriesN` and selector-specific saved overrides separately. TimeSeries uses its declared direct slot switches rather than invented `showN` properties. Reconcile Desktop-saved suffixed and direct overrides before applying the selected switches to an existing report. Changing enabled slots does not remove series or their data.
+
+## Typography defaults
+
+Each preset explicitly preserves its product's bundled source new-setup font unit. Donut, Pie, Combo, Combo Bar, Line, Scatter and Bubble use points; Timeline, TimeSeries, Waterfall, Graph, Network, Map and Shape Map use pixels. Responsive fonts are on to preserve screen/page scaling. Do not change the unit without a deliberate size conversion and rendered review. No universal numeric font size is imposed; compare role hierarchy and native/custom appearance at the intended viewport.
+
+Scatter/Bubble labels start at 9 pt and Graph/Network at 18 px, with fixed role sizing and responsive page scaling. Node size does not scale their text. Preserve these defaults unless the actual report demonstrates a readability or density issue. Inside stack labels start with white text and no fill or border; reconcile contrast with the actual palette, including per-series colors for light fills.
+
+## Product differences
+
+| Family | Encoded default choices | Review and conditional configuration |
+|---|---|---|
+| Donut / Pie | Their own exact identities, wrapped outside name/value/share labels, inline legend treatment, outside toolbar where declared | Donut keeps an empty center; Pie uses its own package and has no declared inner-radius property. Review small slices, Others grouping and hierarchy coverage. |
+| Combo / Combo Bar | Ordinary columns/bars with outside positive-end values; resolved legends; complete requested stack profile | Compact navigable viewports, automatic sizing and actual small-segment fit; do not require every category simultaneously visible. Combo Bar has no bundled toolbar placement key. |
+| Line | Line series and above-value labels; resolved legends and a line-specific stack profile | Data ordering, density, units and line/total label collisions. |
+| Timeline | Period/unit controls, ordinary columns, outside toolbar, resolved legends and a requested stack profile | Genuine dates, finest required grain, initial view and secondary axes. |
+| TimeSeries | All 25 slots have line and above-value style templates; resolve selective bound-series labels; period/unit/navigation controls and resolved legends | Its categorical mapping and time field contract; requested mixed types require explicit overrides. |
+| Scatter / Bubble | Zoom/fit/reset controls, inline legend, node labels/values | Point grain, aggregation, density, overlap and icon sizing; Bubble magnitude has its own role contract. |
+| Graph / Network | Zoom/fit/rearrange controls and outside labels | Distinct edge/hierarchy mappings, layout, node/link encodings, density and expansion behavior. |
+| Map / Shape Map | Geographic zoom/reset, automatic focus, outside numerical values and neutral empty-shape fills/boundaries; Map defaults node outlines off | Settled framing at each panel size, actual coordinates/layers/context, requested palette and node/shape tooltip grain. Resolve a needed zoom ceiling for the actual report. For country-level Map reporting resolve selectable country shapes and country-name shape tooltips; keep boundaries subtle. Image nodes need no-fill/no-outline treatment. |
+| Waterfall | Its own navigation and inline legend treatment | Ordering, signs, initial/final totals, subtotals, labels and reconciliation. |
+
+Do not assume all products support a common toolbar container, position key, dark-mode key or label switch. Each preset lists relevant omitted/conditional behavior. Requested dark mode, images, stacks, thresholds, targets and custom tooltips are feature-specific configurations; consult the selected guide and schemas before enabling them.
+
+## Validate the report
+
+```text
+python <skill>/scripts/validate-filter-visuals.py <report.Report>
+```
+
+This checks the actual saved report against the bundled product contracts. Maintainer regression checks of the preset definitions and styling scenarios run separately; report building does not require running a preset test suite. Static validation does not establish effective host inheritance, numerical totals, palette selectors, rendered fit or interactions. Apply the shared correction gate to every resulting page.
+
+## Maintainer regression checks
+
+Regression fixtures and their business-specific cases are maintainer resources, not report authoring requirements. The [hierarchy fixture](../maintenance/hierarchy-regression.md) and its read-only checker are maintained separately; run them only for relevant skill/script maintenance.
+
+The restored validators and tests are available for skill maintenance:
+
+```text
+python <skill>/scripts/validate-presets.py
+python -B -m unittest discover -s <skill>/scripts/tests -p "test_*.py"
+python -B <skill>/scripts/test_validate_filter_visuals.py
+node --test <skill>/scripts/tests/test_pbir_schema.mjs
+```
+
+Preset validation checks all fourteen product identities, base/profile schemas and forty static styling scenarios. The regression suites cover bindings, saved configurations, schema recovery and metadata-reader/export compatibility. The Node suite requires the installed Microsoft report-authoring CLI described in [exact PBIR validation](authoring.md#exact-pbir-schema-validation). These checks establish static behavior; actual report review remains separate.
+
+
+## Donut/Pie labels and small-set acceptance
+
+For Donut/Pie, legend auto-resolution additionally inspects effective literal category-label settings from the preset plus the input visual's unselected `labels` overrides. Named slice labels default the redundant category legend off; disabled category names with a bound Category default it on. The resolver records its reason. This is configuration evidence, not proof that labels fit or cover a hierarchy: inspect saved overrides, suppression, root/child states and independent color encodings. Use explicit `--legend show` when a native legend adds necessary meaning/access or the user requests it; explicit `--legend hide` remains supported. Do not automatically show a duplicate legend solely because labeled slices have semantic colors. Leave independent change/target legends subject to their own review.
+
+The existing Combo-family navigation guidance remains applicable to larger sets. Small readable sets, such as three short status bars, should all fit in the opening viewport. Do not accept avoidable category hiding merely because native navigation exists. Donut/Pie geometry, clearly distinguishable measures and subordinate axis titles must also pass the [compact-control acceptance checks](layout-and-readability-review.md#compact-controls-and-complete-small-category-review); preset/schema validity cannot establish them.

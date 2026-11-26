@@ -1,0 +1,285 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Timeline PRO AI Reference.docx",
+  "source_document_sha256": "c771d073eb9898a46e142e130a7722f5973f887c9ffb16da8ffcce5204895718",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 535,
+  "complete_source_tables": 3,
+  "source_paragraph_count": 4463,
+  "hyperlink_occurrences": 1640,
+  "unique_external_targets": 550,
+  "network_requests": 0,
+  "full_text_entry_count": 535,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [],
+  "purpose": "Drill Down Timeline PRO visualizes date/time data using a matrix data structure with a configurable date hierarchy. It supports up to 25 numerical series displayed as columns, lines, or areas, with independent series formatting, time navigation, conditional formatting, and report filtering.",
+  "key_relationships": [
+    "Date Hierarchy supplies the drill-down levels. Use the default Power BI hierarchy or custom unit columns named in English using the accepted names documented in this reference.",
+    "Date Value (X-Axis) must be a Date or Date/time column at the smallest time unit in Date Hierarchy. Individual hierarchy components are numbers; the full date column supplies date meaning.",
+    "Each Series field holds one numerical column; up to 25 separate series are supported. Timeline documents full support for DAX measures and calculated columns.",
+    "Display Periods controls the visible time range, whereas Display Units controls granularity and available drill levels. Initial Display Unit and Remember Last Saved Unit determine the initial aggregation level.",
+    "An enabled display-period option is offered only when the data has sufficient granularity. Calendar periods and rolling periods have different boundaries; preserve their exact labels.",
+    "Series Defaults and label defaults establish shared formatting. Series X Configuration and its value-label sections provide individual overrides. Check the inheritance and customization toggles before applying a setting.",
+    "Use As Filter and Filter Trigger work together: filtering can occur only on a time-period selection or on any action. Drill-through requires the dedicated Timeline hierarchy setup described under Data Fields."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Timeline PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Timeline PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Timeline PRO visualizes date/time data using a matrix data structure with a configurable date hierarchy. It supports up to 25 numerical series displayed as columns, lines, or areas, with independent series formatting, time navigation, conditional formatting, and report filtering."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, formatting group, selected series or layer, and prerequisite fields or toggles before recommending a configuration. Preserve setting labels, supported field types, and default inheritance. Use this product's licensing comparison when assessing feature availability."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Date Hierarchy, Date Value (X-Axis), and at least one Series field are required. Legend, Dynamic Threshold 1 to 2, and Tooltip Content are optional."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers chart types, time aggregation, time-unit drilling, multiple series, legends, local time, thresholds, stacks and clusters, conditional formatting, filtering, bookmarks, drill-through, themes, and reference lines."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers display periods, available and initial display units, both Y-axes, the time X-axis, series defaults and overrides, value labels, thresholds, holiday highlighting, stacking, padding, tooltips, the toolbar, and advanced controls."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains time-unit drilling, changing the visible range, panning, zooming, selecting and modifying time periods, changing granularity, and toggling the value-axis scale."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Date Hierarchy supplies the drill-down levels. Use the default Power BI hierarchy or custom unit columns named in English using the accepted names documented in this reference."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Date Value (X-Axis) must be a Date or Date/time column at the smallest time unit in Date Hierarchy. Individual hierarchy components are numbers; the full date column supplies date meaning."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Each Series field holds one numerical column; up to 25 separate series are supported. Timeline documents full support for DAX measures and calculated columns."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Display Periods controls the visible time range, whereas Display Units controls granularity and available drill levels. Initial Display Unit and Remember Last Saved Unit determine the initial aggregation level."
+    },
+    {
+      "style": "ListBullet",
+      "text": "An enabled display-period option is offered only when the data has sufficient granularity. Calendar periods and rolling periods have different boundaries; preserve their exact labels."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Series Defaults and label defaults establish shared formatting. Series X Configuration and its value-label sections provide individual overrides. Check the inheritance and customization toggles before applying a setting."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use As Filter and Filter Trigger work together: filtering can occur only on a time-period selection or on any action. Drill-through requires the dedicated Timeline hierarchy setup described under Data Fields."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Use As Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Filter Trigger"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Display Periods"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Display Units"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Initial Display Unit"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Primary Y-Axis "
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Secondary Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > X-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Thresholds"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Holiday Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Stack Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Column Padding"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Data Colors"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Fill Color Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Defaults"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Total Value Labels Defaults"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Value Labels Defaults"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series X Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series X Total Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series X Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Dark Mode"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Selection and Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 535,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 4
+}

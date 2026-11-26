@@ -1,0 +1,270 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Waterfall PRO AI Reference.docx",
+  "source_document_sha256": "9a86185caae57776bfd3118f312125282e2cd1c7bf6a425df770ecf4bea0580e",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 344,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 2785,
+  "hyperlink_occurrences": 806,
+  "unique_external_targets": 350,
+  "network_requests": 0,
+  "full_text_entry_count": 344,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [],
+  "purpose": "Drill Down Waterfall PRO shows how positive and negative changes contribute to a running total. Categories define the X-axis and optional drill-down hierarchy. The chart supports calculated or supplied totals, custom column ordering, on-chart comments, thresholds, and separate styling for increases, decreases, and totals.",
+  "key_relationships": [
+    "Category and Change are required. Add multiple Category columns in hierarchy order to enable drill-down. Change contains actual positive or negative changes rather than a running balance.",
+    "Blank Change cells can be treated as calculated subtotal columns when Sub Total Mode is All. The Total field can supply explicit totals, which take priority over calculated values. The Total documentation requires Sequence data for dynamic totals and subtotals.",
+    "Sequence specifies the exact order of changes and totals. Set its aggregation to MIN. Data Sorting is ignored when Sequence is populated; otherwise its documented default is Descending.",
+    "Sub total mode has four options: None hides subtotals and the final total; Total displays only the final total; Last displays only the last subtotal; All displays all subtotals without a final total. Total category name is used when the mode is Total.",
+    "Comment Marker and Comment must both be populated to expose the Comments formatting section. The marker appears on the chart and the comment text appears in a side panel.",
+    "Positive Change Configuration, Negative Change Configuration, and Total Configuration control their column types independently, including labels, fill, outlines, legend and tooltip visibility, and connectors.",
+    "Up to four thresholds are supported. Dynamic Threshold 1 to 2 supplies up to two data-driven values. Label Background and Label Position require Label; Change Arrows requires Threshold Type set to Change.",
+    "Total and subtotal columns cannot be drilled into. Selecting a generated total whose value is absent from the dataset can return BLANK results, according to the interaction documentation."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Waterfall PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Waterfall PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Waterfall PRO shows how positive and negative changes contribute to a running total. Categories define the X-axis and optional drill-down hierarchy. The chart supports calculated or supplied totals, custom column ordering, on-chart comments, thresholds, and separate styling for increases, decreases, and totals."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, aggregation, column type, subtotal mode, and prerequisite toggles before recommending a configuration. Preserve setting labels and distinguish supplied data from generated totals. Use this product's licensing comparison when assessing feature availability."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Data Fields defines Category, Change, Total, Sequence, Comment Marker, Comment, Dynamic Threshold 1 to 2, and Tooltip Content."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers subtotal calculation and display, column sequence, total display, separate positive and negative styling, thresholds, touch interactions, report filtering, bookmarks, drill-through, and themes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting options covers axes, comments, thresholds, positive changes, negative changes, totals and their value labels, column settings, colors, legends, breadcrumbs, tooltips, the toolbar, navigation, selection, and advanced controls."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains drilling, zooming, scrolling, selection, clearing selection, and legend visibility."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Category and Change are required. Add multiple Category columns in hierarchy order to enable drill-down. Change contains actual positive or negative changes rather than a running balance."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Blank Change cells can be treated as calculated subtotal columns when Sub Total Mode is All. The Total field can supply explicit totals, which take priority over calculated values. The Total documentation requires Sequence data for dynamic totals and subtotals."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Sequence specifies the exact order of changes and totals. Set its aggregation to MIN. Data Sorting is ignored when Sequence is populated; otherwise its documented default is Descending."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Sub total mode has four options: None hides subtotals and the final total; Total displays only the final total; Last displays only the last subtotal; All displays all subtotals without a final total. Total category name is used when the mode is Total."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Comment Marker and Comment must both be populated to expose the Comments formatting section. The marker appears on the chart and the comment text appears in a side panel."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Positive Change Configuration, Negative Change Configuration, and Total Configuration control their column types independently, including labels, fill, outlines, legend and tooltip visibility, and connectors."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Up to four thresholds are supported. Dynamic Threshold 1 to 2 supplies up to two data-driven values. Label Background and Label Position require Label; Change Arrows requires Threshold Type set to Change."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Total and subtotal columns cannot be drilled into. Selecting a generated total whose value is absent from the dataset can return BLANK results, according to the interaction documentation."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "The Data Fields overview says seven fields, but the navigation and descriptions include additional field entries. Use the individual field definitions in this reference rather than treating the introductory count as a limit."
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting options"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Use as Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Breadcrumbs"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > X-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Comments"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Thresholds"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Positive Change Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Positive Change Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Total Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Total Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Negative Change Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Negative Change Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Column Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Color Control"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Tooltip"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Dark Mode"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Navigation Arrows"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Selection and Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting options > Advanced"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 344,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 4
+}

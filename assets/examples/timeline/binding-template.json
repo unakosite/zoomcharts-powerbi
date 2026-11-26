@@ -1,0 +1,58 @@
+{
+  "visualType": "ZoomChartsDrillDownTimelinePro7F6C01BA1C534E9AB4A6BCCB44F591D6",
+  "query": {
+    "queryState": {
+      "Category": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Category"
+              }
+            },
+            "queryRef": "ExampleModel.Category"
+          }
+        ]
+      },
+      "DateValue": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "ExampleDateValue"
+              }
+            },
+            "queryRef": "ExampleModel.ExampleDateValue"
+          }
+        ]
+      },
+      "Values1": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Values1"
+              }
+            },
+            "queryRef": "ExampleModel.Values1"
+          }
+        ]
+      }
+    }
+  }
+}

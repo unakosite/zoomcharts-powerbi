@@ -1,0 +1,68 @@
+# Scatter — Filter
+
+Read [shared authoring](../shared/authoring.md) and [current defaults](../shared/preferred-defaults.md). Use this product's [standard preset](../../assets/presets/scatter-standard.json) through the [preset application rules](../shared/presets.md).
+
+Apply [shared feature checks](../shared/feature-review.md) to supported optional features, using this product's own roles and controls.
+
+## Data and hierarchy
+
+Required **display fields**: X-Axis; Y-Axis.
+
+Both axes are numeric. Categories creates points and a hierarchy; Legend can group points when Categories is absent. With neither, data aggregates to one point.
+
+## Formatting
+
+Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) with visual slug `scatter` and this product's [schema](../capabilities/scatter.json).
+
+## Point and group configuration
+
+Use color, outlines and labels for groups; keep shapes consistent unless different shapes are requested. For image points inspect `nodes.showImages`, `nodes.colorMode='no_fill'`, `nodes.enableOutline=false`, visible-size controls and group-suffixed overrides. Use recognizable icons and deliberate missing-image fallback. Reconcile default/group overrides and review actual icon readability, overlap and all requested members.
+
+Use `nodes.minVisibleSize`/`maxVisibleSize` and supported zoom controls for apparent sizing; coordinate-radius clamps are a different mechanism. This package has no nodeSize data role. Preserve point grain and numeric X/Y aggregation. Requested reference/threshold labels must remain visible with meaning/value/units; adjust supported placement/layout rather than deleting them. In dark mode inspect both X/Y axes, zero lines and grids explicitly.
+
+## Independent axis formatting
+
+When X and Y need individual formatting, enable `valueAxis.configureAxesSeparately=true` before configuring the separate axes through their declared property groups. The shared-axis defaults can otherwise prevent the intended percent formatting from taking effect. Keep scores numeric, establish whether their scale is 0–1 or 0–100, and avoid double scaling. Confirm both rendered axes, units, threshold values and tooltips; saved format strings alone are insufficient evidence.
+
+Semantic point colors need the native legend even without a Legend binding. Use supported group/class settings with meaningful names and matching colors, or report the exact limitation. Do not leave unexplained colors or manufacture a static key.
+
+## Package-verified binding contract
+
+Read [full capabilities](../capabilities/scatter.json) for this product's GUID, package version/hash, exact mappings, descriptions and property types. See [metadata and registration](../shared/authoring.md#metadata-and-registration) for source and package-handling rules.
+
+The display fields X-Axis and Y-Axis map to Measure roles `sourceNodes` and `targetNodes`; these names do not make this an edge-list graph. Matrix rows use `category` (up to nine levels); matrix columns use `legend` (one field). There is no `nodeSize` role in this Scatter package.
+
+| Display field | Internal role | Kind | Package condition range |
+|---|---|---|---|
+| X-Axis | `sourceNodes` | Measure | 0–1 |
+| Y-Axis | `targetNodes` | Measure | 0–1 |
+| Categories | `category` | Grouping | 0–9 |
+| Legend | `legend` | Grouping | 0–1 |
+| Label | `nodeName` | Measure | 0–1 |
+| Value Label | `nodeValue` | Measure | 0–1 |
+| Marker Color | `nodeColor` | Measure | 0–1 |
+| Marker Shape | `nodeShape` | Measure | 0–1 |
+| Marker Image | `nodeImage` | Measure | 0–1 |
+| Data Point Group | `nodeSettingsCategory` | Measure | 0–1 |
+| Tooltips | `tooltipFields` | Measure | 0–9 |
+
+Required initial bindings: `sourceNodes` AND `targetNodes`.
+
+[Minimal binding template](../../assets/examples/scatter/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
+
+## Acceptance
+
+Apply [point-chart review](../shared/point-chart-review.md) for decision regions, meaningful thresholds, effective axis formatting, marker density and legend consistency.
+
+Confirm intended point granularity and X/Y aggregation, outliers, overplotting, child states and selection. No hierarchy can be inferred from two numeric axes.
+
+Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
+
+
+## Axis titles within the report typography
+
+Axis titles must be subordinate to the chart title and proportionate to ticks, legends, controls and neighboring report text at normal whole-page size. A readable but dominant X/Y title fails design review. Inspect the exact product's effective font sizes, point/pixel units, responsive scaling and saved per-axis overrides; matching numeric values across products is not sufficient. Compare both axes and nearby charts after saving. Preserve meaningful axis names, units, threshold labels, point grain, values and scales; do not remove required meaning or enlarge the rest of the report to match an oversized axis. Apply the [concrete acceptance check](../shared/layout-and-readability-review.md#compact-controls-and-complete-small-category-review).
+
+## Persisted legend colors
+
+If supported Legend Colors settings do not affect the rendered marks/native legend, follow the [Scatter persistence case and diagnostic procedure](../shared/effective-formatting.md#scatter-legend-color-persistence-case). Compare a setting saved through the native format pane with the current file, and inspect effective member selectors and cached state. The observed persistence case is version-scoped evidence, not permission to populate internal caches from a catalog or a universal cache-writing recipe. Verify every required member and representative filtered states after correction.

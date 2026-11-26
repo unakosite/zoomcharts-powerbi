@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsScatterChartPaidA2C55E4B59078FDD51C4CD1C4D4E6623V9N8",
+  "query": {
+    "queryState": {
+      "sourceNodes": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "sourceNodes"
+              }
+            },
+            "queryRef": "ExampleModel.sourceNodes"
+          }
+        ]
+      },
+      "targetNodes": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "targetNodes"
+              }
+            },
+            "queryRef": "ExampleModel.targetNodes"
+          }
+        ]
+      }
+    }
+  }
+}

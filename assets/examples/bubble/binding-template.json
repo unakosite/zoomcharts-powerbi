@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsDrillDownBubblePro2B1E93FCC33E4BE6A2BF7A8B1AA7FACA",
+  "query": {
+    "queryState": {
+      "sourceNodes": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "sourceNodes"
+              }
+            },
+            "queryRef": "ExampleModel.sourceNodes"
+          }
+        ]
+      },
+      "targetNodes": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "targetNodes"
+              }
+            },
+            "queryRef": "ExampleModel.targetNodes"
+          }
+        ]
+      }
+    }
+  }
+}

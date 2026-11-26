@@ -1,0 +1,186 @@
+{
+  "name": "waterfall-standard",
+  "visualType": "ZoomChartsAdvancedWaterfallE77E4ED357DC402ABA005987437CF900",
+  "verifiedPackageVersion": "1.12.115.0",
+  "defaultsLayer": "skill-authoring-profile",
+  "status": "Declared base/profile properties and resolved styling scenarios are statically validated; actual rendering, inherited host effects and interactions still require report review.",
+  "objects": {
+    "toolbar": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "backBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "zoomOutBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "resetBtn": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "logScale": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "location": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "properties": {
+          "displayMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'inline'"
+              }
+            }
+          },
+          "alignHorizontal": {
+            "expr": {
+              "Literal": {
+                "Value": "'left'"
+              }
+            }
+          },
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "properties": {
+          "fontSizeUnit": {
+            "expr": {
+              "Literal": {
+                "Value": "'px'"
+              }
+            }
+          },
+          "responsiveFonts": {
+            "expr": {
+              "Literal": {
+                "Value": "'on'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "series1": [
+      {
+        "properties": {
+          "valueLabelsEnabled": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "seriesValueLabels1": [
+      {
+        "properties": {
+          "valueLabelPosition": {
+            "expr": {
+              "Literal": {
+                "Value": "'outsideTop'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "adaptation": {
+    "typography": "Preserve the encoded source font unit and responsive page sizing. Review apparent native/custom text at the intended viewing size. Change individual role sizes only for task requirements or demonstrated readability/balance defects.",
+    "colors": "Apply the authorized dimension/member palette through verified product selectors; inherited automatic colors are not evidence of compliance with a requested palette.",
+    "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
+    "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
+    "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
+    "waterfall": "Resolve each series and label group from the Waterfall schema. Reconcile initial/final totals, subtotals, signed changes and sort order; do not copy Combo seriesDefault or stacking properties."
+  },
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "typographyPolicy": {
+    "unit": "px",
+    "responsiveFonts": "on",
+    "reason": "Preserve the product source new-setup unit and screen/page scaling; do not reinterpret inherited numeric font sizes in a different unit."
+  },
+  "conditionalProfiles": {
+    "legend": {
+      "objects": {
+        "legend": [
+          {
+            "properties": {
+              "show": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "displayMode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'inline'"
+                  }
+                }
+              },
+              "alignHorizontal": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'left'"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "legendPolicy": {
+    "autoShowRoles": [],
+    "comparableSeriesRoles": [
+      "Values1",
+      "Values2"
+    ],
+    "explicitDecisionRequired": false,
+    "reason": "Show an identifying legend for a categorical encoding or multiple comparable series; hide redundant legends. Manual group/series styling needs an explicit show/hide decision."
+  }
+}

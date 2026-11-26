@@ -1,0 +1,93 @@
+{
+  "description": "Synthetic assignment-grain example; thresholds are fixture inputs.",
+  "target": 100,
+  "lowSatisfactionMaximum": 50,
+  "missingEmployeeImage": "silhouette.png",
+  "rows": [
+    {
+      "id": "a1",
+      "person": "p1",
+      "manager": null,
+      "kind": "employee",
+      "role": "Director",
+      "kpi": 110,
+      "satisfaction": 80,
+      "image": "synthetic-avatar.png"
+    },
+    {
+      "id": "a2",
+      "person": "p2",
+      "manager": "a1",
+      "kind": "employee",
+      "role": "Team lead",
+      "kpi": 100,
+      "satisfaction": 70,
+      "image": null
+    },
+    {
+      "id": "a3",
+      "person": "p3",
+      "manager": "a2",
+      "kind": "employee",
+      "role": "Consultant",
+      "kpi": 90,
+      "satisfaction": 40,
+      "image": null
+    },
+    {
+      "id": "a4",
+      "person": "p3",
+      "manager": "a1",
+      "kind": "employee",
+      "role": "Project lead",
+      "kpi": 105,
+      "satisfaction": 80,
+      "image": null
+    },
+    {
+      "id": "a5",
+      "person": "p4",
+      "manager": "missing-manager",
+      "kind": "employee",
+      "role": "Analyst",
+      "kpi": null,
+      "satisfaction": null,
+      "image": null
+    },
+    {
+      "id": "unit1",
+      "person": null,
+      "manager": "a1",
+      "kind": "structure",
+      "role": "Unit",
+      "kpi": null,
+      "satisfaction": null,
+      "image": null
+    },
+    {
+      "id": "vac1",
+      "person": null,
+      "manager": "unit1",
+      "kind": "vacancy",
+      "role": "Vacant role",
+      "kpi": null,
+      "satisfaction": null,
+      "image": null
+    }
+  ],
+  "expected": {
+    "assignments": 5,
+    "people": 4,
+    "scored": 4,
+    "above": 2,
+    "equal": 1,
+    "below": 1,
+    "missing": 1,
+    "lowSatisfaction": 1,
+    "missingManagers": [
+      "missing-manager"
+    ],
+    "suppliedImages": 1,
+    "fallbackImages": 4
+  }
+}

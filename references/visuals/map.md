@@ -1,0 +1,85 @@
+# Map — Filter
+
+Read [shared authoring](../shared/authoring.md) and [current defaults](../shared/preferred-defaults.md). Use this product's [standard preset](../../assets/presets/map-standard.json) through the [preset application rules](../shared/presets.md).
+
+Apply [shared feature checks](../shared/feature-review.md) to supported optional features, using this product's own roles and controls.
+
+## Data and hierarchy
+
+Required **display fields**: Latitude; Longitude.
+
+Use numeric geographic coordinates. Value is optional (documented default: 1). Check coordinate ranges and intended aggregation/location grain.
+
+## Formatting
+
+Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) with visual slug `map` and this product's [schema](../capabilities/map.json).
+
+## Geographic configuration
+
+Give geography, dense nodes and labels enough panel space. Frame all required nodes, boundaries and reach extents while preserving surrounding context; no fixed zoom or marker size is prescribed. `baseLayer.initialZoom` is an integer in the bundled schema. Geographic zoom is distinct from categorical drilling.
+
+Prefer supported `categoryColors.fill` settings for static identities, resolving actual selectors. This is distinct from Combo `dataColors.fill`. Track palette source and dimension/member colors and verify effective rendering, including after save/reopen for a demonstrated persistence issue. Do not hand-author `categoryColorCache`, invent selectors or use static DAX to conceal an unresolved mapping. If a supported UI color edit fails to persist, a temporary-color then intended-color edit can be investigated within authorized UI work; verify the exact saved color and fresh rendering rather than assuming that recovery works universally.
+
+Default ordinary nodes to `nodes.enableOutline=false`. If overlap or background contrast needs separation, use a subtle outline coordinated with the node/base palette; avoid strong black or dark outlines by default. Resolve color, opacity and width together against the whole page. Image nodes instead use `nodes.enableOutline=false` and `nodes.colorMode='no_fill'`; inspect `clusteredColorMode` for image-bearing clusters. Retain outside quantitative values with `nodes.valueLocation='outside'` and applicable visibility controls unless intentionally image-only. Size icons for recognition, retain requested label coverage and provide an intentional missing-image fallback.
+
+### Node clustering
+
+Decide clustering from actual location density, marker sizes, overlap and selection usability at the intended panel size and map frame. For a small set of mostly separated nodes, leave clustering off; a few overlaps alone do not justify grouping. Enable clustering when many overlapping nodes make individual locations difficult to read or select. Do not use a universal node-count threshold or rely on the manufacturer's inherited clustering choice.
+
+Resolve the selected package's Cluster Nodes setting and maximum clustering zoom control from its capabilities and documentation. Reassess initial, filtered and zoomed states, checking that individual locations remain reachable when clustering is enabled. Verify cluster aggregation and tooltip meaning separately from individual nodes. Configure only supported controls and test navigation/selection within current authorization.
+
+### Country shapes and selection
+
+For country-level reporting, enable a country shape layer by default so country areas can be selected as filter targets, unless the brief intentionally excludes this behavior. Use an available `shapeLayerN` with `show=true`, `layerType='builtIn'` and `layerShape='world'`; inspect the exact package contract and preserve intentional existing layers. This is a country-reporting adaptation, not a universal country layer for every point map.
+
+Keep shape fills and boundaries subtle beneath nodes. Resolve geographic assignment and country aggregation from the actual data, and check unmatched locations and no-data countries separately from true zero values. Configure supported shape selection and same-page Filter targets without inventing selection keys. Do not substitute Shape Map merely to add selectable country context.
+
+Show the country name when hovering its shape, with relevant measures where available. Node tooltips do not establish shape tooltips: use the shape popup/`shapeTooltipFields` contract, whose role is Measure, and a context-correct text measure if needed. Verify the actual hovered country's identity rather than assuming a bound name field proves it. Boundary loading, country assignment, shape selection/filtering and shape-tooltip content/style are separate outcomes; test each when authorized and preserve untested status otherwise.
+
+| Feature | Mechanism and check |
+|---|---|
+| Marker size | Numeric `radius` role and node sizing settings; pixel marker size is not geographic distance. |
+| Geographic reach | `nodeReachRadius`, an enabled `shapeLayerN.layerType='nodeReach'`, explicit `reachRadiusUnit` km/mi, matching data units and appropriate layering/opacity. Validate location grain, finite distances, blank/zero policy and all extents; do not inflate real distances merely to make contours visible. |
+| Category contributions on nodes | `nodes.pieChartOnNodes`, category grouping and quantitative contributions; inspect actual segments. Ring/hole geometry is a separate requirement, not proved by pie activation. |
+| Tooltip content | `tooltipFields` for location identity, plotted quantity and relevant metrics; `shapeTooltipFields` is separate. Default `popup.showLatLon=false` unless coordinates are requested. |
+| Node values | Resolve `value` grain, aggregation, units and inside/outside visibility independently of placement and marker size. Cluster value is an intended aggregate, not automatically node count. |
+| All-node labels | Resolve name/label/value roles, placement and outside styling. Count expected data, nonempty labels and readable labels separately. Do not substitute Top N or regional leaders unless requested. |
+| Custom regions | Inspect actual GeoJSON, not a Git LFS pointer/error page. Use enabled geoJson shape layers; verify boundaries, IDs, containment, unmatched/empty regions, aggregation and asynchronous readiness. Preserve separate context layers. Country totals do not establish regional allocations. |
+| Empty shapes | `shapeLayerN.treatEmptyShapesAsMin=false` unless requested; neutral fills and contrasting boundaries, separate from true zeros. |
+| Dark mode | This product declares `toolbar.darkMode`, not Donut's `darkMode.show`. Review surface, outlines, palette, labels and tooltip appearance separately. |
+
+Do not hide required node labels or numerical values to clear overlap. Improve panel space, framing and supported styling, then record any remaining occlusion precisely. Successful boundary loading is separate from correct geographic assignment and quantitative aggregation. Diagnose failing tile/geometry responses before choosing an alternative consistent with the brief.
+
+## Package-verified binding contract
+
+The supplied `image` role describes **URL** images; Shape Map's corresponding role describes Base64 content. Keep these product-specific descriptions separate.
+
+Read [full capabilities](../capabilities/map.json) for this product's GUID, package version/hash, exact mappings, descriptions and property types. See [metadata and registration](../shared/authoring.md#metadata-and-registration) for source and package-handling rules.
+
+Coordinates `latitude` and `longitude` are both Grouping roles. The matrix rows use `longitude`, with `latitude` in the values selection. Do not infer role kind from the matrix bucket. Optional `category` is a single Grouping field, not a nine-level hierarchy. Keep `tooltipFields` (nodes) separate from `shapeTooltipFields` (regions).
+
+| Display field | Internal role | Kind | Package condition range |
+|---|---|---|---|
+| Latitude | `latitude` | Grouping | 0–1 |
+| Longitude | `longitude` | Grouping | 0–1 |
+| Name | `name` | Grouping | 0–1 |
+| Value | `value` | Measure | 0–1 |
+| Reference Value | `referenceValue` | Measure | 0–1 |
+| Radius/Size (in pixels) | `radius` | Measure | 0–1 |
+| Node Reach Radius | `nodeReachRadius` | Measure | 0–1 |
+| Color | `color` | Measure | 0–1 |
+| Image | `image` | Measure | 0–1 |
+| Shape | `shape` | Measure | 0–1 |
+| Category | `category` | Grouping | 0–1 |
+| Aura | `aura` | Measure | 0–1 |
+| Label | `label` | Measure | 0–1 |
+| Node Tooltips | `tooltipFields` | Measure | 0–no declared max |
+| Shape Tooltips | `shapeTooltipFields` | Measure | 0–no declared max |
+
+Required initial bindings: `latitude` AND `longitude`.
+
+[Minimal binding template](../../assets/examples/map/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
+
+## Acceptance
+
+Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.

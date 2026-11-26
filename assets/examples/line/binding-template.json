@@ -1,0 +1,41 @@
+{
+  "visualType": "ZoomChartsDrillDownLineChartPro31E9921959FD4A32A769BEDFE624D1B0",
+  "query": {
+    "queryState": {
+      "Category": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Category"
+              }
+            },
+            "queryRef": "ExampleModel.Category"
+          }
+        ]
+      },
+      "Values1": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Values1"
+              }
+            },
+            "queryRef": "ExampleModel.Values1"
+          }
+        ]
+      }
+    }
+  }
+}

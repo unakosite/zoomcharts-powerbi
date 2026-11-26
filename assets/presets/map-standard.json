@@ -1,0 +1,685 @@
+{
+  "name": "map-standard",
+  "visualType": "ZoomChartsDrillDownMapPro6AFEEB10499543F282BD06EF315D5EAA",
+  "verifiedPackageVersion": "1.12.78.0",
+  "defaultsLayer": "skill-authoring-profile",
+  "status": "Declared base/profile properties and resolved styling scenarios are statically validated; actual rendering, inherited host effects and interactions still require report review.",
+  "objects": {
+    "toolbar": [
+      {
+        "properties": {
+          "zoom": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "reset": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "properties": {
+          "fontSizeUnit": {
+            "expr": {
+              "Literal": {
+                "Value": "'px'"
+              }
+            }
+          },
+          "responsiveFonts": {
+            "expr": {
+              "Literal": {
+                "Value": "'on'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "properties": {
+          "enableOutline": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "valueLocation": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outsideNodeLabels": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer1": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer2": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer3": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer4": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer5": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer6": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer7": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer8": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer9": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "shapeLayer10": [
+      {
+        "properties": {
+          "treatEmptyShapesAsMin": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "fillColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#E5E7EB'"
+                  }
+                }
+              }
+            }
+          },
+          "fillColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#94A3B8'"
+                  }
+                }
+              }
+            }
+          },
+          "outlineColorOpacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "outlineThickness": {
+            "expr": {
+              "Literal": {
+                "Value": "1L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "popup": [
+      {
+        "properties": {
+          "showLatLon": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "baseLayer": [
+      {
+        "properties": {
+          "autoFocus": {
+            "expr": {
+              "Literal": {
+                "Value": "'auto'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "adaptation": {
+    "typography": "Preserve the encoded source font unit and responsive page sizing. Review apparent native/custom text at the intended viewing size. Change individual role sizes only for task requirements or demonstrated readability/balance defects.",
+    "colors": "Choose category identity or coordinated measure/base colors from the shared page color strategy. Apply supported selectors and inspect effective colors; do not hand-author caches.",
+    "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
+    "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
+    "toolbar": "Geographic controls differ from categorical controls; there is no declared common outside-placement key. Verify plot/label clearance.",
+    "geography": "Resolve coordinates, quantities, aggregation and actual shape layers. Auto focus is a starting behavior, not proof of complete extents: review settled markers and outside labels after layout at every target panel size. If edges clip, reduce the supported maximum auto-focus zoom or use a deliberate verified framing override for the report; do not author saved internal state. Keep no-data shapes neutral and distinguish them from valid low/zero values. For country-level reporting enable an available built-in world shape layer, subtle fills/boundaries, country selection/filter targets and country-name shape tooltips. Resolve aggregation and test these separately from node behavior when authorized.",
+    "images": "For requested images override ordinary-node outlines/fill through this product’s declared controls. Retain outside numerical values unless an image-only exception is intentional.",
+    "outlines": "Ordinary nodes default to no outline. Add a subtle palette-coordinated outline only when separation requires it; avoid strong black/dark outlines by default."
+  },
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "typographyPolicy": {
+    "unit": "px",
+    "responsiveFonts": "on",
+    "reason": "Preserve the product source new-setup unit and screen/page scaling; do not reinterpret inherited numeric font sizes in a different unit."
+  },
+  "conditionalProfiles": {}
+}

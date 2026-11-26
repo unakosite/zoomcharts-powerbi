@@ -1,0 +1,61 @@
+# Shape Map — Filter
+
+Read [shared authoring](../shared/authoring.md) and [current defaults](../shared/preferred-defaults.md). Use this product's [standard preset](../../assets/presets/shape-map-standard.json) through the [preset application rules](../shared/presets.md).
+
+Apply [shared feature checks](../shared/feature-review.md) to supported optional features, using this product's own roles and controls.
+
+## Data and hierarchy
+
+Required initial display fields: Latitude; Longitude.
+
+Bind the latitude and longitude columns through the exact Grouping roles below. This is a coordinate/node map with shape layers, not a native region-key field-well contract.
+
+## Formatting
+
+Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) with visual slug `shape-map` and this product's [schema](../capabilities/shape-map.json).
+
+## Geographic layers
+
+Use the verified coordinate/node contract below; do not fabricate a native region-key field well. Configure shape layers through their declared properties, inspect actual geometry responses and verify node/shape assignment, aggregation and tooltip grain independently. Keep no-data fills neutral with visible boundaries and preserve surrounding context unless an isolated region view is requested.
+
+The standard preset provides geographic controls, ordinary-node outlines and outside numerical placement. Image nodes require product-supported no-fill/no-outline overrides; preserve numerical information and deliberate missing-image fallback. Never copy Map or Donut dark-mode/toolbar keys without checking this product's schema.
+
+## Package-verified binding contract
+
+The supplied `image` role specifically describes **Base64** image content. Map's corresponding role describes URL images; do not copy that source format into Shape Map.
+
+Read [full capabilities](../capabilities/shape-map.json) for this product's GUID, package version/hash, exact mappings, descriptions and property types. See [metadata and registration](../shared/authoring.md#metadata-and-registration) for source and package-handling rules.
+
+The Shape Map package declares `latitude` and `longitude` as **Grouping** roles, each maximum one column. Its matrix rows bind `longitude`; its matrix values selection includes `latitude` and the remaining roles; matrix columns reference the empty string, which is not a role to populate. Latitude's presence in matrix values does not change its Grouping kind: use the coordinate column, not a fabricated numeric measure role. The initial authoring recipe requires both coordinate fields even though the package conditions permit zero to allow an unpopulated visual.
+
+There is no Location, Region, Shape Key or Category hierarchy role in this package. `category` is an optional single Grouping field; `shape` is an optional Measure-kind marker-shape field, not a region identifier. Shape layers are configured through object properties. `tooltipFields` and `shapeTooltipFields` are separate Measure-kind roles with no declared maximum. A text-valued auxiliary Measure role is not automatically a numeric requirement.
+
+`value` and `referenceValue` are optional Measure-kind roles. `name` is an optional Grouping role; `label` is Measure-kind. `radius` is the optional Radius/Size (in pixels) role; `nodeReachRadius` is separate. The metadata contains no external-region-file binding role. Retain the documented Map versus Shape Map resource distinction; runtime node/region assignment, layer behavior and aggregation still need a working report check.
+
+| Display field | Internal role | Kind | Package condition range |
+|---|---|---|---|
+| Latitude | `latitude` | Grouping | 0–1 |
+| Longitude | `longitude` | Grouping | 0–1 |
+| Name | `name` | Grouping | 0–1 |
+| Value | `value` | Measure | 0–1 |
+| Reference Value | `referenceValue` | Measure | 0–1 |
+| Radius/Size (in pixels) | `radius` | Measure | 0–1 |
+| Node Reach Radius | `nodeReachRadius` | Measure | 0–1 |
+| Color | `color` | Measure | 0–1 |
+| Image | `image` | Measure | 0–1 |
+| Shape | `shape` | Measure | 0–1 |
+| Category | `category` | Grouping | 0–1 |
+| Aura | `aura` | Measure | 0–1 |
+| Label | `label` | Measure | 0–1 |
+| Node Tooltips | `tooltipFields` | Measure | 0–no declared max |
+| Shape Tooltips | `shapeTooltipFields` | Measure | 0–no declared max |
+
+Required initial bindings: `latitude` AND `longitude`.
+
+[Minimal binding template](../../assets/examples/shape-map/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
+
+## Acceptance
+
+Verify node-to-region assignment, shape-layer boundaries, geographic coverage, node versus shape tooltip aggregation, selection and reset after the actual data contract is established. Do not assume a native Power BI Shape Map key-binding contract.
+
+Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.

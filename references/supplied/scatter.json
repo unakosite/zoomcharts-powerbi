@@ -1,0 +1,245 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Scatter PRO AI Reference.docx",
+  "source_document_sha256": "6d6c4e280336abd87425054fd6b210c377962c2242d82b730ee2fafb69d964c2",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 219,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 1887,
+  "hyperlink_occurrences": 740,
+  "unique_external_targets": 227,
+  "network_requests": 0,
+  "full_text_entry_count": 219,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [],
+  "purpose": "Drill Down Scatter PRO plots numerical X-Axis and Y-Axis values on a Cartesian coordinate plane. Categories can define a drill-down hierarchy, while Legend groups points independently. Markers, labels, reference thresholds, regression lines, and shaded areas can be customized.",
+  "key_relationships": [
+    "X-Axis and Y-Axis are required. Without Categories or Legend, the values aggregate to one data point. Repeated category values also aggregate their X and Y values.",
+    "Categories defines the drill-down hierarchy and supports field parameters. Legend groups points independently. Used alone, Legend supports one column, up to 100 unique values, and no drill-down.",
+    "Configure Axes Separately creates independent Value Axis X and Value Axis Y settings. Otherwise, Value Axis settings apply to both axes.",
+    "Data Point Group recognizes group1 through group9. Enable the required groups under Customize Groups, then select a group in the relevant Apply Setting To control. Enabled group formatting overrides defaults; Size settings apply globally.",
+    "Data-driven Marker Color and Marker Shape require their Dynamic modes. Marker Image requires Base64 Data URIs and Show Images. Marker Detail Min Size can hide labels and images until a marker is large enough.",
+    "The visual supports up to four horizontal and four vertical thresholds, and eight independently configured shaded areas. Regression lines can represent all points, legend groups, or both.",
+    "Scatter has no Marker Size data field. Its Min Visible Size and Max Visible Size settings control automatic marker sizing and visibility; 0 enables automatic sizing."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Scatter PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Scatter PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Scatter PRO plots numerical X-Axis and Y-Axis values on a Cartesian coordinate plane. Categories can define a drill-down hierarchy, while Legend groups points independently. Markers, labels, reference thresholds, regression lines, and shaded areas can be customized."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its documentation path and source URL, followed by the full description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the data fields, aggregation, selected formatting group, and prerequisite toggles before recommending a configuration. Preserve setting labels and distinguish default formatting from group-specific overrides. Use the licensing table for this product when assessing feature availability."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Data Fields defines X-Axis, Y-Axis, Categories, Legend, labels, marker appearance, Data Point Group, and Tooltips."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features describes drill-down, selection, filtering, axis and marker customization, area shading, thresholds, regression lines, images, bookmarks, drillthrough, context menus, and themes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers legends, axes, regression lines, data points, labels, category colors, thresholds, area shading, tooltips, navigation, the toolbar, dark mode, and advanced controls."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains panning, drilling, zooming, resetting, legend visibility, and point, rectangular, and lasso selections."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode. Use this visual-specific comparison when answering licensing questions."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "X-Axis and Y-Axis are required. Without Categories or Legend, the values aggregate to one data point. Repeated category values also aggregate their X and Y values."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Categories defines the drill-down hierarchy and supports field parameters. Legend groups points independently. Used alone, Legend supports one column, up to 100 unique values, and no drill-down."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Configure Axes Separately creates independent Value Axis X and Value Axis Y settings. Otherwise, Value Axis settings apply to both axes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Data Point Group recognizes group1 through group9. Enable the required groups under Customize Groups, then select a group in the relevant Apply Setting To control. Enabled group formatting overrides defaults; Size settings apply globally."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Data-driven Marker Color and Marker Shape require their Dynamic modes. Marker Image requires Base64 Data URIs and Show Images. Marker Detail Min Size can hide labels and images until a marker is large enough."
+    },
+    {
+      "style": "ListBullet",
+      "text": "The visual supports up to four horizontal and four vertical thresholds, and eight independently configured shaded areas. Regression lines can represent all points, legend groups, or both."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Scatter has no Marker Size data field. Its Min Visible Size and Max Visible Size settings control automatic marker sizing and visibility; 0 enables automatic sizing."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Use As Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend Colors"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend Shapes"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Value Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Regression Line"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Data Points"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Inside Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Outside Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Category Colors"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Thresholds"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Area Shading"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Navigation"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Dark Mode"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 219,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 4
+}

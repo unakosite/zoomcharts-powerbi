@@ -1,0 +1,137 @@
+"""Resolve conditional styling without modifying a report or inventing bindings."""
+import copy
+import re
+
+def literal(value):
+    if isinstance(value,bool):raw=str(value).lower()
+    elif isinstance(value,str):raw="'"+value.replace("'","''")+"'"
+    elif type(value) is int:raw=str(value)+'L'
+    else:raise ValueError('Unsupported preset literal value.')
+    return {'expr':{'Literal':{'Value':raw}}}
+
+def setting(objects,group,prop):
+    raw=next((entry['properties'][prop].get('expr',{}).get('Literal',{}).get('Value')
+              for entry in objects.get(group,[]) if prop in entry.get('properties',{})),None)
+    if raw in ('true','false'):return raw=='true'
+    if isinstance(raw,str) and raw.startswith("'") and raw.endswith("'"):return raw[1:-1].replace("''", "'")
+    if isinstance(raw,str) and re.fullmatch(r'-?\d+L?',raw):return int(raw.rstrip('L'))
+    return raw
+
+def put(objects,group,**properties):
+    entry=next((item for item in objects.get(group,[]) if not item.get('selector')),None)
+    if entry is None:
+        entry={'properties':{}}
+        objects.setdefault(group,[]).append(entry)
+    entry['properties'].update({key:literal(value) for key,value in properties.items()})
+
+def merge_objects(objects,overrides):
+    for group,entries in overrides.items():
+        for entry in entries:
+            if entry.get('selector'):raise ValueError('Generic conditional profiles cannot invent selectors.')
+            target=next((item for item in objects.get(group,[]) if not item.get('selector')),None)
+            if target is None:
+                target={'properties':{}};objects.setdefault(group,[]).append(target)
+            target['properties'].update(copy.deepcopy(entry['properties']))
+
+def bindings(visual):
+    body=visual.get('visual',visual)
+    state=body.get('query',{}).get('queryState',{})
+    return body,{role:len(entry.get('projections',[])) for role,entry in state.items()}
+
+def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto'):
+    if profile not in ('standard','stacked'):raise ValueError('Profile must be standard or stacked.')
+    if legend not in ('auto','show','hide'):raise ValueError('Legend must be auto, show or hide.')
+    body,counts=bindings(visual)
+    kind=body.get('visualType')
+    if kind and kind.removesuffix('_OrgStore')!=preset['visualType']:
+        raise ValueError('Target visual identity differs from the Filter preset; do not apply it to Pin or another product.')
+    result=copy.deepcopy(preset);objects=result['objects']
+    policy=preset.get('legendPolicy',{})
+    series=[role for role in policy.get('comparableSeriesRoles',[]) if counts.get(role,0)]
+    categorical=any(counts.get(role,0) for role in policy.get('autoShowRoles',[]))
+    decision='No legend object is declared for this product.'
+    if 'legend' in objects:
+        if legend=='auto' and policy.get('explicitDecisionRequired'):
+            raise ValueError('This product requires an explicit --legend show or --legend hide decision for its encoding; do not infer it from node count.')
+        show=legend=='show' or legend=='auto' and (categorical or len(series)>1)
+        if show:
+            merge_objects(objects,preset['conditionalProfiles']['legend']['objects'])
+        else:put(objects,'legend',show=False)
+        decision='Explicit '+legend if legend!='auto' else 'Categorical encoding' if categorical else 'Multiple comparable series' if len(series)>1 else 'Redundant single encoding'
+        # Named Donut/Pie slices already identify their categorical encoding.
+        # Explicit show/hide remains authoritative for independent meanings/access.
+        if legend=='auto' and preset.get('name') in ('donut-standard','pie-standard'):
+            effective_labels=copy.deepcopy(objects.get('labels',[]))
+            effective={'labels':effective_labels}
+            for entry in body.get('objects',{}).get('labels',[]):
+                if not entry.get('selector'):
+                    merge_objects(effective,{'labels':[entry]})
+            named=(setting(effective,'labels','show') is True and
+                   setting(effective,'labels','enableDataNameLabel') is True)
+            if named:
+                put(objects,'legend',show=False)
+                decision='Named slice labels; verify rendered coverage and independent encodings'
+            elif counts.get('Category',0):
+                merge_objects(objects,preset['conditionalProfiles']['legend']['objects'])
+                decision='Category names disabled; native legend identifies slices'
+    elif legend=='show':raise ValueError('This product has no bundled legend object; do not copy another product\u2019s properties.')
+    if profile=='stacked':
+        stack=preset.get('conditionalProfiles',{}).get('stacked')
+        if not stack:raise ValueError('No stacked profile for this product.')
+        if not series:raise ValueError('Stack styling requires at least one bound numeric series.')
+        if len(series)<2 and not categorical:raise ValueError('A stack needs a categorical split or multiple comparable measures.')
+        merge_objects(objects,stack['objects'])
+        for role in series:
+            index=int(role.removeprefix('Values'))
+            for group,properties in stack.get('boundSeriesProperties',{}).items():
+                put(objects,group,**{key.format(n=index):value for key,value in properties.items()})
+            # Desktop may normalize per-series inheritance flags when saving.
+            # Persist the actual label styling with the bound slot instead of
+            # relying on a flag to keep inheriting global defaults.
+            for group in ('seriesValueLabelsDefault','seriesTotalValueLabelsDefault'):
+                target=next(entry['properties'] for entry in objects[group] if not entry.get('selector'))
+                base={key:copy.deepcopy(value) for key,value in target.items()
+                      if not re.search(r'\d$',key) and key not in ('default','seriesValueLabelSettingSelector','seriesTotalValueLabelSettingSelector')}
+                target.update({key+str(index):value for key,value in base.items()})
+                put(objects,group,**{f'useDefaults{index}':False})
+            put(objects,'seriesDefault',**{f'splitByLegend{index}':categorical})
+        put(objects,'seriesDefault',splitByLegend=categorical)
+    labelled=list(series)
+    supported=bool(series) and len(policy.get('comparableSeriesRoles',[]))==25
+    if supported:
+        if label_series=='auto':
+            if profile=='standard' and len(series)>1 and setting(objects,'legend','show') is True:
+                raise ValueError('Choose --label-series ValuesN, a bound-role list, or all based on analytical meaning; multiple series cannot be selected by binding order.')
+        elif label_series=='all':
+            labelled=list(series)
+        else:
+            labelled=label_series.split(',')
+            if not labelled or len(labelled)!=len(set(labelled)) or any(role not in series for role in labelled):
+                raise ValueError('Label series must be auto, all, or unique bound ValuesN roles separated by commas.')
+        for role in series:
+            index=int(role.removeprefix('Values'));enabled=role in labelled
+            # Materialize both declared direct and normalized locations where supplied.
+            if 'seriesDefault' in objects:
+                put(objects,'seriesDefault',**{f'valueLabelsEnabled{index}':enabled})
+                if labelled!=series:
+                    # Explicit label switches need customized slots to take effect.
+                    # Preserve the base type so Line cannot inherit a column slot.
+                    put(objects,'seriesDefault',**{f'customize{index}':True, f'useDefaults{index}':False,
+                        f'type{index}':setting(objects,'seriesDefault','type')})
+                    for entry in objects.get('seriesValueLabelsDefault',[]):
+                        if entry.get('selector'):continue
+                        base={key:copy.deepcopy(value) for key,value in entry['properties'].items()
+                              if not re.search(r'\d$',key) and key not in ('default','seriesValueLabelSettingSelector')}
+                        entry['properties'].update({key+str(index):value for key,value in base.items()})
+            if 'seriesValueLabelsDefault' in objects:
+                # Saved label-card switches can override the series enabling flag.
+                # Set after style inheritance so a copied show value cannot undo selection.
+                put(objects,'seriesValueLabelsDefault',**{f'show{index}':enabled})
+            if f'series{index}' in objects or 'seriesDefault' not in objects:
+                put(objects,f'series{index}',valueLabelsEnabled=enabled)
+    elif label_series!='auto':
+        raise ValueError('Explicit label-series selection requires a supported bound multi-series product.')
+    result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
+        'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,
+        'limits':'Resolved configuration only; validate schema/model and review the rendered report. Existing overrides and generated series still need reconciliation.'}
+    return result

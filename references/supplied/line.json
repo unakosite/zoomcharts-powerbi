@@ -1,0 +1,267 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Line PRO AI Reference.docx",
+  "source_document_sha256": "075c97cc2f8ea7489aa549220599ad1fc2bc8a4f2678ca63937129816a243c2b",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 293,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 3180,
+  "hyperlink_occurrences": 767,
+  "unique_external_targets": 300,
+  "network_requests": 0,
+  "full_text_entry_count": 293,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [
+    {
+      "topic": "Category hierarchy maximum",
+      "source_statements": "Category article says 9 levels; paid-fields table says 12 category columns.",
+      "package_metadata": "The bundled package declares Category maximum 12.",
+      "handling": "Preserve both source claims and package schema. Verify the target version/report before promising 10–12 levels."
+    }
+  ],
+  "purpose": "Drill Down Line PRO displays up to 25 numerical series as lines across categories. Category defines the X-axis and drill-down hierarchy, while each Series field supplies a numerical measure positioned on the Y-axis. Lines, markers, labels, axes, thresholds, and series-specific formatting can be customized.",
+  "key_relationships": [
+    "Add Category columns from the highest hierarchy level to the lowest. Each Series field holds one numerical measure; the visual supports up to 25 series.",
+    "Use Series > Apply Settings To to select the default configuration or an individual series. Individual-series settings and default inheritance must be considered before applying conditional formatting or other overrides.",
+    "Line appearance is controlled through Outline Type, Outline Smoothing, Stepped Outline, line width and color, and Outline Marker settings.",
+    "Secondary Y-Axis is disabled by default. Enable it and assign a series through its Value Axis setting. Gridlines belong to the Primary Y-Axis.",
+    "Legend splits series into segments. The Color field supplies data-driven colors. Dynamic Threshold fields supply values and automatically enable the corresponding thresholds.",
+    "Use the product-specific Free vs Paid Fields comparison when checking licensing requirements. Source examples describe configurations rather than universal defaults."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down Line PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down Line PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down Line PRO displays up to 25 numerical series as lines across categories. Category defines the X-axis and drill-down hierarchy, while each Series field supplies a numerical measure positioned on the Y-axis. Lines, markers, labels, axes, thresholds, and series-specific formatting can be customized."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Source examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, selected formatting group, and prerequisite fields or toggles before recommending a configuration. Preserve setting labels and distinguish shared defaults from overrides. Use this product's licensing comparison and observe the source inconsistencies identified in this reference."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Category and at least one Series field are required. Optional fields are Legend, Color, Dynamic Threshold 1 to 2, and Tooltip Content."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers line styles, touch interaction, multiple series, legends, thresholds, filtering, conditional formatting, default and individual-series settings, bookmarks, drillthrough, context menus, and themes."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers series, line outlines and markers, labels, stacking, the X-axis, both Y-axes, thresholds, legends, breadcrumbs, tooltips, the toolbar, navigation arrows, selection, dark mode, and advanced controls."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains drill-down and drill-up, selecting data, multiple and inverse selections, zooming, scrolling, linear or logarithmic views, and legend visibility."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Add Category columns from the highest hierarchy level to the lowest. Each Series field holds one numerical measure; the visual supports up to 25 series."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use Series > Apply Settings To to select the default configuration or an individual series. Individual-series settings and default inheritance must be considered before applying conditional formatting or other overrides."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Line appearance is controlled through Outline Type, Outline Smoothing, Stepped Outline, line width and color, and Outline Marker settings."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Secondary Y-Axis is disabled by default. Enable it and assign a series through its Value Axis setting. Gridlines belong to the Primary Y-Axis."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Legend splits series into segments. The Color field supplies data-driven colors. Dynamic Threshold fields supply values and automatically enable the corresponding thresholds."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use the product-specific Free vs Paid Fields comparison when checking licensing requirements. Source examples describe configurations rather than universal defaults."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "The Category article documents up to 9 hierarchy levels, while the paid-fields table lists up to 12 category columns. These source statements conflict; verify the limit for the visual version in use."
+    },
+    {
+      "style": "",
+      "text": "The Interactivity article uses the word column in its drill-down instruction. Interpret this in the context of Line PRO data points rather than inferring a column-series chart type."
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Use As Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Data"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Breadcrumbs"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > X-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Primary Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Secondary Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Thresholds"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Total Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Stacking"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Data Colors"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Dark Mode"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Navigation Arrows"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Selection and Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 292,
+  "newly_indexed_urls": 1,
+  "replaced_cached_articles": 5
+}

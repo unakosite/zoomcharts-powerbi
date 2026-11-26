@@ -1,0 +1,229 @@
+{
+  "name": "scatter-standard",
+  "visualType": "ZoomChartsScatterChartPaidA2C55E4B59078FDD51C4CD1C4D4E6623V9N8",
+  "verifiedPackageVersion": "1.8.310.0",
+  "defaultsLayer": "skill-authoring-profile",
+  "status": "Declared base/profile properties and resolved styling scenarios are statically validated; actual rendering, inherited host effects and interactions still require report review.",
+  "objects": {
+    "toolbar": [
+      {
+        "properties": {
+          "zoomControl": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "fitToScreen": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "drillUp": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "reset": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "properties": {
+          "displayMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'inline'"
+              }
+            }
+          },
+          "alignHorizontal": {
+            "expr": {
+              "Literal": {
+                "Value": "'left'"
+              }
+            }
+          },
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "advanced": [
+      {
+        "properties": {
+          "fontSizeUnit": {
+            "expr": {
+              "Literal": {
+                "Value": "'pt'"
+              }
+            }
+          },
+          "responsiveFonts": {
+            "expr": {
+              "Literal": {
+                "Value": "'on'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "properties": {
+          "labelEnabled": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "labelLocation": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          },
+          "valueEnabled": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "valueLocation": {
+            "expr": {
+              "Literal": {
+                "Value": "'outside'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outsideLabels": [
+      {
+        "properties": {
+          "fontSizeMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'fixed'"
+              }
+            }
+          },
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "9L"
+              }
+            }
+          },
+          "position": {
+            "expr": {
+              "Literal": {
+                "Value": "'above'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "insideLabels": [
+      {
+        "properties": {
+          "fontSizeMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'fixed'"
+              }
+            }
+          },
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "9L"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "adaptation": {
+    "typography": "Preserve the encoded source font unit and responsive page sizing. Review apparent native/custom text at the intended viewing size. Change individual role sizes only for task requirements or demonstrated readability/balance defects.",
+    "colors": "Apply the authorized dimension/member palette through verified product selectors; inherited automatic colors are not evidence of compliance with a requested palette.",
+    "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
+    "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
+    "toolbar": "No common show/location container is declared. Keep zoom/fit/reset and drill-up available where meaningful; verify actual controls and plot clearance.",
+    "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
+    "points": "Resolve point grain, numeric aggregations, label data and density. Adapt visible-size clamps and group overrides without inventing a data-size role. Image nodes require recognizable icons and no underlying fill/outline.",
+    "nodeTypography": "Use the encoded product-specific label size with responsive page scaling. Node magnitude must not make smaller members unreadable or larger members dominate the typography; review suppression, label overlap and point density."
+  },
+  "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
+  "typographyPolicy": {
+    "unit": "pt",
+    "responsiveFonts": "on",
+    "reason": "Preserve the product source new-setup unit and screen/page scaling; do not reinterpret inherited numeric font sizes in a different unit."
+  },
+  "conditionalProfiles": {
+    "legend": {
+      "objects": {
+        "legend": [
+          {
+            "properties": {
+              "show": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "displayMode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'inline'"
+                  }
+                }
+              },
+              "alignHorizontal": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'left'"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "legendPolicy": {
+    "autoShowRoles": [
+      "legend",
+      "nodeSettingsCategory"
+    ],
+    "comparableSeriesRoles": [],
+    "explicitDecisionRequired": false,
+    "reason": "Show an identifying legend for a categorical encoding or multiple comparable series; hide redundant legends. Manual group/series styling needs an explicit show/hide decision."
+  }
+}

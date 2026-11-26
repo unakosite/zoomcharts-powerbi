@@ -1,0 +1,58 @@
+{
+  "visualType": "ZoomChartsDrillDownGraphProA2C55E4B59078FDD51C4CD1C4D4E6623V8N8",
+  "query": {
+    "queryState": {
+      "fromNodes": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "fromNodes"
+              }
+            },
+            "queryRef": "ExampleModel.fromNodes"
+          }
+        ]
+      },
+      "toNodes": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "toNodes"
+              }
+            },
+            "queryRef": "ExampleModel.toNodes"
+          }
+        ]
+      },
+      "Size": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Size"
+              }
+            },
+            "queryRef": "ExampleModel.Size"
+          }
+        ]
+      }
+    }
+  }
+}

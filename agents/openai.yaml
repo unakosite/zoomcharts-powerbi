@@ -1,0 +1,3 @@
+interface:
+  display_name: "ZoomCharts Power BI"
+  short_description: "Filter visuals by default; Pin on explicit request"

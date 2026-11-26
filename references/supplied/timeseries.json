@@ -1,0 +1,257 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down TimeSeries PRO AI Reference.docx",
+  "source_document_sha256": "156761d178c784a08caa1155d5b073f5dcea54b75aa19f923b0652d8bdd4b6d1",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T13:32:13.494403+00:00",
+  "entry_count": 306,
+  "complete_source_tables": 3,
+  "source_paragraph_count": 2582,
+  "hyperlink_occurrences": 849,
+  "unique_external_targets": 321,
+  "network_requests": 0,
+  "full_text_entry_count": 306,
+  "empty_entries": [],
+  "content_role": "reference_data",
+  "discrepancies": [],
+  "purpose": "Drill Down TimeSeries PRO builds a time-based chart from a single Date field and one or more numerical Series fields. It automatically aggregates dates into time units and supports up to 25 series displayed as columns, lines, or areas, with time navigation, stacking, thresholds, and independent formatting.",
+  "key_relationships": [
+    "Add Date as a single field, not a Power BI hierarchical view. The visual automatically creates the time hierarchy from datetime values.",
+    "Each Series field accepts one numerical column, with up to 25 separate series. The documentation describes limited DAX-measure support: using a DAX measure in any series makes the date hierarchy default to its lowest level.",
+    "Use Timeline PRO when custom date hierarchies or full DAX support are required. Do not transfer Timeline's Date Hierarchy and Date Value field requirements to TimeSeries.",
+    "Values enables the time units available as drill-down levels. Initial Display Unit chooses the aggregation level shown on initial report load.",
+    "Series Configuration controls each series independently, including chart type, fill, outline, stacking, and clustering. Primary and Secondary Y-Axis settings control different value ranges.",
+    "Use as Filter controls report filtering; Filter Trigger determines whether filtering occurs only on time selection or on any action. A time-range selection can be resized, cleared, or drilled into.",
+    "Tooltip Date Mode controls date formatting. Manual Date Format uses the documented format tokens and examples. Preserve token case and distinguish tooltip formatting from the date data type."
+  ],
+  "document_preamble": [
+    {
+      "style": "Title",
+      "text": "Drill Down TimeSeries PRO"
+    },
+    {
+      "style": "Subtitle",
+      "text": "Features and settings reference for AI use"
+    },
+    {
+      "style": "",
+      "text": "ZoomCharts custom visual for Microsoft Power BI"
+    },
+    {
+      "style": "",
+      "text": "Documentation snapshot 23 November 2026"
+    },
+    {
+      "style": "",
+      "text": "This reference explains how to configure Drill Down TimeSeries PRO and how its data fields, formatting settings, and interactions work together. Use it as context for an AI assistant answering configuration questions, suggesting visual designs, or explaining setting dependencies."
+    },
+    {
+      "style": "",
+      "text": "Drill Down TimeSeries PRO builds a time-based chart from a single Date field and one or more numerical Series fields. It automatically aggregates dates into time units and supports up to 25 series displayed as columns, lines, or areas, with time navigation, stacking, thresholds, and independent formatting."
+    },
+    {
+      "style": "Heading1",
+      "text": "How to use this reference"
+    },
+    {
+      "style": "",
+      "text": "Each entry identifies its full documentation path and source URL, followed by the description. The path distinguishes settings with the same name in different groups. Treat documented options, ranges, defaults, and availability conditions as constraints. A setting described without a default does not establish a default. Examples describe configurations rather than universal requirements."
+    },
+    {
+      "style": "",
+      "text": "Identify the required data fields, formatting group, selected series or layer, and prerequisite fields or toggles before recommending a configuration. Preserve setting labels, supported field types, and default inheritance. Use this product's licensing comparison when assessing feature availability."
+    },
+    {
+      "style": "Heading1",
+      "text": "Configuration map"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Date and at least one Series field are required. Date accepts one date or datetime column; each numerical series must be added to its own Series field."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Features covers chart types, aggregation, time-unit drilling, predefined time spans, multiple series, legends, local time, thresholds, stacks and clusters, outlines, filtering, bookmarks, drillthrough, context menus, themes, and reference lines."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Formatting Options covers time units, both Y-axes, the X-axis, series configuration, labels, stacking, column padding, thresholds, holiday highlighting, tooltips, fill colors, the toolbar, selection, and advanced controls."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Interactivity explains time-unit drilling, changing the visible period, scrolling, zooming, selecting or modifying a time range, changing granularity, and toggling the value-axis scale."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Free vs Paid Fields compares licensed capabilities with Free Mode."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Key relationships"
+    },
+    {
+      "style": "ListBullet",
+      "text": "Add Date as a single field, not a Power BI hierarchical view. The visual automatically creates the time hierarchy from datetime values."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Each Series field accepts one numerical column, with up to 25 separate series. The documentation describes limited DAX-measure support: using a DAX measure in any series makes the date hierarchy default to its lowest level."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use Timeline PRO when custom date hierarchies or full DAX support are required. Do not transfer Timeline's Date Hierarchy and Date Value field requirements to TimeSeries."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Values enables the time units available as drill-down levels. Initial Display Unit chooses the aggregation level shown on initial report load."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Series Configuration controls each series independently, including chart type, fill, outline, stacking, and clustering. Primary and Secondary Y-Axis settings control different value ranges."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Use as Filter controls report filtering; Filter Trigger determines whether filtering occurs only on time selection or on any action. A time-range selection can be resized, cleared, or drilled into."
+    },
+    {
+      "style": "ListBullet",
+      "text": "Tooltip Date Mode controls date formatting. Manual Date Format uses the documented format tokens and examples. Preserve token case and distinguish tooltip formatting from the date data type."
+    },
+    {
+      "style": "",
+      "text": ""
+    },
+    {
+      "style": "Heading1",
+      "text": "Reference contents"
+    },
+    {
+      "style": "",
+      "text": "Use the Word Navigation pane to browse headings. The following sections follow the documentation hierarchy. Each setting retains its full parent path."
+    },
+    {
+      "style": "",
+      "text": "Quickstart"
+    },
+    {
+      "style": "",
+      "text": "Data Fields"
+    },
+    {
+      "style": "",
+      "text": "Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Paid Features"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > License"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Use as Filter"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Legend"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Filter Trigger"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Values"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Primary Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Secondary Y-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > X-Axis"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Column Padding"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Stack settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Thresholds"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Holiday Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Toolbar"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Tooltip"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Fill Color Settings"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Configuration"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Series Value Labels"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Selection and Highlight"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Dark Mode"
+    },
+    {
+      "style": "",
+      "text": "Formatting Options > Advanced"
+    },
+    {
+      "style": "",
+      "text": "Interactivity"
+    },
+    {
+      "style": "",
+      "text": "Free vs Paid Fields"
+    },
+    {
+      "style": "",
+      "text": ""
+    }
+  ],
+  "exported_links_note": "Origin substitution is local normalization, not live URL verification.",
+  "matching_existing_urls": 306,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 4
+}

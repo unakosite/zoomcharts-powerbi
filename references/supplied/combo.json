@@ -1,0 +1,30 @@
+{
+  "kind": "user_supplied_docx",
+  "source_file_name": "Drill Down Combo PRO AI Reference.docx",
+  "source_document_sha256": "0b39f6b10f4e2b9ba5cf5a198482f702ca4203975f6f5eab296c4476c349d03d",
+  "document_snapshot_date": "2026-11-23",
+  "imported_at": "2026-11-23T10:46:07.273355+00:00",
+  "entry_count": 343,
+  "matching_existing_urls": 343,
+  "newly_indexed_urls": 0,
+  "replaced_cached_articles": 7,
+  "complete_source_tables": 2,
+  "source_paragraph_count": 3618,
+  "hyperlink_occurrences": 883,
+  "unique_external_targets": 349,
+  "network_requests": 0,
+  "discrepancies": [
+    {
+      "topic": "Category hierarchy maximum",
+      "category_entry": "Data Fields > Category: up to 9 hierarchy levels",
+      "licensing_table": "Free vs Paid Fields: up to 12 category columns with paid features",
+      "package_metadata": "Bundled Combo package declares a Category maximum of 12",
+      "handling": "Preserve source statements and package schema; investigate explicitly if 10–12 hierarchy levels are requested."
+    },
+    {
+      "topic": "Cross-product hyperlink",
+      "source": "Quickstart links its Category explanation to the Combo Bar categories page",
+      "handling": "Retain the supplied link and prefer this document’s own Data Fields > Category entry for Combo; do not import Combo Bar semantics."
+    }
+  ]
+}
