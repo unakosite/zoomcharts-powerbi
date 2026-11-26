@@ -39,6 +39,20 @@ Reinstall the selected tested skill version when an installed rollback is needed
 
 ## Maintainer investigations
 
+Run the standard skill validator on both the repository and installed copy with:
+
+```powershell
+& ./maintenance/validate-skill.ps1
+```
+
+The helper uses Python on PATH, UTF-8 mode and the existing PyYAML dependencies
+in the sibling `../.skill-validation-deps` folder. It reports the actual Python
+and PyYAML paths, restores the previous process `PYTHONPATH` after running, and
+does not install packages or change either skill copy. Override
+`-PythonExecutable`, `-ValidationDependencies` or `-SkillPath` when needed.
+Keep this maintenance helper and the dependency folder out of the installed
+skill; only skill content is synced.
+
 Unverified explanations and proposed reproductions are kept in
 [maintenance/unverified-findings.md](maintenance/unverified-findings.md). This
 repository-only directory is excluded from the installed skill. Validated

@@ -17,7 +17,7 @@ Leave absent license settings unset; preserve existing legitimate license config
 
 ## Reference-led design and report reset
 
-When a design reference is supplied, apply the [reference fidelity review](references/shared/layout-and-readability-review.md#translate-a-design-reference) before authoring and again on saved renders. Preserve its defining navigation, proportions, surfaces and chart palette; a similar grid and background color do not establish fidelity. Use a representative page to resolve shared design defects before replication. Include a report-level **Reset all filters** bookmark button in reports authored with this skill, following [reset scope and verification](references/shared/layout-and-readability-review.md#report-level-reset-all-filters); explicit user scope/preservation restrictions take precedence.
+When a design reference is supplied, apply the [reference fidelity review](references/shared/layout-and-readability-review.md#translate-a-design-reference) before authoring and again on saved renders. Preserve its defining navigation, proportions, surfaces and chart palette; a similar grid and background color do not establish fidelity. Use a representative page to resolve shared design defects before replication. Include a report-level bookmark action displayed as a compact reset icon plus **Reset** in reports authored with this skill, following [reset scope and verification](references/shared/layout-and-readability-review.md#report-level-reset-all-filters); explicit user scope/preservation restrictions take precedence.
 
 ## Choose the visual and defaults
 
@@ -58,6 +58,8 @@ Apply the [report-wide legend marker contract](references/shared/layout-and-read
 When saved formatting does not match rendering, use [effective formatting diagnosis](references/shared/effective-formatting.md). Keep observations, tested corrections and hypotheses separate; do not promote an inferred cause into a product rule.
 
 ## Review every visual and the whole page
+
+Before composing pages, apply [repetition and parameter switching](references/shared/preferred-defaults.md#repetition-and-parameter-switching) and [report-wide color meaning](references/shared/preferred-defaults.md#color-identity-and-legends). During saved-render review, require the [whole-report design acceptance sequence](references/shared/layout-and-readability-review.md#whole-report-design-acceptance-sequence), including compact KPIs/panels, readable chart labels, drill subtitles and button states.
 
 Follow the [review scope and chart-selection guidance](references/shared/authoring.md#review-scope-and-chart-selection). Detailed acceptance/audit records and user-maintained forms are optional unless explicitly requested; applicable review, correction of observed defects and disclosure of limitations remain required.
 
