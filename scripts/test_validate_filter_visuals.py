@@ -69,6 +69,91 @@ class LiteralFormattingTests(unittest.TestCase):
         props = {'4_M': expr('true'), '4_m': expr('false')}
         self.assertEqual(props, json.loads(json.dumps(props)))
 
+class ThemeColorTests(unittest.TestCase):
+    def expression(self, index=0, percent=0):
+        return {'expr': {'ThemeDataColor': {'ColorId': index, 'Percent': percent}}}
+
+    def check(self, expression, theme=None):
+        import copy
+        visual = {'objects': {'colors1': [{'properties': {'fill': {'solid': {'color': expression}}}}]}}
+        original = copy.deepcopy(visual)
+        findings, resolutions = [], []
+        validator.check_formatting(visual,
+            {'objects': {'colors1': {'fill': {'type': {'fill': {'solid': {'color': True}}}}}}},
+            lambda *args: findings.append(args), 'fixture', theme, resolutions)
+        self.assertEqual(original, visual)
+        return findings, resolutions
+
+    def test_rgb_tint_shade_and_index(self):
+        theme = {'dataColors': ['#112233', '#4080C0']}
+        for index, percent, expected in [(0, 0, '#112233'), (0, .5, '#889199'),
+                                          (1, -.5, '#204060'), (1, 1, '#FFFFFF'), (1, -1, '#000000')]:
+            with self.subTest(index=index, percent=percent):
+                findings, resolutions = self.check(self.expression(index, percent), theme)
+                self.assertEqual([], findings)
+                self.assertEqual(expected, resolutions[0]['resolvedColor'])
+                self.assertEqual(self.expression(index, percent)['expr'], resolutions[0]['expression'])
+
+    def test_no_palette_is_incomplete(self):
+        findings, resolutions = self.check(self.expression())
+        self.assertEqual(['incomplete'], [x[0] for x in findings])
+        self.assertEqual([], resolutions)
+
+    def test_invalid_or_uncovered_values_stay_incomplete(self):
+        for expression, theme in [
+                (self.expression(True), {'dataColors': ['#123456']}),
+                (self.expression(-1), {'dataColors': ['#123456']}),
+                (self.expression(2), {'dataColors': ['#123456']}),
+                (self.expression(percent=1.1), {'dataColors': ['#123456']}),
+                (self.expression(percent=float('nan')), {'dataColors': ['#123456']}),
+                (self.expression(percent=True), {'dataColors': ['#123456']}),
+                (self.expression(), {'dataColors': ['red']}),
+                (self.expression(), {'dataColors': []}),
+                ({'expr': {'ThemeDataColor': {'ColorId': 0}}}, {'dataColors': ['#123456']}),
+                ({'expr': {'ThemeDataColor': {'ColorId': 0, 'Percent': 0, 'Other': 1}}}, {'dataColors': ['#123456']})]:
+            findings, resolutions = self.check(expression, theme)
+            self.assertEqual(['incomplete'], [x[0] for x in findings])
+            self.assertEqual([], resolutions)
+
+    def test_theme_does_not_accept_arbitrary_computed_colors(self):
+        findings, resolutions = self.check({'expr': {'Measure': {'Property': 'Color'}}}, {'dataColors': ['#123456']})
+        self.assertEqual(['incomplete'], [x[0] for x in findings])
+        self.assertEqual([], resolutions)
+
+    def test_cli_effective_theme_and_missing_palette(self):
+        import json
+        import subprocess
+        import sys
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix='zc-theme-check-') as folder:
+            root = Path(folder)
+            report = root / 'sample.Report'
+            visual_path = report / 'definition/pages/page/visuals/chart/visual.json'
+            visual_path.parent.mkdir(parents=True)
+            template = validator.read(validator.SKILL / 'assets/examples/line/binding-template.json')
+            template['objects'] = {'series1': [{'properties': {'fillColor': {
+                'solid': {'color': self.expression(0, .5)}}}}]}
+            visual_path.write_text(json.dumps({'name': 'chart', 'position': {
+                'x': 0, 'y': 0, 'width': 500, 'height': 300}, 'visual': template}), encoding='utf-8')
+            original = visual_path.read_bytes()
+            (report / 'definition/report.json').write_text(json.dumps({
+                'publicCustomVisuals': [template['visualType']]}), encoding='utf-8')
+            (report / 'definition/pages/page/page.json').write_text(json.dumps({
+                'width': 1000, 'height': 700}), encoding='utf-8')
+            theme_path = root / 'effective-theme.json'
+            theme_path.write_text(json.dumps({'dataColors': ['#112233']}), encoding='utf-8')
+            command = [sys.executable, '-B', str(Path(__file__).with_name('validate-filter-visuals.py')), str(report)]
+            missing = subprocess.run(command, capture_output=True, text=True, check=False)
+            self.assertEqual(2, missing.returncode, missing.stdout + missing.stderr)
+            self.assertEqual(1, json.loads(missing.stdout)['incompleteChecks'])
+            resolved = subprocess.run(command + ['--effective-theme', str(theme_path)], capture_output=True, text=True, check=False)
+            self.assertEqual(0, resolved.returncode, resolved.stdout + resolved.stderr)
+            result = json.loads(resolved.stdout)
+            self.assertEqual('succeeded', result['status'])
+            self.assertEqual('#889199', result['themeColorResolutions'][0]['resolvedColor'])
+            self.assertEqual(original, visual_path.read_bytes())
+
+
 class SavedRepresentationTests(unittest.TestCase):
     def check(self, group, prop, raw, options):
         findings = []

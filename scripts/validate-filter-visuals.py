@@ -161,7 +161,33 @@ def formatting_schemas(visual, cap):
     return schemas, used
 
 
-def check_formatting(visual, cap, emit, where):
+def resolve_theme_color(expression, effective_theme):
+    """Resolve a covered ThemeDataColor only against an explicit effective palette.
+
+    RGB tint/shade follows Microsoft's theme-authoring contract. Do not infer
+    a built-in palette or treat a partial theme override as an effective theme.
+    """
+    expr = expression.get('expr', {})
+    theme = expr.get('ThemeDataColor')
+    if set(expr) != {'ThemeDataColor'} or not isinstance(theme, dict):
+        raise ValueError('Unsupported theme-color expression.')
+    if set(theme) != {'ColorId', 'Percent'}:
+        raise ValueError('ThemeDataColor requires covered ColorId and Percent fields.')
+    index, percent = theme['ColorId'], theme['Percent']
+    if type(index) is not int or index < 0 or type(percent) not in (int, float) or not math.isfinite(percent) or not -1 <= percent <= 1:
+        raise ValueError('Invalid ThemeDataColor index or tint/shade percentage.')
+    palette = effective_theme.get('dataColors') if isinstance(effective_theme, dict) else None
+    if not isinstance(palette, list) or index >= len(palette):
+        raise ValueError('Effective theme palette is unavailable or does not cover ColorId.')
+    base = palette[index]
+    if not isinstance(base, str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', base):
+        raise ValueError('Effective palette entry is not a covered RGB hex color.')
+    channels = [int(base[n:n+2], 16) for n in (1, 3, 5)]
+    adjusted = [math.floor((c + (255-c)*percent if percent > 0 else c*(1+percent)) + .5) for c in channels]
+    return '#' + ''.join(f'{c:02X}' for c in adjusted)
+
+
+def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resolutions=None):
     schemas, extensions = formatting_schemas(visual, cap)
     for group, entries in visual.get('objects', {}).items():
         schema = schemas.get(group)
@@ -196,6 +222,16 @@ def check_formatting(visual, cap, emit, where):
                     expression = solid['color']
                 raw = expression.get('expr', {}).get('Literal', {}).get('Value')
                 if raw is None:
+                    if solid_fill and 'ThemeDataColor' in expression.get('expr', {}):
+                        try:
+                            color = resolve_theme_color(expression, effective_theme)
+                        except ValueError as exc:
+                            emit('incomplete', f'{where}:{group}.{prop}', f'{group}.{prop}: {exc} Supply a fully resolved --effective-theme and verify the host render; source unchanged.')
+                        else:
+                            if theme_resolutions is not None:
+                                theme_resolutions.append({'path': str(where), 'property': f'{group}.{prop}',
+                                    'expression': expression['expr'], 'resolvedColor': color})
+                        continue
                     emit('incomplete', f'{where}:{group}.{prop}', f'{group}.{prop}: nonliteral expression requires full schema/model verification.')
                     continue
                 try:
@@ -262,7 +298,7 @@ def check_waterfall_styling(visual, emit, where, preset=None):
             emit('warning', where, f'Waterfall standard styling requires {modern}={expected!r}; review an intentional adaptation or restore the label default. Schema-valid values alone do not establish styling acceptance.')
 
 
-def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=False, allow_features=(), color_inventory=None):
+def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=False, allow_features=(), color_inventory=None, effective_theme=None):
     findings = []
     def emit(level, path, message):
         findings.append({'level': level, 'path': str(path), 'message': message})
@@ -284,6 +320,7 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
         page_visuals[f'{item.parents[2].name}/{data.get("name", item.parent.name)}'] = data.get('visual', {})
     sorting_approaches = set()
     schema_extensions = []
+    theme_resolutions = []
     checked = {}
     excluded = []
     unresolved = []
@@ -324,7 +361,7 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
                     emit('error', path, 'Visual size/position invalid or outside page bounds.')
             display, counts = check_bindings(visual, cap, emit, path)
             check_required(slug, display, counts, emit, path, cap)
-            extensions = check_formatting(visual, cap, emit, path)
+            extensions = check_formatting(visual, cap, emit, path, effective_theme, theme_resolutions)
             schema_extensions.extend({'visual': slug, 'path': str(path), **item} for item in extensions)
             if slug == 'waterfall':
                 check_waterfall_styling(visual, emit, path, preset)
@@ -358,9 +395,10 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
         'errors': errors, 'incompleteChecks': gaps, 'warnings': warnings, 'checkedByVisual': checked,
         'excludedInstances': excluded, 'unresolvedInstances': unresolved, 'findings': findings,
         'schemaExtensionsUsed': schema_extensions,
+        'themeColorResolutions': theme_resolutions,
         'experimentEvidenceChecks': 'requested' if acceptance is not None else 'not requested',
         'separateColorInventoriesChecked': len(matched_inventories),
-        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds and covered literal checks only. Detailed experiment evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
+        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds, covered literals and explicit effective-theme RGB resolution only. Theme resolution depends on the supplied effective palette and does not establish host selector/cache behavior. Detailed experiment evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
 
 
 def main():
@@ -371,6 +409,7 @@ def main():
     parser.add_argument('--experiment-record', '--acceptance-record', dest='experiment_record', type=Path,
                         help='Optional detailed Donut experiment evidence keyed by page/visual ID; requires --preset. --acceptance-record is an accepted alias.')
     parser.add_argument('--color-inventory', type=Path, help='Optional independent Donut member/color inventory keyed by page/visual ID; no experiment record required')
+    parser.add_argument('--effective-theme', type=Path, help='Optional fully resolved effective theme JSON with dataColors; partial overrides and guessed built-in palettes are not sufficient')
     parser.add_argument('--allow-kpi-targets', action='store_true', help='Requested Donut scope only')
     parser.add_argument('--allow-features', nargs='+', default=[], choices=['tooltip', 'images', 'color', 'dark-mode', 'inside-labels', 'label-backgrounds', 'pie', '3d', 'breadcrumbs'])
     args = parser.parse_args()
@@ -381,7 +420,10 @@ def main():
         if acceptance is not None and (not isinstance(acceptance, dict) or not isinstance(acceptance.get('visuals'), dict)):
             raise ValueError('Experiment record must contain a visuals object.')
         color_inventory = read(args.color_inventory) if args.color_inventory else None
-        result = validate(args.report, load_snapshots(args.metadata), args.preset, acceptance, args.allow_kpi_targets, args.allow_features, color_inventory)
+        effective_theme = read(args.effective_theme) if args.effective_theme else None
+        if effective_theme is not None and (not isinstance(effective_theme, dict) or not isinstance(effective_theme.get('dataColors'), list) or not effective_theme['dataColors']):
+            raise ValueError('Effective theme must contain a nonempty resolved dataColors palette.')
+        result = validate(args.report, load_snapshots(args.metadata), args.preset, acceptance, args.allow_kpi_targets, args.allow_features, color_inventory, effective_theme)
         print(json.dumps(result, indent=2))
         return 1 if result['errors'] else 2 if result['incompleteChecks'] else 0
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:

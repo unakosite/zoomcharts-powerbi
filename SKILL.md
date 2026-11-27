@@ -59,7 +59,7 @@ When saved formatting does not match rendering, use [effective formatting diagno
 
 ## Review every visual and the whole page
 
-Before composing pages, apply [repetition and parameter switching](references/shared/preferred-defaults.md#repetition-and-parameter-switching) and [report-wide color meaning](references/shared/preferred-defaults.md#color-identity-and-legends). During saved-render review, require the [whole-report design acceptance sequence](references/shared/layout-and-readability-review.md#whole-report-design-acceptance-sequence), including compact KPIs/panels, readable chart labels, drill subtitles and button states.
+Before composing pages, apply [repetition and parameter switching](references/shared/preferred-defaults.md#repetition-and-parameter-switching), [report-wide color meaning](references/shared/preferred-defaults.md#color-identity-and-legends), and the [whole-report composition review](references/shared/layout-and-readability-review.md#whole-report-design-acceptance-sequence). During saved-render review, require that acceptance sequence, including compact KPI groups, effective rendered label sizes, local parameter buttons, centered reset content, drill subtitles and button states.
 
 Follow the [review scope and chart-selection guidance](references/shared/authoring.md#review-scope-and-chart-selection). Detailed acceptance/audit records and user-maintained forms are optional unless explicitly requested; applicable review, correction of observed defects and disclosure of limitations remain required.
 
