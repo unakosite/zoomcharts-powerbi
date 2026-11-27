@@ -78,9 +78,10 @@ python <skill>/scripts/validate-presets.py
 python -B -m unittest discover -s <skill>/scripts/tests -p "test_*.py"
 python -B <skill>/scripts/test_validate_filter_visuals.py
 node --test <skill>/scripts/tests/test_pbir_schema.mjs
+python -B -m unittest discover -s <skill>/scripts/tests -p "test_feature_cards.py"
 ```
 
-Preset validation checks all fourteen product identities, base/profile schemas and forty static styling scenarios. The regression suites cover bindings, saved configurations, schema recovery and metadata-reader/export compatibility. The Node suite requires the installed Microsoft report-authoring CLI described in [exact PBIR validation](authoring.md#exact-pbir-schema-validation). These checks establish static behavior; actual report review remains separate.
+Preset validation checks all fourteen product identities, base/profile schemas and forty static styling scenarios. Regression suites cover bindings, saved configurations, schema recovery, metadata compatibility and feature-card selection/safety. The Node suite requires the installed Microsoft CLI described in [exact PBIR validation](authoring.md#exact-pbir-schema-validation); use `ZC_PBIR_CLI_PACKAGE` for its verified installed directory when PATH discovery is unavailable. Filesystem isolation can also prevent canonical-path/registry access: distinguish environment failures from code defects and rerun only through an authorized environment with the needed read access. Never modify Microsoft files to make tests pass. These checks do not establish actual report appearance or behavior. Use [behavior benchmarks](../maintenance/behavior-benchmarks.md) for realistic workflow and gallery evaluations.
 
 
 ## Donut/Pie labels and small-set acceptance

@@ -64,7 +64,7 @@ Record configured, statically checked, rendered and live-tested evidence separat
 
 ### 1. Prioritize the hierarchy in the page composition
 
-Use a wide Graph area with compact supporting visuals and controls. Size supporting panels around their categories, labels and interaction needs. Treat the 50% minimum Graph allocation as a floor; give the hierarchy more space when it improves exploration. Compare a narrow supporting rail with other suitable arrangements rather than defaulting to a fixed grid.
+Give the Graph enough space for readable cards and useful expansion, with proportionate supporting views. Around half a page can be a starting sketch, not a minimum or acceptance threshold. Compare a narrow supporting rail with other arrangements using the actual hierarchy and viewing size.
 
 Use deliberate typography, alignment, spacing and visual hierarchy to create a considered design. Avoid oversized, mostly empty chart containers.
 

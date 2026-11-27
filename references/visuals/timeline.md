@@ -4,6 +4,8 @@ Read [shared authoring](../shared/authoring.md) and [current defaults](../shared
 
 Apply [shared feature checks](../shared/feature-review.md) to supported optional features, using this product's own roles and controls.
 
+For data-shape preparation and independent reconciliation, read [data preparation](../shared/data-preparation.md). For feature discovery, use [preview cards](../shared/feature-cards.md); illustrations do not establish runtime acceptance.
+
 ## Data and hierarchy
 
 Required **display fields**: Date Hierarchy; Date Value (X-Axis); at least one Series (1–25).

@@ -1,0 +1,107 @@
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+spec = importlib.util.spec_from_file_location('feature_cards', ROOT / 'scripts/render-feature-cards.py')
+cards = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(cards)
+
+
+class FeatureCardsTests(unittest.TestCase):
+    def test_all_fourteen_filter_products_have_cataloged_coverage(self):
+        products = {p for f in cards.catalog() for p in f['products']}
+        self.assertEqual(products, {'donut', 'pie', 'combo', 'combo-bar', 'line', 'scatter',
+                                   'bubble', 'waterfall', 'graph', 'network', 'map',
+                                   'shape-map', 'timeline', 'timeseries'})
+        for product in products:
+            self.assertTrue(cards.select_features(product))
+            self.assertNotIn('__FEATURE_CARD_DATA__', cards.render(product))
+
+    def test_readiness_does_not_infer_missing_data(self):
+        self.assertTrue(all(f['readiness'] == 'unknown' for f in cards.select_features('combo')))
+        self.assertTrue(all(f['readiness'] == 'needs_data'
+                            for f in cards.select_features('combo', {'available_data': []})))
+
+    def test_relevant_ready_features_rank_ahead_of_missing_inputs(self):
+        result = cards.select_features('combo', {'available_data': ['categories', 'actual', 'target'],
+                                                'opportunities': ['comparison']})
+        self.assertEqual(result[0]['id'], 'actual-target')
+        self.assertEqual(result[0]['readiness'], 'ready')
+
+    def test_map_reach_needs_distance_not_marker_size(self):
+        context = {'available_data': ['coordinates', 'location_id', 'size'],
+                   'features': ['map-reach', 'map-size']}
+        result = cards.select_features('map', context)
+        self.assertEqual(result[0]['missing'], ['reach_distance'])
+        self.assertEqual(result[1]['readiness'], 'ready')
+
+    def test_feature_readiness_includes_product_base_inputs(self):
+        result = cards.select_features('timeline', {'available_data': ['categories', 'actual', 'target'],
+                                                   'features': ['actual-target']})
+        self.assertEqual(result[0]['missing'], ['date'])
+        result = cards.select_features('graph', {'available_data': ['filter_path', 'actual'],
+                                                'features': ['chart-filter']})
+        self.assertEqual(result[0]['missing'], ['edges', 'entity_id'])
+
+    def test_explicit_order_is_preserved_and_foreign_feature_rejected(self):
+        result = cards.select_features('combo', {'features': ['threshold', 'actual-target', 'threshold']})
+        self.assertEqual([f['id'] for f in result], ['threshold', 'actual-target'])
+        with self.assertRaises(ValueError):
+            cards.select_features('donut', {'features': ['map-reach']})
+        ids = [f['id'] for f in cards.catalog() if 'combo' in f['products']]
+        self.assertEqual(len(cards.select_features('combo', {'features': ids})), len(ids))
+
+    def test_context_types_and_tokens_are_checked(self):
+        for context in [[], {'features': 'threshold'}, {'question': 123},
+                        {'available_data': ['imagined_field']}, {'opportunities': [False]}]:
+            with self.subTest(context=context), self.assertRaises(ValueError):
+                cards.select_features('combo', context)
+        with self.assertRaises(ValueError):
+            cards.select_features('combo-pin')
+
+    def test_question_cannot_break_out_of_script_element(self):
+        attack = '</script><script>alert("x")</script>&'
+        result = cards.render('combo', {'question': attack})
+        self.assertEqual(result.count('</script>'), 1)
+        self.assertNotIn(attack, result)
+        self.assertIn('\\u003c/script\\u003e', result)
+
+    def test_evidence_paths_and_unique_ids(self):
+        features = cards.catalog()
+        self.assertEqual(len(features), len({f['id'] for f in features}))
+        for feature in features:
+            self.assertTrue(feature['needs'])
+            self.assertTrue(feature['tradeoff'])
+            for source in feature['sources']:
+                self.assertTrue((ROOT / source).is_file(), source)
+
+    def test_geographic_previews_have_sourced_projected_boundaries(self):
+        geo = json.loads((cards.ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
+        self.assertIn('natural-earth-vector', geo['source_url'])
+        self.assertIn('d3-geo', geo['projection'])
+        self.assertTrue({'LVA', 'LTU', 'EST'}.issubset({p['id'] for p in geo['overview']['paths']}))
+        self.assertEqual(sum(c['value'] for c in geo['cities']), 360)
+        self.assertEqual(len(geo['stores']), 6)
+        for c in geo['cities']:
+            self.assertTrue(0 <= c['x'] <= 320 and 0 <= c['y'] <= 192)
+
+    def test_cli_will_not_overwrite_prior_preview(self):
+        with tempfile.TemporaryDirectory() as task:
+            dest = Path(task) / 'cards.html'
+            cmd = [sys.executable, '-B', str(ROOT / 'scripts/render-feature-cards.py'),
+                   '--visual', 'map', '--output', str(dest)]
+            first = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            before = dest.read_bytes()
+            second = subprocess.run(cmd, capture_output=True, text=True)
+            self.assertNotEqual(second.returncode, 0)
+            self.assertEqual(before, dest.read_bytes())
+
+
+if __name__ == '__main__':
+    unittest.main()

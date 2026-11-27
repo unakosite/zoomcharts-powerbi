@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "scope": "Illustrative discovery seeds for bundled Filter products; verify exact target-version mechanisms before authoring.",
+  "base_needs": {
+    "donut": [
+      "categories",
+      "actual"
+    ],
+    "pie": [
+      "categories",
+      "actual"
+    ],
+    "combo": [
+      "categories",
+      "actual"
+    ],
+    "combo-bar": [
+      "categories",
+      "actual"
+    ],
+    "line": [
+      "categories",
+      "actual"
+    ],
+    "scatter": [
+      "entity_id",
+      "x",
+      "y"
+    ],
+    "bubble": [
+      "entity_id",
+      "x",
+      "y"
+    ],
+    "waterfall": [
+      "bridge"
+    ],
+    "graph": [
+      "edges",
+      "entity_id",
+      "actual"
+    ],
+    "network": [
+      "paths",
+      "actual"
+    ],
+    "map": [
+      "coordinates",
+      "location_id"
+    ],
+    "shape-map": [
+      "coordinates",
+      "location_id"
+    ],
+    "timeline": [
+      "date",
+      "actual"
+    ],
+    "timeseries": [
+      "date",
+      "actual"
+    ]
+  },
+  "features": [
+    {
+      "id": "actual-target",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Comparisons",
+      "title": "See actual against target",
+      "description": "Compare a narrower actual mark with a wider reference mark on a shared zero baseline.",
+      "benefit": "Spot missed targets while retaining business scale.",
+      "needs": [
+        "categories",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "tradeoff": "Match grain and units; overlap must not imply addition.",
+      "preview": "overlap",
+      "sources": [
+        "references/shared/comparison-and-snapshot-review.md"
+      ]
+    },
+    {
+      "id": "series-colors",
+      "products": [
+        "combo",
+        "combo-bar"
+      ],
+      "group": "Context",
+      "title": "Let exceptions stand out",
+      "description": "Apply supported conditional series colors using an explicit business rule.",
+      "benefit": "Locate exceptions without reading every value.",
+      "needs": [
+        "categories",
+        "actual",
+        "rule"
+      ],
+      "tags": [
+        "exceptions"
+      ],
+      "tradeoff": "Define ties, blanks and filter scope; keep a non-color cue.",
+      "preview": "conditional",
+      "sources": [
+        "references/recipes/combo-family/series-design.md"
+      ]
+    },
+    {
+      "id": "threshold",
+      "products": [
+        "combo",
+        "combo-bar"
+      ],
+      "group": "Context",
+      "title": "Put a benchmark in view",
+      "description": "Add a labeled constant threshold to the relevant value axis.",
+      "benefit": "See which categories cross a meaningful boundary.",
+      "needs": [
+        "categories",
+        "actual",
+        "benchmark"
+      ],
+      "tags": [
+        "comparison",
+        "exceptions"
+      ],
+      "tradeoff": "A common threshold differs from a category-specific target.",
+      "preview": "threshold",
+      "sources": [
+        "references/recipes/combo-family/series-design.md"
+      ]
+    },
+    {
+      "id": "mixed-series",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Comparisons",
+      "title": "Connect volume and profitability",
+      "description": "Combine compatible supported mark types, using a labeled secondary axis when units differ.",
+      "benefit": "Notice strong volume with weaker profitability.",
+      "needs": [
+        "categories",
+        "actual",
+        "second_measure"
+      ],
+      "tags": [
+        "comparison"
+      ],
+      "tradeoff": "Separate axis scales do not establish correlation or meaningful intersections.",
+      "preview": "mixed",
+      "sources": [
+        "references/shared/preferred-defaults.md",
+        "references/shared/presets.md"
+      ]
+    },
+    {
+      "id": "stack-contributions",
+      "products": [
+        "combo",
+        "combo-bar",
+        "line",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Context",
+      "title": "Explain the total",
+      "description": "Use an additive stack to show meaningful category contributions.",
+      "benefit": "See which components drive each total.",
+      "needs": [
+        "categories",
+        "actual",
+        "composition"
+      ],
+      "tags": [
+        "composition"
+      ],
+      "tradeoff": "Only additive measures sum directly; recompute ratios at the intended grain.",
+      "preview": "stack",
+      "sources": [
+        "references/shared/presets.md"
+      ]
+    },
+    {
+      "id": "category-drill",
+      "products": [
+        "combo",
+        "combo-bar",
+        "line",
+        "donut",
+        "pie"
+      ],
+      "group": "Exploration",
+      "title": "Follow a category into detail",
+      "description": "Move from a meaningful parent category to its children.",
+      "benefit": "Investigate a result without duplicating every breakdown on the page.",
+      "needs": [
+        "hierarchy",
+        "actual"
+      ],
+      "tags": [
+        "exploration"
+      ],
+      "tradeoff": "Verify reachable children and provide a clear path back.",
+      "preview": "drill",
+      "sources": [
+        "references/shared/binding-and-readiness.md",
+        "references/shared/preferred-defaults.md"
+      ]
+    },
+    {
+      "id": "chart-filter",
+      "products": [
+        "donut",
+        "pie",
+        "combo",
+        "combo-bar",
+        "line",
+        "scatter",
+        "bubble",
+        "waterfall",
+        "graph",
+        "network",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Exploration",
+      "title": "Use the chart as a filter",
+      "description": "Select a mark to filter intentionally enabled companion views.",
+      "benefit": "Explore a question directly from the data instead of a bank of slicers.",
+      "needs": [
+        "filter_path",
+        "actual"
+      ],
+      "tags": [
+        "exploration"
+      ],
+      "tradeoff": "Verify model propagation, selection feedback and the report Reset baseline.",
+      "preview": "filter",
+      "sources": [
+        "references/shared/authoring.md"
+      ]
+    },
+    {
+      "id": "donut-kpi",
+      "products": [
+        "donut"
+      ],
+      "group": "Comparisons",
+      "title": "Add an informative center KPI",
+      "description": "Use the Donut center for a numeric KPI with an appropriate reference comparison.",
+      "benefit": "Connect composition with performance context.",
+      "needs": [
+        "categories",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "comparison",
+        "composition"
+      ],
+      "tradeoff": "Define reference and selected-total contexts independently.",
+      "preview": "donut",
+      "sources": [
+        "references/recipes/donut/kpi-targets.md"
+      ]
+    },
+    {
+      "id": "graph-focus",
+      "products": [
+        "graph"
+      ],
+      "group": "Exploration",
+      "title": "Focus a large relationship view",
+      "description": "Open around useful focus nodes and expose connected relationships through expansion.",
+      "benefit": "Make a large hierarchy understandable in manageable steps.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual"
+      ],
+      "tags": [
+        "exploration",
+        "relationships"
+      ],
+      "tradeoff": "Opening scope and helper measures must preserve the intended filtered edge set.",
+      "preview": "graph",
+      "sources": [
+        "references/recipes/graph/organizational-hierarchy.md"
+      ]
+    },
+    {
+      "id": "graph-cards",
+      "products": [
+        "graph"
+      ],
+      "group": "Presentation",
+      "title": "Show people in useful cards",
+      "description": "Use supported Card nodes with names, roles and supplied portraits or a fallback.",
+      "benefit": "Make organizational reporting lines easier to recognize.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "people"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Keep cards compact and avoid overloading visible text.",
+      "preview": "graph-card",
+      "sources": [
+        "references/recipes/graph/organizational-hierarchy.md"
+      ]
+    },
+    {
+      "id": "network-path",
+      "products": [
+        "network"
+      ],
+      "group": "Exploration",
+      "title": "Explore categorical relationships",
+      "description": "Expand relationships represented by categorical node paths.",
+      "benefit": "Reveal how groups and entities connect.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "exploration"
+      ],
+      "tradeoff": "Repeated names and path aggregation need deliberate identity handling.",
+      "preview": "graph",
+      "sources": [
+        "references/visuals/network.md"
+      ]
+    },
+    {
+      "id": "point-context",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Context",
+      "title": "Put outliers in decision context",
+      "description": "Use supported point encodings and reference context to explain two quantitative measures.",
+      "benefit": "Find unusual entities and investigate their detail.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "exceptions",
+        "comparison"
+      ],
+      "tradeoff": "Verify entity grain and overlapping points; colors need clear meaning.",
+      "preview": "points",
+      "sources": [
+        "references/shared/point-chart-review.md"
+      ]
+    },
+    {
+      "id": "bubble-size",
+      "products": [
+        "bubble"
+      ],
+      "group": "Context",
+      "title": "Add a third quantitative dimension",
+      "description": "Map a suitable measure to Bubble size while preserving X and Y meaning.",
+      "benefit": "Find high-impact entities within a relationship pattern.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "size"
+      ],
+      "tags": [
+        "comparison",
+        "exceptions"
+      ],
+      "tradeoff": "Size and axis measures must use the same eligible entity grain.",
+      "preview": "points-size",
+      "sources": [
+        "references/visuals/bubble.md"
+      ]
+    },
+    {
+      "id": "time-navigation",
+      "products": [
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Exploration",
+      "title": "Explore time at useful scales",
+      "description": "Navigate supported time units and ranges with appropriate aggregation.",
+      "benefit": "Move from overview to detail without losing temporal meaning.",
+      "needs": [
+        "date",
+        "actual"
+      ],
+      "tags": [
+        "time",
+        "exploration"
+      ],
+      "tradeoff": "Flow, snapshot and ratio aggregation differ; test every enabled unit.",
+      "preview": "time",
+      "sources": [
+        "references/visuals/timeline.md",
+        "references/visuals/timeseries.md"
+      ]
+    },
+    {
+      "id": "waterfall-bridge",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Context",
+      "title": "Explain movement between totals",
+      "description": "Show ordered positive and negative contributions with explicit opening and closing context.",
+      "benefit": "Understand what caused a net change.",
+      "needs": [
+        "bridge"
+      ],
+      "tags": [
+        "comparison",
+        "change"
+      ],
+      "tradeoff": "Reconcile signs, subtotals and endpoints; avoid double-counting supplied totals.",
+      "preview": "waterfall",
+      "sources": [
+        "references/visuals/waterfall.md"
+      ]
+    },
+    {
+      "id": "map-size",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Comparisons",
+      "title": "Make larger opportunities visible",
+      "description": "Map a suitable business measure to marker size, retaining exact values.",
+      "benefit": "Find larger markets in geographic context.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "size"
+      ],
+      "tags": [
+        "geography",
+        "comparison"
+      ],
+      "tradeoff": "Pixel marker radius is not distance; preserve visibility of smaller locations.",
+      "preview": "map-size",
+      "sources": [
+        "references/visuals/map.md",
+        "references/visuals/shape-map.md"
+      ]
+    },
+    {
+      "id": "map-cluster",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Exploration",
+      "title": "Unpack crowded locations",
+      "description": "Group nearby points and reveal individuals as the map zooms in.",
+      "benefit": "Keep dense maps usable without losing access to locations.",
+      "needs": [
+        "coordinates",
+        "location_id"
+      ],
+      "tags": [
+        "geography",
+        "density",
+        "exploration"
+      ],
+      "tradeoff": "Define whether cluster values represent count, sales or another aggregate.",
+      "preview": "map-cluster",
+      "sources": [
+        "references/visuals/map.md",
+        "references/visuals/shape-map.md"
+      ]
+    },
+    {
+      "id": "map-pie",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Context",
+      "title": "See the mix inside each cluster",
+      "description": "Show category contributions within a cluster using supported pie-on-node settings.",
+      "benefit": "Compare composition and geography together.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "composition",
+        "actual"
+      ],
+      "tags": [
+        "geography",
+        "composition"
+      ],
+      "tradeoff": "Requires clustering and category data; segments must reconcile to cluster totals.",
+      "preview": "map-pie",
+      "sources": [
+        "references/visuals/map.md",
+        "references/visuals/shape-map.md"
+      ]
+    },
+    {
+      "id": "map-reach",
+      "products": [
+        "map"
+      ],
+      "group": "Context",
+      "title": "Show geographic reach",
+      "description": "Draw a distance-based circle around each location using the Node Reach layer.",
+      "benefit": "Inspect overlaps and gaps within the chosen distance.",
+      "needs": [
+        "coordinates",
+        "reach_distance"
+      ],
+      "tags": [
+        "geography",
+        "coverage"
+      ],
+      "tradeoff": "Use km/mi explicitly; circles are not travel-time or guaranteed coverage areas.",
+      "preview": "map-reach",
+      "sources": [
+        "references/visuals/map.md"
+      ]
+    },
+    {
+      "id": "map-reference",
+      "products": [
+        "map"
+      ],
+      "group": "Context",
+      "title": "Spot locations missing their target",
+      "description": "Use a location-specific reference value with supported conditional formatting.",
+      "benefit": "Find underperformance despite different store sizes.",
+      "needs": [
+        "coordinates",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "geography",
+        "exceptions",
+        "comparison"
+      ],
+      "tradeoff": "Match actual/reference grain and distinguish missing targets from zero.",
+      "preview": "map-color",
+      "sources": [
+        "references/visuals/map.md",
+        "references/documentation/map.md"
+      ]
+    },
+    {
+      "id": "map-shapes",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Exploration",
+      "title": "Use geographic areas as filters",
+      "description": "Select supported country shapes to filter related report views.",
+      "benefit": "Investigate a market directly from its geography.",
+      "needs": [
+        "coordinates",
+        "region_assignment",
+        "filter_path"
+      ],
+      "tags": [
+        "geography",
+        "exploration"
+      ],
+      "tradeoff": "Verify geometry, point assignment and separate shape/node tooltips.",
+      "preview": "map-filter",
+      "sources": [
+        "references/visuals/map.md",
+        "references/visuals/shape-map.md"
+      ]
+    }
+  ]
+}

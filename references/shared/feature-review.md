@@ -1,5 +1,7 @@
 # Shared feature semantics and review
 
+For proactive recommendations read [exploration planning](exploration-planning.md) and [feature cards](feature-cards.md). The checks below validate chosen features; they are not an instruction to enable every supported feature.
+
 Apply these checks when the requested feature is supported by the selected product. Use its guide, package schema and behavior sources for actual roles and controls; this file does not establish new product capabilities. The [current defaults](preferred-defaults.md) own the general design choices, and [shared authoring](authoring.md#design-and-formatting-correction-gate) owns the correction process.
 
 Reuse existing fields and measures when they express the request; create DAX only for required logic through the semantic-model workflow.

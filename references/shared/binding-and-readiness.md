@@ -1,5 +1,7 @@
 # Binding and readiness diagnostics
 
+Before binding, use [data-preparation recipes](data-preparation.md) for grain, target allocation, identities, geographic aggregation and snapshot inputs. Carry model changes into the semantic-model workflow. During broad planning, [exploration planning](exploration-planning.md) defines source/target interactions before settings are authored.
+
 ## Establish a minimal valid query
 
 Resolve the exact product, variant, role mapping and package metadata. Start with required roles and real model fields; verify one minimal instance before repeating it across pages. Keep `field`, `queryRef` and `nativeQueryRef` at their declared locations. Different expressions need distinct native query names; repeated use of the same expression across roles need not create a second identity. A field label, an aggregate and a field-parameter projection are different concepts.

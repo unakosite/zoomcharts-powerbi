@@ -15,8 +15,9 @@ history; earlier experiment folders are not part of this baseline.
 
 1. Make future source changes in this repository.
 2. Use a branch for experiments; review the diff and run relevant validation.
-3. Commit each meaningful improvement with a descriptive message and push it.
-4. Keep `main` tested, and tag stable milestones. Keep baseline tags unchanged.
+3. Leave changes uncommitted for the user to review in GitHub Desktop. Commit,
+   push, tag or publish only when explicitly requested by the user.
+4. Keep the maintained source tested and baseline tags unchanged.
 5. Install tested skill files into the local skill directory after preserving
    any unrelated local changes. Repository changes do not update the installed
    skill automatically. Exclude `.git`, repository documentation and

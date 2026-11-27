@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Render illustrative Filter feature cards; no packages, network or report writes."""
+import argparse
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / 'assets' / 'feature-cards'
+
+
+def catalog():
+    data = json.loads((ASSETS / 'catalog.json').read_text(encoding='utf-8'))
+    if data.get('schema_version') != 1:
+        raise ValueError('Unsupported feature catalog version')
+    return data['features']
+
+
+def select_features(visual, context=None, mode='planning', limit=None):
+    context = {} if context is None else context
+    if not isinstance(context, dict):
+        raise ValueError('Context must be a JSON object')
+    for field in ('available_data', 'opportunities', 'features'):
+        if field in context and (not isinstance(context[field], list) or
+                                 any(not isinstance(x, str) for x in context[field])):
+            raise ValueError(f'{field} must be a list of strings')
+    if 'question' in context and not isinstance(context['question'], str):
+        raise ValueError('question must be text')
+    all_features = catalog()
+    products = {p for f in all_features for p in f['products']}
+    if visual not in products:
+        raise ValueError(f'Unknown Filter product: {visual}')
+    candidates = [f.copy() for f in all_features if visual in f['products']]
+    base_needs = json.loads((ASSETS / 'catalog.json').read_text(encoding='utf-8'))['base_needs'][visual]
+    for f in candidates:
+        f['needs'] = list(dict.fromkeys(base_needs + f['needs']))
+    requested = context.get('features', [])
+    valid_ids = {f['id'] for f in candidates}
+    if set(requested) - valid_ids:
+        raise ValueError('Feature not cataloged for this product: ' + ', '.join(sorted(set(requested) - valid_ids)))
+    known_tokens = {token for f in all_features for token in f['needs']}
+    if 'available_data' in context and set(context['available_data']) - known_tokens:
+        raise ValueError('Unknown available_data token; use --list to inspect prerequisites')
+    available = set(context['available_data']) if 'available_data' in context else None
+    interests = set(context.get('opportunities', []))
+    for f in candidates:
+        f['missing'] = sorted(set(f['needs']) - available) if available is not None else []
+        f['readiness'] = 'unknown' if available is None else ('needs_data' if f['missing'] else 'ready')
+        f['score'] = (20 if f['readiness'] == 'ready' else 0) + 5 * len(interests.intersection(f['tags']))
+    if requested:
+        by_id = {f['id']: f for f in candidates}
+        candidates = [by_id[x] for x in dict.fromkeys(requested)]
+    elif mode == 'planning':
+        candidates.sort(key=lambda f: -f['score'])
+    else:
+        candidates.sort(key=lambda f: (f['group'], f['title']))
+    count = limit if limit is not None else (len(candidates) if requested or mode == 'gallery' else 4)
+    if not 1 <= count <= 30:
+        raise ValueError('limit must be between 1 and 30')
+    return candidates[:count]
+
+
+def render(visual, context=None, mode='planning', limit=None):
+    context = {} if context is None else context
+    features = select_features(visual, context, mode, limit)
+    data = {'visual': visual, 'question': context.get('question', ''), 'features': features}
+    if any(f['preview'].startswith('map-') for f in features):
+        data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
+    # Untrusted question text remains data; never allow script-element termination.
+    payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
+    template = (ASSETS / 'gallery.html').read_text(encoding='utf-8')
+    return template.replace('__FEATURE_CARD_DATA__', payload)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--visual', required=True)
+    parser.add_argument('--mode', choices=['planning', 'gallery'], default='planning')
+    parser.add_argument('--context', type=Path)
+    parser.add_argument('--limit', type=int)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--list', action='store_true')
+    args = parser.parse_args()
+    try:
+        context = json.loads(args.context.read_text(encoding='utf-8-sig')) if args.context else {}
+        if args.list:
+            print(json.dumps(select_features(args.visual, mode='gallery'), ensure_ascii=True, indent=2))
+            return
+        if not args.output:
+            parser.error('--output is required unless --list is used')
+        content = render(args.visual, context, args.mode, args.limit)
+        if args.output.exists():
+            raise ValueError('Output already exists; choose a new task-owned path to preserve prior previews')
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(content, encoding='utf-8')
+        print(json.dumps({'output': str(args.output.resolve()), 'visual': args.visual,
+                          'cards': len(select_features(args.visual, context, args.mode, args.limit)),
+                          'evidence': 'Illustrative preview only; not an authored or verified Power BI visual.'}))
+    except (ValueError, OSError, KeyError) as error:
+        parser.error(str(error))
+
+
+if __name__ == '__main__':
+    main()
