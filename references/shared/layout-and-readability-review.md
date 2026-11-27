@@ -38,6 +38,8 @@ Apply the [parameter-control default](preferred-defaults.md#repetition-and-param
 
 ## Report-level Reset all filters
 
+Capture or update the intended baseline through the host's native bookmark mechanism where available. Inspect the resulting data, order, active projections and parameter state; empty visual-state objects are not evidence that sorting or drill state will be preserved. Do not manufacture product-internal state. Verify after the visuals settle: an immediate frame can still show the previous order or range.
+
 Include a compact reset icon plus **Reset** as the standard report-level bookmark action, consistently placed in the global header (normally top-right). Keep hover styling subtle and text readable in default, hover, pressed and focused states. A tooltip is not required merely to repeat the visible label. Preserve explicit limited-edit or preservation scope; report an omitted requirement instead of silently expanding such a task. A chart-local Zoom-out/Reset is not the report reset.
 
 Center the icon, a small gap and the text as one unit within a content-sized button. Independently centered icon and text can leave excessive space between them; a centered button rectangle alone does not pass. Verify internal spacing, typography and combined alignment in the saved default state and in other states when interaction testing is authorized.

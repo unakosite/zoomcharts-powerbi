@@ -55,6 +55,7 @@ def check_bindings(visual, cap, emit, where):
     if not any(counts.values()):
         emit('error', where, 'No populated data roles.')
     display_names = {}
+    native_expressions = {}
     for role, binding in state.items():
         if role not in roles:
             emit('error', where, f'Unknown role {role!r} for this product.')
@@ -66,6 +67,12 @@ def check_bindings(visual, cap, emit, where):
                 if previous != display_name:
                     emit('error', where, f'{query_ref}: conflicting displayName across visual roles: {previous!r} versus {display_name!r}.')
             field = projection.get('field', {})
+            native_ref = projection.get('nativeQueryRef')
+            if native_ref and field:
+                expression = json.dumps(field, sort_keys=True, separators=(',', ':'))
+                previous = native_expressions.setdefault(native_ref, expression)
+                if previous != expression:
+                    emit('error', where, f'{native_ref}: nativeQueryRef is shared by different field expressions; give distinct expressions distinct native query names.')
             if not field or not projection.get('queryRef'):
                 emit('error', where, f'{role}: field and sibling queryRef required.')
             if 'queryRef' in field or 'nativeQueryRef' in field:

@@ -1,0 +1,30 @@
+# Binding and readiness diagnostics
+
+## Establish a minimal valid query
+
+Resolve the exact product, variant, role mapping and package metadata. Start with required roles and real model fields; verify one minimal instance before repeating it across pages. Keep `field`, `queryRef` and `nativeQueryRef` at their declared locations. Different expressions need distinct native query names; repeated use of the same expression across roles need not create a second identity. A field label, an aggregate and a field-parameter projection are different concepts.
+
+Use the [point-chart identity checks](point-chart-review.md#entity-identity-and-aggregation-diagnosis) for Bubble/Scatter and the [Timeline contract](../visuals/timeline.md#package-verified-binding-contract) for temporal axes. Check Open/Close or other date relationships deliberately. Whole-record financial or effort totals grouped by an opening date describe cohorts; snapshot measures need an explicit snapshot date and filter policy. Do not infer event-period revenue, effort or backlog semantics from a date binding.
+
+If Timeline is planned, apply its [modeling and DAX preflight](../visuals/timeline.md#modeling-and-dax-preflight) while preparing date columns and hierarchies. Verify documented input names and numeric unit semantics before writing or accepting Power Query/DAX definitions; visual binding and unique native query names do not replace this model check.
+
+## Verify eligible categories and values
+
+Run the visual's full query, including auxiliary tooltip roles, against the model. An unrelated nonblank tooltip measure can retain a category whose primary measure is blank. Check intended exclusions, blank members, zero handling and every member of a small ordinal set. Correct eligibility through the model/query or supported filters without removing legitimate zero-valued categories. Verify that grouped Others preserves the full eligible total and that ratios/averages use the intended weighting.
+
+For a compact comparison, inspect the rendered category set and viewport. Tune supported category-unit sizing or panel allocation when a small set needlessly scrolls; preserve readable text and logical risk/age order. Do not hard-code universal category heights. In tables/matrices, verify requested measures as well as row identities, totals and column fit; suitable Rows/Values roles, explicit widths and wrapping may be needed.
+
+## Distinguish evidence levels
+
+- **Structural:** identity, registration, roles, query names, formatting types/enums and geometry validated. Numeric-looking enum strings remain strings. Missing metadata groups remain incomplete until an exact authorized source establishes their schema; do not invent coverage, remove host-generated settings or downgrade PBIR schemas to obtain a pass.
+- **Model:** eligible identities/categories, totals, denominators, weighting, date relationships and snapshot semantics reconciled independently.
+- **Rendered:** marks, labels, units, colors and layout observed at intended whole-page size after loading. A successful capture or ready host alone does not prove each visual has settled.
+- **Interaction:** the requested selection, parameter, drill, navigation or Reset action exercised and its settled result observed. Configuration alone is not a passed interaction test.
+
+No screenshot input, screenshot fixture or detailed review form is required. Use authorized live Desktop inspection when available and captures only when the task/workflow calls for them. If rendered or interaction access is unavailable, complete structural/model checks and identify the specific unverified outcomes; do not infer appearance or behavior from JSON.
+
+For transient first-visit blanks, make a bounded readiness check and revisit only the affected visual/page. Diagnose persistent query, package or host errors before retrying; repeated captures of the same failed state do not establish progress. Preserve permissions and native capture cleanup requirements.
+
+## Reset acceptance sequence
+
+Define the intended baseline and scope, then capture native bookmark state. Change a representative filter/selection and parameter; invoke Reset, allow settlement, and verify totals, intended sorting, default parameter and current-page behavior. Separately change a temporal range/unit or category drill level and test its restoration where requested. Check cross-page/synced state only within the intended scope. Preserve structural filters and ranking limits. Report configured, exercised and unresolved behavior separately; a chart-local Reset is not automatically equivalent to the report action.

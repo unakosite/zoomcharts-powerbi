@@ -8,7 +8,19 @@ Apply [shared feature checks](../shared/feature-review.md) to supported optional
 
 Required **display fields**: Date Hierarchy; Date Value (X-Axis); at least one Series (1–25).
 
-Date Hierarchy supplies time units; Date Value supplies one datetime column matching the finest level. Resolve supported hierarchy column names from official documentation.
+Date Hierarchy supplies time units; Date Value supplies one datetime column matching the finest level. Apply the [modeling and DAX preflight](#modeling-and-dax-preflight) before creating these fields, not only when adding them to the visual.
+
+When the calendar date also supplies a DateValue aggregate, give that distinct expression its own `nativeQueryRef` (for example, Earliest Date for Min(Date)); do not reuse a native query name for different expressions. This query-identity requirement is separate from the hierarchy column naming contract. See [binding diagnostics](../shared/binding-and-readiness.md).
+
+## Modeling and DAX preflight
+
+Read the official [supported hierarchy column names](https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeline-pro/quickstart/setting-up-fields/supported-date-time-hierarchy-column-names/) and [Date Hierarchy setup](https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeline-pro/quickstart/setting-up-fields/date-hierarchy/) before designing a custom hierarchy. Both articles are available in the bundled documentation lookup. These are input contracts for source, Power Query and DAX modeling as well as visual authoring.
+
+- Use documented English unit names, such as `Year`, `Quarter`, `Month`, `Day`, or supported Calendar-prefixed forms such as `CalendarYear` and `CalendarMonth`. For intervals, select an explicitly supported count/unit combination from the full list; do not assume every whole-number interval is accepted. Preserve case-sensitive distinctions such as `1 M` (month) and `1 m` (minute).
+- Create numeric component columns from the underlying date/time values, at the required hierarchy levels. For a conventional calendar, DAX calculated columns using YEAR, QUARTER, MONTH and DAY can supply the corresponding components. Grouping levels require columns, not scalar measures or formatted text labels. Keep the full Date/DateTime column for date association and DateValue at the required finest grain.
+- Naming and semantics must agree. For example, `Month` represents the month component, not a combined YYYYMM key. Renaming a fiscal period or arbitrary bucket to a supported calendar unit does not establish compatible boundaries. Verify interval membership, ordering, calendar transitions and alignment with DateValue before reuse.
+- Inspect existing fields first. Names such as `Month Number` or localized labels are not unconditional documented examples. When compatible columns are needed, add narrowly scoped columns within the authorized modeling scope rather than bulk-renaming fields used elsewhere. A visual-only caption is not proof that the hierarchy input name is recognized.
+- Validate expressions, data types, component values and date relationships through the semantic-model workflow before binding. Then verify hierarchy recognition, aggregation and navigation in the host when authorized. Static naming checks alone do not establish runtime acceptance.
 
 ## Formatting
 

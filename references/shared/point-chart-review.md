@@ -2,6 +2,12 @@
 
 Read alongside the selected product guide and exact package capabilities. Shared analytical intent does not make property names interchangeable.
 
+## Entity identity and aggregation diagnosis
+
+For one point per entity, bind an appropriate stable entity key through the selected product's declared grouping roles and derive the eligible distinct count from the model under the same filters. A label or tooltip alone does not establish point identity. Verify X/Y aggregation at that grain, then add the Bubble size measure when required. Equal coordinates can overlap, so count identity rows or inspect tooltips/detail data as well as visible marks; do not equate visible circles with distinct entities.
+
+If only one aggregate point appears, inspect actual persisted role names, grouping projections, field-parameter expansion, active hierarchy level, mapping conditions, relationships and nonblank X/Y eligibility. Check exact product GUID/variant, registration and metadata version. Reduce to one minimal ZoomCharts instance with an entity key and X/Y, prove the intended grain, then restore optional roles and formatting. Do not apply guessed active flags or copy another product's roles as a universal fix. If diagnosis remains blocked, state the precise unresolved behavior and seek approval for a substitute under the [selection policy](preferred-defaults.md#selection-and-page-layout).
+
 ## Decision regions and reference values
 
 By default, evaluate whether supported axis thresholds, shaded regions or reference lines can make actionable regions clear. Add them when meaningful business references exist and they improve interpretation. Determine which direction is favorable on each axis, identify the at-risk/healthy regions, and label reference meaning and units. Use restrained, accessible shading that preserves marks and selection visibility; avoid relying on red/green alone.

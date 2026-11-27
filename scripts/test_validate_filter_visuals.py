@@ -61,6 +61,11 @@ class LiteralFormattingTests(unittest.TestCase):
     def test_enum_is_type_strict(self):
         self.assertEqual(['error'], self.levels({'enumeration': [{'value': 1}]}, expr('true')))
 
+    def test_numeric_looking_enum_requires_string_literal(self):
+        typ = {'enumeration': [{'value': '2'}]}
+        self.assertEqual([], self.levels(typ, expr("'2'")))
+        self.assertEqual(['error'], self.levels(typ, expr('2D')))
+
     def test_malformed_expression(self):
         self.assertEqual(['error'], self.levels({'numeric': True}, 12))
 
