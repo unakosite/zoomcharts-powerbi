@@ -16,6 +16,24 @@ Use before binding or when diagnosing totals, missing entities or filter propaga
 | Map / Shape Map | Coordinates, location grain, units and node/shape allocation; image/layer contracts differ from each other and native Shape Map. |
 | Waterfall | Ordered opening/contributions/closing and subtotal policy; signs/totals reconcile at each useful drill level. |
 
+## Proactive visualization enrichment
+
+During planning identify missing supporting fields and prepare them as part of the authorized report task, across all visual families. Do not ask users to approve routine implementation choices or declare a feature unavailable merely because a supporting column is absent. Proceed with authorized enrichment while continuing independent planning; name any real unresolved dependency. Model/DAX changes remain owned by Microsoft's semantic-model workflow.
+
+| Supporting information | Prepare and validate |
+|---|---|
+| Coordinates from existing addresses | Use an appropriate geocoder under applicable authorization; minimize transmitted fields, cache responses and retain provider/source identity, match precision and unresolved/approximate records. Validate country/locality, coordinate ranges and joins. An address match does not verify business occupancy. |
+| Categories, groupings and hierarchies | Derive from existing attributes with documented, reproducible rules and stable parent/member IDs. Label analytical bins as derived; material business classifications or ambiguous rules need actual semantics, not invented thresholds. |
+| Category images/icons | Prepare a stable category-to-image mapping, supported image encoding and missing-image fallback. Verify the exact product's URL/Base64/data-URI contract and actual host loading; related products can differ. |
+| Colors and readable labels | Prepare consistent category identities and semantic mappings across pages. Use supported selectors/fields, not fabricated internal caches. Keep underlying identities separate from display names. |
+| Calendars and sorting | Add necessary date components, calendar/sort keys and chronological labels; preserve the visual-specific time contract and source granularity. |
+
+Enrichment must not invent transactions, amounts, targets, business relationships, coverage distances or other business facts. Preserve original source values and record source/derivation, transformation, units and uncertainty. Validate one-to-one/many-to-one join intent, duplicates, unmatched members and fact totals before and after adding fields; image/color/tooltip helpers must not create or drop eligible entities.
+
+Task authorization covers routine local supporting transformations; it does not override external-transmission requirements. Reuse approval already given for the same data and destination. When specific external authorization is genuinely missing, prepare the minimal data/provider request and ask only for that authorization, rather than asking whether enrichment should happen. Do not transmit sensitive data to an unapproved provider or infer that a different destination is covered. Offer permitted local processing and continue unaffected work.
+
+Keep preparation reproducible and refreshable. If a connector fails on source serialization, preserve the source, diagnose the actual connector and use a documented normalization/import snapshot when appropriate; supply regeneration steps and current data-path parameters. Confirm the intended offline/live model connection before exporting so earlier definitions cannot overwrite later corrections.
+
 ## Actual and target at different grains
 
 Example sources: transactions `(Date, StoreID, ProductID, Amount)` and monthly store targets `(MonthStart, StoreID, Target)`. A target of 100 must not repeat per transaction/product.

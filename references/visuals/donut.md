@@ -60,6 +60,8 @@ For optional preset, hierarchy-evidence and static-color checks in the mixed val
 
 ## Proportionate geometry and redundant category legends
 
+Preserve the confirmed treatment: meaningful parent→child drill where supported by the data, category names in outside labels, balanced donut size and no redundant category legend. Review child and small-slice states. Solve geometry and label-room problems within that treatment; do not silently replace it with a legend-led design or invent a hierarchy merely to claim drilling.
+
 Apply the [compact-control and small-comparison review](../shared/layout-and-readability-review.md#compact-controls-and-complete-small-category-review). When readable outside labels identify each slice, default the duplicate category legend off; retain it only for additional necessary meaning/access, relevant suppressed-label or child-state coverage, or an explicit user request. Independent KPI/change legends are a separate decision. Use explicit resolver show/hide overrides for these cases and verify the native result; do not substitute a static key for a needed native legend.
 
 Choose panel dimensions and radius together with label length, connectors, small slices and drill states. Increase the donut within its usable plot when substantial empty space has no analytical purpose, or reclaim unnecessary panel area. Do not make a tiny donut in a large empty panel pass merely by enabling wrapping or increasing panel height. Preserve existing small-slice, grouping, surface, color identity and hierarchy requirements; no single radius is a universal correction.

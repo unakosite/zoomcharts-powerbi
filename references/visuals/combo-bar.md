@@ -18,6 +18,8 @@ Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) wit
 
 ## Series configuration
 
+For compact rankings and short comparisons, apply the [compact bar sizing recipe](../recipes/combo-family/compact-bars.md). Compactness is a coordinated mark/spacing/viewport decision, not a single percentage or a universal pixel preset.
+
 Use [Combo/Combo Bar recipes](../recipes/combo-family/series-design.md) for orientation-specific label placement, categorical stacks/clusters, automatic sizing, totals, thresholds, references and colors. Keep a categorical Legend split of one additive measure distinct from a genuinely different-metric comparison. Review generated-series inheritance and any saved suffixed overrides before patching.
 
 ## Package-verified binding contract

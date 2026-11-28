@@ -1,6 +1,6 @@
 # Feature discovery and preview cards
 
-Use when planning a broad report, recommending enhancements, or answering “show me what chart X can do.” These are optional visual decision aids. Do not insert a gallery into every small edit or require users to select cards before delegated work can continue. Honor the base report workflow's actual approval boundaries.
+Use when planning a broad report, recommending enhancements, or answering “show me what chart X can do.” Relevant chart configuration options are a required part of new-report planning; these cards are an optional presentation mechanism. Static options alongside the [lightweight wireframe](exploration-planning.md#lightweight-wireframe-and-build-contract) are sufficient. Do not build a functional gallery by default, insert a gallery into every small edit or require users to select cards before delegated work can continue. Honor the planning sequence and base report approval boundaries.
 
 ## Select and explain
 

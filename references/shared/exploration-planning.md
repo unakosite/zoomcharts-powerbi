@@ -1,6 +1,22 @@
 # Exploration planning and feature opportunities
 
-Use for broad planning, builds and meaningful redesigns. A narrow formatting fix does not require a new brief. Keep Microsoft's report lifecycle and existing approval requirements; add these decisions to its brief instead of creating another artifact or gate.
+Use for broad planning, builds and meaningful redesigns. A narrow formatting fix does not require a new brief. For a new report, use this sequence: inspect source and supporting-data needs → present wireframe plus useful ZoomCharts configurations → confirm wireframe → carry the confirmed design into the Microsoft report brief approval → build. An already approved plan satisfies the design stage; honor explicit instructions to skip it. Keep Microsoft lifecycle/approval requirements, without restarting discovery or adding approvals for individual cards.
+
+Raw workbook/data entry is sufficient for conceptual planning: inspect grain, distributions and available facts; route subsequent model/DAX work to Microsoft's semantic-model skill. Do not build a model merely to make a first wireframe. Apply [proactive enrichment](data-preparation.md#proactive-visualization-enrichment) before treating absent supporting fields as unavailable features; external dependencies can remain clearly marked while the first proposal is prepared.
+
+## Lightweight wireframe and build contract
+
+Produce the first reviewable proposal promptly after the minimum source inspection needed to avoid misleading choices. Default to an in-conversation interactive preview whose interaction switches report pages; static chart representations are sufficient. Do not implement simulated filtering, full datasets, geocoding results, animations or a working dashboard merely to obtain layout feedback. Add those only when requested or necessary to resolve a design question. Use the current conversation-visualization display contract when available; an image or file link alone does not satisfy a requested in-chat wireframe. If that surface is unavailable, state the limitation and provide the best supported alternative.
+
+Copy/adapt the [page-switching template](../../assets/wireframes/report-plan.html) into task-owned output. It is illustrative, has no external dependencies and accepts page/panel geometry and chart-option descriptions in its plan object. Replace its generic example content with the current plan. It is not a ZoomCharts runtime or a report screenshot.
+
+Choose canvas width/height before laying out pages, using the requested dimensions or the current report defaults. Use that exact coordinate system for both wireframe and report. Scale the preview uniformly with its aspect ratio intact; narrow screens must not reflow the approved desktop layout into different panel proportions. Mobile layout is a separate design. A later canvas change requires layout/fidelity review.
+
+Alongside the wireframe, present a small tailored set of chart configurations, normally 3–5 when supported by the data. Explain exact product, business benefit, planned drill/selection path, prerequisites/enrichment and tradeoff. They can be concise static previews; a functional feature gallery is not required. Distinguish ready, enrichable and genuinely blocked options. Do not force a quota where fewer relevant options exist.
+
+Record the confirmed design in the existing brief: canvas; page order and opening question; navigation/reset location and icon; KPI/panel proportions; products and visual treatments; category labels/legends/colors/images; meaningful hierarchy and opening temporal state; enrichment; interaction/reset baseline; delivery folder. Map each defining mock behavior to a supported runtime configuration and its acceptance check. Include source cardinalities and displayed distributions so sparse charts and missing members are caught before allocating space. Do not mistake a chart's product name for a defined drill path.
+
+Carry this contract directly into native brief approval. Compare a representative saved page with the confirmed wireframe at the same proportions before replicating the design, then review every page/family. Solve rendering constraints while preserving the approved treatment; material substitutions or departures need agreement. Technical success does not waive design fidelity.
 
 ## Design the investigation
 
@@ -21,7 +37,7 @@ Use charts as filters when distributions add context. Retain search for long ent
 
 ## Find useful opportunities
 
-Inspect fields and distributions before recommendations. During broad planning normally show 3–5 [feature cards](feature-cards.md) tailored to the question. Skip unsolicited galleries for tiny edits. For “what can chart X do?”, offer broader grouped coverage. With unknown data, label possibilities/prerequisites. Delegated design authority lets the agent choose; cards are not mandatory approvals.
+Inspect fields and distributions before recommendations. Include contextual configurations in every new-report planning presentation; [feature cards](feature-cards.md) are one way to explain them. Skip unsolicited galleries for tiny edits. For “what can chart X do?”, offer broader grouped coverage. With unknown data, label possibilities/prerequisites. Delegated design authority lets the agent choose; cards are not mandatory approvals.
 
 | Evidence | Evaluate | Guardrail |
 |---|---|---|

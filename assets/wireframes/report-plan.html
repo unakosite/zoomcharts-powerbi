@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report layout proposal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:20px;font:15px system-ui;background:#f3f5f8;color:#233044}main{max-width:1200px;margin:auto}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:8px 14px;border:1px solid #8592a5;border-radius:6px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#233f72;color:white}button:focus-visible{outline:3px solid #b36700;outline-offset:2px}svg{display:block;width:100%;height:auto;background:white;border:1px solid #cad2df}#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}article{padding:14px;border:1px solid #cad2df;border-radius:6px;background:white}h1{font-size:24px}h2{font-size:16px;margin:0 0 8px}p{line-height:1.5}small{display:block;margin-top:8px}
+</style>
+<main>
+<h1>Report layout proposal</h1>
+<p>Illustrative layout. Switch pages to review planned elements; charts are static. Replace the example geometry and options with the inspected dataset's plan.</p>
+<nav aria-label="Preview pages" id="pages"></nav>
+<svg id="canvas" role="img" preserveAspectRatio="xMidYMid meet"></svg>
+<section id="options" aria-label="Configuration options"></section>
+</main>
+<script>
+// Example geometry only: choose the actual report canvas before adapting.
+const plan = {
+ width:1280,height:720,
+ pages:[
+  {name:'Overview',panels:[
+   {x:24,y:96,w:1232,h:88,title:'Headline measures',type:'Compact KPI strip'},
+   {x:24,y:208,w:760,h:276,title:'Primary comparison',type:'Combo Bar · compact ranking'},
+   {x:808,y:208,w:448,h:276,title:'Composition',type:'Donut · outside category names'},
+   {x:24,y:508,w:1232,h:188,title:'Change over time',type:'TimeSeries · relevant date grain'}]},
+  {name:'Detail',panels:[
+   {x:24,y:96,w:832,h:600,title:'Primary exploration',type:'Map · individual nodes and real reach'},
+   {x:880,y:96,w:376,h:272,title:'Supporting comparison',type:'Combo Bar · compact categories'},
+   {x:880,y:392,w:376,h:304,title:'Entity detail',type:'Table · necessary columns'}]}
+ ],
+ options:[
+  {title:'Meaningful drill',benefit:'Move from a parent comparison to useful child detail.',needs:'Verified hierarchy and stable member IDs.',tradeoff:'Additional levels require child-state review.'},
+  {title:'Category identity',benefit:'Keep categories recognizable across pages.',needs:'Supported color or image mapping and fallback.',tradeoff:'Images need exact product/host support.'},
+  {title:'Geographic reach',benefit:'Compare locations and their real distance contours.',needs:'Validated coordinates and factual distance/units.',tradeoff:'Frame the contours; distance does not imply travel time.'}
+ ]
+};
+const canvas=document.getElementById('canvas'),nav=document.getElementById('pages');
+const ns='http://www.w3.org/2000/svg';
+function element(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;canvas.append(e);return e;}
+function label(x,y,text,size=20){return element('text',{x,y,'font-size':size,fill:'#233044'},text);}
+function show(index){
+ canvas.replaceChildren();canvas.setAttribute('viewBox',`0 0 ${plan.width} ${plan.height}`);
+ canvas.setAttribute('aria-label',`${plan.pages[index].name} report wireframe`);
+ element('rect',{x:0,y:0,width:plan.width,height:72,fill:'#e7edf7'});
+ label(24,44,plan.pages.map((p,i)=>`${i===index?'● ':''}${p.name}`).join('     '));
+ label(plan.width-130,44,'↺ Reset');
+ for(const p of plan.pages[index].panels){
+  if(p.x<0||p.y<0||p.x+p.w>plan.width||p.y+p.h>plan.height)throw Error('Panel outside report canvas');
+  element('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:6,fill:'#f8faff',stroke:'#bbc8da'});
+  label(p.x+18,p.y+30,p.title);label(p.x+18,p.y+58,p.type,16);
+ }
+ [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+}
+plan.pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>show(i));nav.append(b);});
+for(const o of plan.options){const card=document.createElement('article');const heading=document.createElement('h2');heading.textContent=o.title;card.append(heading);for(const t of [o.benefit,`Prerequisites: ${o.needs}`,`Tradeoff: ${o.tradeoff}`]){const p=document.createElement('p');p.textContent=t;card.append(p);}document.getElementById('options').append(card);}
+show(0);
+</script>
+</html>

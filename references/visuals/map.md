@@ -18,6 +18,8 @@ Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) wit
 
 ## Geographic configuration
 
+During planning, offer meaningful category colors and, when useful, category-specific images/icons. Prepare stable mappings and a missing-image fallback through [proactive enrichment](../shared/data-preparation.md#proactive-visualization-enrichment). Use the exact product's image contract: this Map describes URLs, whereas Shape Map describes Base64. Do not promise a Base64 Map binding without runtime evidence of support.
+
 Give geography, dense nodes and labels enough panel space. Frame all required nodes, boundaries and reach extents while preserving surrounding context; no fixed zoom or marker size is prescribed. `baseLayer.initialZoom` is an integer in the bundled schema. Geographic zoom is distinct from categorical drilling.
 
 Prefer supported `categoryColors.fill` settings for static identities, resolving actual selectors. This is distinct from Combo `dataColors.fill`. Track palette source and dimension/member colors and verify effective rendering, including after save/reopen for a demonstrated persistence issue. Do not hand-author `categoryColorCache`, invent selectors or use static DAX to conceal an unresolved mapping. If a supported UI color edit fails to persist, a temporary-color then intended-color edit can be investigated within authorized UI work; verify the exact saved color and fresh rendering rather than assuming that recovery works universally.
@@ -25,6 +27,8 @@ Prefer supported `categoryColors.fill` settings for static identities, resolving
 Default ordinary nodes to `nodes.enableOutline=false`. If overlap or background contrast needs separation, use a subtle outline coordinated with the node/base palette; avoid strong black or dark outlines by default. Resolve color, opacity and width together against the whole page. Image nodes instead use `nodes.enableOutline=false` and `nodes.colorMode='no_fill'`; inspect `clusteredColorMode` for image-bearing clusters. Retain outside quantitative values with `nodes.valueLocation='outside'` and applicable visibility controls unless intentionally image-only. Size icons for recognition, retain requested label coverage and provide an intentional missing-image fallback.
 
 ### Node clustering
+
+Preserve a confirmed individual-node design when readable, showing actual reach contours immediately when requested. Clustering is justified by demonstrated density/overlap and usability, not by the mere availability of a cluster feature; a material change to the approved design needs agreement.
 
 Decide clustering from actual location density, marker sizes, overlap and selection usability at the intended panel size and map frame. For a small set of mostly separated nodes, leave clustering off; a few overlaps alone do not justify grouping. Enable clustering when many overlapping nodes make individual locations difficult to read or select. Do not use a universal node-count threshold or rely on the manufacturer's inherited clustering choice.
 
@@ -51,6 +55,12 @@ Show the country name when hovering its shape, with relevant measures where avai
 | Dark mode | This product declares `toolbar.darkMode`, not Donut's `darkMode.show`. Review surface, outlines, palette, labels and tooltip appearance separately. |
 
 Do not hide required node labels or numerical values to clear overlap. Improve panel space, framing and supported styling, then record any remaining occlusion precisely. Successful boundary loading is separate from correct geographic assignment and quantitative aggregation. Diagnose failing tile/geometry responses before choosing an alternative consistent with the brief.
+
+## Reach framing and provider readiness
+
+Frame geographic reach from all required location extents plus the largest actual geodesic reach, panel aspect ratio and contextual padding. Point-only autofocus can crop contours. Inspect supported initial zoom, autofocus and maximum autofocus zoom together; derive suitable limits for this panel and data rather than adopting a universal ceiling. Check opening, widest-reach and representative filtered states; improve frame, panel area, opacity and layering without inflating distances. Reach boundaries indicate geographic distance, not assumed travel time or guaranteed service coverage.
+
+Validate tiles, geometry and image responses in the actual Power BI host. A successful browser request or illustrative map is not host acceptance. Diagnose provider/network/registration failures before substituting a layer, and disclose any substitution; obtain agreement when it changes the confirmed design. Use built-in geographic layers only when they meet the task. Record provider availability separately from assignment, reach semantics and selection behavior.
 
 ## Package-verified binding contract
 

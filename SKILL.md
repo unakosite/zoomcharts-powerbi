@@ -1,6 +1,6 @@
 ---
 name: zoomcharts-powerbi
-description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Recommend context-appropriate features with visual preview cards, prepare visual-specific data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
+description: Plan, build and improve interactive Power BI reports with ZoomCharts visuals on top of Microsoft Power BI authoring. Present page-switching wireframes and relevant chart options, proactively enrich supporting data, configure and validate PBIR/PBIP, and explain licensing. Default to Filter variants; use Pin only when explicitly requested.
 ---
 
 # ZoomCharts Power BI
@@ -13,14 +13,16 @@ Use the installed Microsoft Power BI report authoring workflow for requirements,
 
 | Request | Read and do |
 |---|---|
-| Plan or build a report | [Exploration planning](references/shared/exploration-planning.md), then selected visual guide. Add journey, feature opportunities and data gaps to the base workflow's existing brief; do not create a competing approval process. |
-| Show what a chart can do, or suggest useful features | [Feature preview cards](references/shared/feature-cards.md). Show 3–5 relevant cards during broad planning; offer a broader grouped gallery on request. |
+| Plan or build a report | [Exploration planning](references/shared/exploration-planning.md): inspect/enrich, show an in-chat wireframe and relevant configurations, confirm the design, then carry it into the Microsoft brief approval and build. Reuse an already approved plan and honor explicit instructions to skip planning. |
+| Show what a chart can do, or suggest useful features | [Feature preview cards](references/shared/feature-cards.md). Explain a few relevant configurations during broad planning; cards are optional presentation, with a broader grouped gallery on request. |
 | Prepare data or diagnose a binding | [Data preparation](references/shared/data-preparation.md), [binding diagnostics](references/shared/binding-and-readiness.md), and selected visual contract. |
 | Configure, edit or troubleshoot | [Visual routing](references/shared/visual-routing.md), [authoring defaults](references/shared/preferred-defaults.md), selected guide, then [shared authoring](references/shared/authoring.md). Load feature recipes only when relevant. |
 | Explain or apply a license | [Licensing](references/shared/licensing.md). Missing credentials alone must not stop authoring. |
 | Review a report | [Layout/readability](references/shared/layout-and-readability-review.md), [experience review](references/shared/exploration-planning.md#validate-the-experience), and product acceptance checks. |
 
 ## Understand and design
+
+For a new report, planning is the first stage: show a lightweight page-switching wireframe and contextual chart options before native report authoring. Match the intended report canvas and preserve its proportions. Confirm the wireframe, then use that design in the Microsoft workflow's brief approval; do not restart discovery or ask users to approve individual feature cards. See the [planning contract and template](references/shared/exploration-planning.md#lightweight-wireframe-and-build-contract).
 
 Identify audience, decision, measures, grain and viewing context from available evidence. For each page define the opening question, source selection, responding visuals, retained context, next drill/detail and reset baseline. Prefer useful chart distributions over banks of slicers, retaining search/range controls when they serve a distinct purpose.
 
@@ -31,6 +33,8 @@ Default new visuals to Filter; use [Pin contracts](references/shared/pin-variant
 Distinguish correctness requirements, usability outcomes and adaptable defaults under the [decision hierarchy](references/shared/preferred-defaults.md#requirements-outcomes-and-defaults). Preserve supplied references through [fidelity review](references/shared/layout-and-readability-review.md#translate-a-design-reference). Allocate page space by analytical priority and rendered needs; a fixed chart count or Graph percentage is not acceptance evidence.
 
 ## Prepare and configure
+
+Proactively [enrich supporting data](references/shared/data-preparation.md#proactive-visualization-enrichment) needed for the planned visuals. Prepare coordinates, documented groupings/hierarchies, images, category colors/labels and calendar/sort fields within authorization; missing source columns alone do not establish that a visualization is unavailable. Preserve business facts, provenance and uncertainty, reuse existing external-transmission authorization, and ask only for genuinely missing authorization or business semantics.
 
 Resolve real fields, stable identities, relationships, aggregation, units, hierarchy order and color meaning before composing pages. Reuse correct measures; carry required model changes into Microsoft's model workflow. Timeline's [modeling preflight](references/visuals/timeline.md#modeling-and-dax-preflight) applies before creating columns or DAX. Keep Graph source/target contracts separate from Network paths and geographic zoom separate from categorical drilling.
 
@@ -55,6 +59,8 @@ Follow [shared authoring/correction](references/shared/authoring.md#design-and-f
 Review [layout/readability](references/shared/layout-and-readability-review.md), compact controls, apparent typography, semantic colors, native legends, product endpoints and required child/filtered states. Give discoverable drill guidance through a subtitle, breadcrumb or equally clear native cue. Include [report Reset](references/shared/layout-and-readability-review.md#report-level-reset-all-filters) within scope; define/test its baseline separately from chart reset. Use [effective formatting diagnosis](references/shared/effective-formatting.md), separating observation from hypothesis. Concise notes suffice; detailed audit forms are optional.
 
 At handoff explain a useful exploration path, configured features, source of measures/targets and actual limitations. Distinguish structural/model/rendered/interaction verification. Keep licensing advice proportional and current.
+
+Verify the complete deliverable in its [intended delivery folder](references/shared/authoring.md#delivery-and-experiment-records), including dependencies and refresh paths. Maintain one current experiment status apart from historical observations. A valid build in an undisclosed working directory is not a completed handoff.
 
 ## Resources
 

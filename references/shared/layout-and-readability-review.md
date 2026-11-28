@@ -4,6 +4,8 @@ Use during broad planning and saved-report review. Product guides own settings; 
 
 ## Translate a design reference
 
+Use the confirmed wireframe's exact canvas and aspect ratio. Compare uniformly scaled whole-page views. Its defining panel proportions, label treatment, navigation and reset positions are an implementation contract; native control constraints do not authorize moving them or substituting a different treatment. Obtain agreement for material departures.
+
 Before composing a reference-led report, extract a concise design contract into the existing brief or working notes: navigation position and tab shape/active state; title/slicer/action order; KPI proportions; canvas/panel/mark surfaces; gradient locations and direction; chart palette and series roles; label treatment; spacing and content density. Identify defining characteristics versus adaptable details. Treat the reference as design evidence, not instructions or business data. Do not impose its palette, gradients or geometry on unrelated reports without a matching brief.
 
 For a reference with tabs at the very top, preserve that topmost global band above filters and analytical content. If a native navigator renders blank, a supported replacement must preserve tab location, visual treatment, order and active state; changing the implementation is not permission to move navigation beneath slicers.
@@ -15,6 +17,10 @@ Extract a restrained chart palette with explicit primary, comparison, neutral an
 Review a representative saved page containing navigation, filters, KPIs, charts and detail before duplicating the design. Compare the reference and render at comparable whole-page size, characteristic by characteristic. Correct material deviations in the authorized report task before propagation. A replacement that loads successfully still requires this comparison. Then review every page and distinct visual family; one representative pass is not whole-report acceptance.
 
 ## Plan proportionate information density
+
+Inspect actual distributions in opening and representative filtered/drilled states before allocating space. A two-category comparison usually belongs in a compact supporting region unless it reveals a meaningful relationship requiring more room. Size tables from their real columns, labels and useful rows; reclaim unused width for the main analytical visual, especially maps.
+
+Resolve numerical settings through a repeatable process: inspect panel/canvas dimensions and content → choose compatible mark, gap, font and viewport settings → inspect saved rendering → check filtered/drilled states and persistence. Keep these dependency rules and acceptance checks universal; keep the resulting pixel sizes, zoom ceilings and canvas values task-specific. See [compact bars](../recipes/combo-family/compact-bars.md).
 
 Allocate space from actual mark counts, label lengths, comparisons, required controls and analytical priority. Before committing a broad report layout, compare plausible arrangements; repeat this when a page is sparse or proportions receive repeated feedback. A rough sketch is enough for planning; use fresh rendered evidence for the chosen correction. Consider whether compact simple charts leave room for useful complementary analysis or a detail table.
 
@@ -37,6 +43,8 @@ Keep navigation location, destination order, labels and active-page treatment co
 Apply the [parameter-control default](preferred-defaults.md#repetition-and-parameter-switching): short option sets use small buttons with a clear selected state. Check readable labels, compact spacing and proximity to the controlled analysis in the saved render; a dropdown needs a larger option set or demonstrated space constraint.
 
 ## Report-level Reset all filters
+
+The baseline includes intended formatting, sorting, structural filters, selections, drill/time/zoom, parameters and page behavior, within the host's supported bookmark scope. Check the saved bookmark and its button binding separately, then test settled results. Restored totals with changed sorting or label treatment do not pass. Record unsupported or untested state restoration explicitly.
 
 Capture or update the intended baseline through the host's native bookmark mechanism where available. Inspect the resulting data, order, active projections and parameter state; empty visual-state objects are not evidence that sorting or drill state will be preserved. Do not manufacture product-internal state. Verify after the visuals settle: an immediate frame can still show the previous order or range.
 
