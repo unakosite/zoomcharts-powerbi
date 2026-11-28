@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compose an offline proposal fragment from chart sketches and configuration cards."""
+"""Render configuration options or a wireframe as separate planning stages."""
 import argparse
 import importlib.util
 import json
@@ -16,9 +16,23 @@ def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
-def validate(plan):
+def validate(plan, stage='wireframe'):
     if not isinstance(plan, dict):
         raise ValueError('Plan must be an object')
+    if stage not in ('options', 'wireframe'):
+        raise ValueError('Stage must be options or wireframe')
+    if stage == 'options':
+        groups = plan.get('configuration_groups')
+        if not isinstance(groups, list) or not groups:
+            raise ValueError('Options stage needs configuration groups; omit this stage when no choice is needed')
+        for group in groups:
+            if not isinstance(group, dict) or not isinstance(group.get('visual'), str):
+                raise ValueError('Configuration group needs a visual')
+            context = group.get('context')
+            if not isinstance(context, dict) or not context.get('features'):
+                raise ValueError('Select explicit relevant features for each options group')
+            cards.select_features(group['visual'], context)
+        return plan
     for key in ('width', 'height'):
         if not number(plan.get(key)) or plan[key] <= 0:
             raise ValueError('Canvas dimensions must be positive finite numbers')
@@ -67,43 +81,42 @@ def validate(plan):
                         raise ValueError('Scatter rows need finite x values')
                 if panel['kind'] == 'donut' and sum(r['value'] for r in rows) <= 0:
                     raise ValueError('Donut needs a positive whole')
-    groups = plan.get('configuration_groups')
-    if not isinstance(groups, list) or not groups:
-        if plan.get('cards_skipped_by_user') is not True:
-            raise ValueError('Include configuration cards or an explicit user skip')
-    for group in groups or []:
-        if not isinstance(group, dict):
-            raise ValueError('Configuration group must be an object')
-        cards.select_features(group['visual'], group.get('context'))
     return plan
 
 
-def render(plan):
-    validate(plan)
+def render(plan, stage='wireframe'):
+    validate(plan, stage)
+    if stage == 'options':
+        return '\n'.join(cards.render(group['visual'], group['context']).replace(
+            'zc-feature-gallery', f'zc-feature-gallery-{i}')
+            for i, group in enumerate(plan['configuration_groups']))
     data = dict(plan)
+    # Legacy combined inputs remain readable, but options never leak into a wireframe.
+    data.pop('configuration_groups', None)
+    data.pop('cards_skipped_by_user', None)
     if any(p['kind'] == 'map' for page in plan['pages'] for p in page['panels']):
         data['map'] = json.loads((cards.ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
     payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     result = (ROOT / 'assets/wireframes/report-plan.html').read_text(encoding='utf-8').replace('__REPORT_PLAN_DATA__', payload)
-    for i, group in enumerate(plan.get('configuration_groups', [])):
-        gallery = cards.render(group['visual'], group.get('context'))
-        result += '\n' + gallery.replace('zc-feature-gallery', f'zc-feature-gallery-{i}')
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--stage', choices=['options', 'wireframe'], default='wireframe')
     parser.add_argument('--plan', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     try:
         plan = json.loads(args.plan.read_text(encoding='utf-8-sig'))
-        result = render(plan)
+        result = render(plan, args.stage)
         if args.output.exists():
             raise ValueError('Output exists; use a fresh task-owned path')
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(result, encoding='utf-8')
-        print(json.dumps({'output': str(args.output.resolve()), 'pages': len(plan['pages']), 'evidence': 'Illustrative proposal only'}))
+        print(json.dumps({'output': str(args.output.resolve()), 'stage': args.stage,
+                          'pages': len(plan.get('pages', [])) if args.stage == 'wireframe' else 0,
+                          'evidence': 'Illustrative proposal only'}))
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))
 

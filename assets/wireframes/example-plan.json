@@ -10,15 +10,5 @@
       {"x":32,"y":96,"w":1120,"h":952,"title":"Locations with distance contours","short_title":"Map & reach","kind":"map","product":"Map Filter","unit":"km · requires validated shop coordinates","illustrative":true,"configuration":"reach","description":"Sourced Baltic sketch illustrates the treatment while actual coordinates are prepared."},
       {"x":1184,"y":96,"w":704,"h":440,"title":"Workload vs rating","short_title":"Workload","kind":"scatter","product":"Scatter Filter","unit":"X: requests/employee · Y: rating /5","data":[{"label":"A","x":30,"value":3.5},{"label":"B","x":50,"value":4.2},{"label":"C","x":70,"value":3.8}]},
       {"x":1184,"y":568,"w":704,"h":480,"title":"Selected shop detail","short_title":"Details","kind":"table","product":"Native table","unit":"requests · illustrative selection","data":[{"label":"Shop A","value":60},{"label":"Shop B","value":50},{"label":"Shop C","value":35}]}]}
-  ],
-  "configuration_groups":[{"visual":"map","context":{
-    "question":"Which geographic treatment answers the question?",
-    "available_data":["location_id","size","categories","composition","actual","reach_distance"],
-    "features":["map-size","map-reach","map-pie"],
-    "configurations":{
-      "map-size":{"title":"Individual shop locations","benefit":"Compare activity while keeping individual shops easy to select.","exploration":"Select a shop → related demand and detail.","readiness_note":"Requires geocoding before binding actual locations.","recommended":true,"tradeoff":"Recommended starting point for separated shops; inspect overlap at the real page size."},
-      "map-reach":{"title":"Locations with factual reach","benefit":"Compare documented service distances around each shop.","exploration":"Select shop → inspect radius and linked detail.","readiness_note":"Needs validated coordinates; preserve source distance units.","tradeoff":"Distance contours may overlap; they do not establish drive time or guaranteed service coverage."},
-      "map-pie":{"title":"Cluster composition","benefit":"Show category contributions when dense shop locations need clustering.","exploration":"Zoom into a cluster → select an individual shop.","readiness_note":"Requires coordinates and additive category contributions; use only if actual overlap warrants clustering.","tradeoff":"Clustering hides individual locations at the opening view; density must justify it."}
-    }
-  }}]
+  ]
 }

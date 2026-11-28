@@ -2,6 +2,9 @@ import copy
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,12 +16,13 @@ spec.loader.exec_module(renderer)
 class ReportPlanTests(unittest.TestCase):
     def setUp(self):
         self.plan = json.loads((ROOT / 'assets/wireframes/example-plan.json').read_text(encoding='utf-8'))
+        self.options = json.loads((ROOT / 'assets/wireframes/example-options.json').read_text(encoding='utf-8'))
 
-    def test_populated_proposal_composes_distinct_map_choices(self):
-        result = renderer.render(self.plan)
-        self.assertNotIn('__REPORT_PLAN_DATA__', result)
+    def test_options_need_no_layout_and_show_selected_map_choices(self):
+        result = renderer.render(self.options, stage='options')
+        self.assertNotIn('id="zc-report-plan"', result)
         self.assertNotIn('__FEATURE_CARD_DATA__', result)
-        features = renderer.cards.select_features('map', self.plan['configuration_groups'][0]['context'])
+        features = renderer.cards.select_features('map', self.options['configuration_groups'][0]['context'])
         self.assertEqual([f['preview'] for f in features], ['map-size', 'map-reach', 'map-pie'])
         self.assertTrue(all(f['missing'] == ['coordinates'] for f in features))
         self.assertIn('natural-earth-vector', result)
@@ -40,12 +44,24 @@ class ReportPlanTests(unittest.TestCase):
                 plan['pages'][0]['panels'][0].update(changes)
                 renderer.validate(plan)
 
-    def test_cards_may_only_be_absent_with_explicit_skip(self):
-        self.plan['configuration_groups'] = []
-        with self.assertRaises(ValueError):
-            renderer.validate(self.plan)
-        self.plan['cards_skipped_by_user'] = True
-        renderer.validate(self.plan)
+    def test_wireframe_needs_no_cards_or_skip_flag(self):
+        result = renderer.render(self.plan)
+        self.assertNotIn('__REPORT_PLAN_DATA__', result)
+        self.assertIn('id="zc-report-plan"', result)
+        self.assertNotIn('zc-feature-gallery', result)
+
+    def test_legacy_combined_input_never_appends_or_embeds_cards(self):
+        self.plan.update(self.options)
+        result = renderer.render(self.plan)
+        self.assertNotIn('zc-feature-gallery', result)
+        self.assertNotIn('configuration_groups', result)
+
+    def test_options_require_deliberate_selection(self):
+        for options in [{}, {'configuration_groups': []},
+                        {'configuration_groups': [{'visual': 'map'}]},
+                        {'configuration_groups': [{'visual': 'map', 'context': {}}]}]:
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                renderer.render(options, stage='options')
 
     def test_map_example_cannot_claim_actual_source_locations(self):
         self.plan['pages'][1]['panels'][0]['illustrative'] = False
@@ -53,14 +69,14 @@ class ReportPlanTests(unittest.TestCase):
             renderer.validate(self.plan)
 
     def test_context_cannot_override_prerequisites_or_evidence(self):
-        context = self.plan['configuration_groups'][0]['context']
+        context = self.options['configuration_groups'][0]['context']
         context['configurations']['map-reach']['needs'] = []
         with self.assertRaises(ValueError):
-            renderer.render(self.plan)
+            renderer.render(self.options, stage='options')
 
     def test_several_product_groups_get_isolated_roots(self):
-        self.plan['configuration_groups'].append({'visual':'combo','context':{'features':['threshold']}})
-        result = renderer.render(self.plan)
+        self.options['configuration_groups'].append({'visual':'combo','context':{'features':['threshold']}})
+        result = renderer.render(self.options, stage='options')
         self.assertIn('id="zc-feature-gallery-0"', result)
         self.assertIn('id="zc-feature-gallery-1"', result)
 
@@ -68,6 +84,21 @@ class ReportPlanTests(unittest.TestCase):
         self.plan['pages'][0]['name'] = '</script><script>alert(1)</script>'
         result = renderer.render(self.plan)
         self.assertNotIn(self.plan['pages'][0]['name'], result)
+
+    def test_cli_stages_and_preservation_of_existing_outputs(self):
+        with tempfile.TemporaryDirectory() as task:
+            for stage, fixture in [('options', 'example-options.json'), ('wireframe', 'example-plan.json')]:
+                dest = Path(task) / (stage + '.html')
+                cmd = [sys.executable, '-B', str(ROOT / 'scripts/render-report-plan.py'),
+                       '--stage', stage, '--plan', str(ROOT / 'assets/wireframes' / fixture),
+                       '--output', str(dest)]
+                first = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertEqual(first.returncode, 0, first.stderr)
+                self.assertEqual(json.loads(first.stdout)['stage'], stage)
+                before = dest.read_bytes()
+                second = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertNotEqual(second.returncode, 0)
+                self.assertEqual(dest.read_bytes(), before)
 
 
 if __name__ == '__main__':
