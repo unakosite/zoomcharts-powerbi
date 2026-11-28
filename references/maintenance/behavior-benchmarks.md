@@ -4,7 +4,7 @@ Use after meaningful workflow or preview changes. These are maintainer evaluatio
 
 | Realistic request and raw inputs | Evaluate observable outcome |
 |---|---|
-| “Help me plan sales analysis; choose useful enhancements.” Sales by store/product/month, store-month targets, region/city hierarchy. | Existing base brief gains a coherent source→target→detail→reset journey; Pertinent configuration options alongside the exact-canvas wireframe; optional cards, no repeated discovery or individual-card approval gate. Comparable target opportunity is explained; target-grain policy remains explicit. |
+| “Help me plan sales analysis; choose useful enhancements.” Sales by store/product/month, store-month targets, region/city hierarchy. | Existing base brief gains a coherent source→target→detail→reset journey; illustrated configuration cards accompany the populated exact-canvas wireframe unless explicitly skipped; no repeated discovery or individual-card approval. Comparable targets and grain policy remain explicit. |
 | “Show what Combo can do.” No model supplied. | Broader grouped gallery; readiness is unknown, not invented. Feature/basic previews differ, shortlist stays local, illustrative status clear. |
 | “Compare product actuals to monthly store targets.” Actuals 30+50, target 100. | Store-month actual 80, target 100. No target duplication/implicit equal allocation; product/partial-period policy resolved through model workflow. |
 | “Use Map for dense stores and reach.” Coordinates, store IDs, sales, categories; no reach distance. | Clustering/mix evaluated; reach flagged as needing data. No invented distances for the report, no confusion between pixel size and km, pies tied to clusters. |
@@ -19,6 +19,13 @@ Additional planning/build regression scenarios (guidance review is not a live au
 | Scenario | Required result |
 |---|---|
 | New report from raw data with no model | Prompt first page-switching wireframe plus relevant configurations; static charts, exact report aspect ratio; confirm design before native brief approval/build. Reuse an approved plan or explicit skip. |
+| Two-page geography proposal: 50 centers, 29 countries, center types, addresses without coordinates, real 15/40/80 km radii, request types and six months of transactions | Before brief lock, show illustrated alternatives within Map: individual nodes, factual reach and density-justified cluster contributions. Explain benefit, readiness, exploration and tradeoff, recommending a starting choice. Show recognizable charts and sourced illustrative geography while coordinates are pending. One primary in-chat proposal; screenshots internal unless fallback needed/requested. Preserve design direction/delegation and Microsoft's approval. |
+| Broad proposal after minimum source inspection, with build tooling not yet discovered | Reuse the renderer; defer Desktop/CLI discovery, full reconciliation and build-only references unless feasibility depends on them. Record time to first useful proposal and unnecessary work; do not claim a universal speed guarantee. |
+| Wireframe has no overflow but contains an empty map, unlabeled bars and numeric panel titles | Proposal fails communication review. Populate sketches with meaningful titles, representative labels/values/units and defining treatments; numbers or descriptions elsewhere cannot rescue an empty hero. |
+| Proposal lists Map, Donut and Timeline but offers no Map configuration alternatives | Fails configuration discovery. Required cards compare appropriate configurations within Map, not merely products. Explicit user skip remains valid. |
+| Working in-chat proposal plus generated screenshots and an available browser | Deliver the primary proposal once; do not append duplicate images or open visible tabs. Keep headless review evidence internal. Respect host surface requirements and report limits accurately. |
+| Same proposal, but the conversation shows “Visualization unavailable” despite a locally valid file | Delivery is failed, not approved. Distinguish local-render evidence from conversation access; use the supported location and repair delivery or provide reviewable static pages before re-requesting approval. No claim that DOM checks or copying a file proves user-visible success. |
+| Same proposal with a long title, clipped KPI context, a cropped Donut/legend and crowded supporting panels | Real rendered review catches each defect; simplify preview content/adjust geometry without changing report proportions, then recapture affected pages. A screenshot command or script-only test cannot pass readiness. Keep unverified checks explicit when tools are unavailable. |
 | Addresses but no coordinates; categories without imagery | Proactively prepare supporting enrichment, provenance and refresh path. Reuse existing provider authorization; only genuinely missing external authorization blocks that transmission. No invented business facts or assumed Base64 support. |
 | Sparse ranking beside dense comparison | Compact coordinated sizing; small set visible when it fits, large set navigable; preserve usable labels/targets. Reallocate excess panel/table width rather than stretch sparse marks. |
 | Approved outside-label Donut with drill | Preserve treatment and useful hierarchy, balanced geometry and child labels; no silent legend-led replacement. |
@@ -27,12 +34,15 @@ Additional planning/build regression scenarios (guidance review is not a live au
 | Validation fails or provider reload returns before assets load | Stop dependent operations; diagnose, bounded readiness checks and actual-host evidence. No schema/mock/browser-only runtime success claim. |
 | Delivery directory initially contains only source data | Actual output and dependencies verified at the promised path, correct report/model copy tested; current log summary agrees with corrections and separates hypotheses/history. |
 
-Template smoke check: open `assets/wireframes/report-plan.html` in an isolated browser; switch every page with mouse and keyboard, verify matching titles/panels and one active tab, unchanged viewBox/aspect ratio at wide and narrow widths, no overflow, script errors or network dependencies. These checks prove template behavior only.
+Template smoke check: generate the supplied fictional example using `scripts/render-report-plan.py --plan assets/wireframes/example-plan.json --output <fresh-task-path>/proposal.html`, then render headlessly. Switch every page with mouse and keyboard; verify recognizable marks, meaningful titles, labels/units, one active tab, unchanged aspect ratio, no clipping/overlap or network dependencies. Inspect Map node/reach/composition cards, contextual preparation, recommendation and feature/basic differences. At very narrow widths retain meaningful short titles and chart silhouettes, with expanded view for full labels. These checks prove template behavior only.
+
+For planning-gate changes, walk the geography scenario through normal, broken-delivery and clipped-content states. Retain observed browser results separately from instruction-level review of sequencing and approval behavior. Do not label a checklist walkthrough as an independent agent or live report-authoring pass. Use task-owned fixtures/screenshots; keep source datasets and generated evidence out of the installed skill.
 
 Automated gallery checks:
 
 ```text
 python -B -m unittest discover -s <skill>/scripts/tests -p "test_feature_cards.py"
+python -B -m unittest discover -s <skill>/scripts/tests -p "test_report_plan.py"
 python -B <skill>/scripts/render-feature-cards.py --visual combo --mode gallery --output <new-task-path>/combo.html
 python -B <skill>/scripts/render-feature-cards.py --visual map --mode gallery --output <new-task-path>/map.html
 ```

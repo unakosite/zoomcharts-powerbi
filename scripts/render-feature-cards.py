@@ -37,6 +37,18 @@ def select_features(visual, context=None, mode='planning', limit=None):
     valid_ids = {f['id'] for f in candidates}
     if set(requested) - valid_ids:
         raise ValueError('Feature not cataloged for this product: ' + ', '.join(sorted(set(requested) - valid_ids)))
+    overrides = context.get('configurations', {})
+    if not isinstance(overrides, dict) or set(overrides) - valid_ids:
+        raise ValueError('configurations must map this product\'s feature IDs to contextual text')
+    text_fields = {'title', 'description', 'benefit', 'exploration', 'readiness_note', 'tradeoff'}
+    for feature_id, values in overrides.items():
+        if not isinstance(values, dict) or set(values) - (text_fields | {'recommended'}):
+            raise ValueError('Unsupported contextual configuration fields')
+        if any(not isinstance(value, str) or not value.strip() for key, value in values.items() if key in text_fields):
+            raise ValueError('Configuration text must be non-empty')
+        if 'recommended' in values and not isinstance(values['recommended'], bool):
+            raise ValueError('recommended must be boolean')
+        next(f for f in candidates if f['id'] == feature_id).update(values)
     known_tokens = {token for f in all_features for token in f['needs']}
     if 'available_data' in context and set(context['available_data']) - known_tokens:
         raise ValueError('Unknown available_data token; use --list to inspect prerequisites')

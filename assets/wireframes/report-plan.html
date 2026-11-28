@@ -1,58 +1,55 @@
-<!doctype html>
-<html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Report layout proposal</title>
+<div id="zc-report-plan">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:20px;font:15px system-ui;background:#f3f5f8;color:#233044}main{max-width:1200px;margin:auto}nav{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}button{font:inherit;padding:8px 14px;border:1px solid #8592a5;border-radius:6px;background:white;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#233f72;color:white}button:focus-visible{outline:3px solid #b36700;outline-offset:2px}svg{display:block;width:100%;height:auto;background:white;border:1px solid #cad2df}#options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}article{padding:14px;border:1px solid #cad2df;border-radius:6px;background:white}h1{font-size:24px}h2{font-size:16px;margin:0 0 8px}p{line-height:1.5}small{display:block;margin-top:8px}
+#zc-report-plan{font:14px/1.5 system-ui;color:light-dark(#233044,#e6edf4);--plan-bg:light-dark(#f1f5f8,#172333);--plan-panel:light-dark(#fff,#223247);--plan-line:light-dark(#c2ced9,#5a6c80);--plan-a:light-dark(#167f7a,#60cbbb);--plan-b:light-dark(#6356d6,#afa3ff);--plan-land:light-dark(#dfe7e3,#35453f)}#zc-report-plan *{box-sizing:border-box}#zc-report-plan nav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}#zc-report-plan button{font:inherit;padding:8px 14px;border:1px solid var(--plan-line);border-radius:6px;background:var(--plan-panel);color:inherit;cursor:pointer}#zc-report-plan button[aria-pressed=true]{background:light-dark(#233f72,#c7ddff);color:light-dark(#fff,#172333)}#zc-report-plan button:focus-visible{outline:3px solid var(--plan-b);outline-offset:2px}#zc-report-plan svg{display:block;width:100%;height:auto;background:var(--plan-bg)}#zc-report-plan svg text{fill:currentColor;font-family:system-ui}#zc-report-plan h2{font-size:20px;margin:0}#zc-report-plan p{margin:8px 0}#zc-report-plan ul{padding-left:22px}#zc-report-plan .plan-panel{fill:var(--plan-panel);stroke:var(--plan-line)}#zc-report-plan .plan-note{color:light-dark(#52647a,#b7c5d7)}
 </style>
-<main>
-<h1>Report layout proposal</h1>
-<p>Illustrative layout. Switch pages to review planned elements; charts are static. Replace the example geometry and options with the inspected dataset's plan.</p>
-<nav aria-label="Preview pages" id="pages"></nav>
-<svg id="canvas" role="img" preserveAspectRatio="xMidYMid meet"></svg>
-<section id="options" aria-label="Configuration options"></section>
-</main>
+<h2>Report proposal</h2><p class="plan-note">Illustrative chart sketches · choose a page, then compare configuration cards below.</p>
+<nav aria-label="Preview pages"></nav>
+<svg role="img" preserveAspectRatio="xMidYMid meet"></svg>
+<ul aria-label="Chart descriptions"></ul>
+<p class="plan-note" data-source></p>
+</div>
 <script>
-// Example geometry only: choose the actual report canvas before adapting.
-const plan = {
- width:1280,height:720,
- pages:[
-  {name:'Overview',panels:[
-   {x:24,y:96,w:1232,h:88,title:'Headline measures',type:'Compact KPI strip'},
-   {x:24,y:208,w:760,h:276,title:'Primary comparison',type:'Combo Bar · compact ranking'},
-   {x:808,y:208,w:448,h:276,title:'Composition',type:'Donut · outside category names'},
-   {x:24,y:508,w:1232,h:188,title:'Change over time',type:'TimeSeries · relevant date grain'}]},
-  {name:'Detail',panels:[
-   {x:24,y:96,w:832,h:600,title:'Primary exploration',type:'Map · individual nodes and real reach'},
-   {x:880,y:96,w:376,h:272,title:'Supporting comparison',type:'Combo Bar · compact categories'},
-   {x:880,y:392,w:376,h:304,title:'Entity detail',type:'Table · necessary columns'}]}
- ],
- options:[
-  {title:'Meaningful drill',benefit:'Move from a parent comparison to useful child detail.',needs:'Verified hierarchy and stable member IDs.',tradeoff:'Additional levels require child-state review.'},
-  {title:'Category identity',benefit:'Keep categories recognizable across pages.',needs:'Supported color or image mapping and fallback.',tradeoff:'Images need exact product/host support.'},
-  {title:'Geographic reach',benefit:'Compare locations and their real distance contours.',needs:'Validated coordinates and factual distance/units.',tradeoff:'Frame the contours; distance does not imply travel time.'}
- ]
-};
-const canvas=document.getElementById('canvas'),nav=document.getElementById('pages');
-const ns='http://www.w3.org/2000/svg';
-function element(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;canvas.append(e);return e;}
-function label(x,y,text,size=20){return element('text',{x,y,'font-size':size,fill:'#233044'},text);}
+(()=>{
+const plan=__REPORT_PLAN_DATA__;
+const root=document.getElementById('zc-report-plan'),canvas=root.querySelector('svg'),nav=root.querySelector('nav'),ns='http://www.w3.org/2000/svg';
+let active=0;
+function el(tag,attrs={},text,parent=canvas){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;parent.append(e);return e;}
+function label(x,y,text,size=24,parent=canvas){return el('text',{x,y,'font-size':size},text,parent);}
+function fmt(n){return new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(n);}
+function wrap(x,y,text,size,width,parent=canvas){const words=text.split(/\s+/);let line='',row=0;for(const word of words){if((line+' '+word).length*size*.55>width&&line){label(x,y+row*size*1.2,line,size,parent);row++;line=word;}else line+=(line?' ':'')+word;}label(x,y+row*size*1.2,line,size,parent);return (row+1)*size*1.2;}
 function show(index){
- canvas.replaceChildren();canvas.setAttribute('viewBox',`0 0 ${plan.width} ${plan.height}`);
- canvas.setAttribute('aria-label',`${plan.pages[index].name} report wireframe`);
- element('rect',{x:0,y:0,width:plan.width,height:72,fill:'#e7edf7'});
- label(24,44,plan.pages.map((p,i)=>`${i===index?'● ':''}${p.name}`).join('     '));
- label(plan.width-130,44,'↺ Reset');
+ active=index;canvas.replaceChildren();canvas.setAttribute('viewBox',`0 0 ${plan.width} ${plan.height}`);canvas.setAttribute('aria-label',plan.pages[index].name+' report proposal');
+ const scale=Math.max(canvas.getBoundingClientRect().width/plan.width,.1),font=Math.max(24,11/scale),small=scale<.25;
+ label(32,54,plan.pages[index].name,Math.max(32,font));
+ const details=root.querySelector('ul');details.replaceChildren();
  for(const p of plan.pages[index].panels){
-  if(p.x<0||p.y<0||p.x+p.w>plan.width||p.y+p.h>plan.height)throw Error('Panel outside report canvas');
-  element('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:6,fill:'#f8faff',stroke:'#bbc8da'});
-  label(p.x+18,p.y+30,p.title);label(p.x+18,p.y+58,p.type,16);
+  const g=el('g',{'data-kind':p.kind});el('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:8,class:'plan-panel'},undefined,g);
+  const title=small?(p.short_title||p.title):p.title;
+  const titleH=wrap(p.x+20,p.y+font+12,title,font,p.w-40,g);
+  const y=p.y+titleH+font+30,x=p.x+28,w=p.w-56,h=p.y+p.h-y-36;
+  const li=document.createElement('li');li.textContent=`${p.title} — ${p.product}; ${p.unit}. ${p.description||''}`;details.append(li);
+  if(small){
+   wrap(p.x+20,p.y+titleH+font+26,p.product.replace(' Filter',''),font,p.w-40,g);
+   const sx=p.x+30,sy=p.y+p.h*.68,sw=p.w-60,sh=p.h*.25;
+   if(p.kind==='donut')el('circle',{cx:sx+sw*.5,cy:sy+sh*.5,r:sh*.32,fill:'none',stroke:'var(--plan-a)','stroke-width':sh*.22},undefined,g);
+   else if(p.kind==='time')el('polyline',{points:`${sx},${sy+sh} ${sx+sw*.3},${sy+sh*.6} ${sx+sw*.6},${sy+sh*.8} ${sx+sw},${sy}`,fill:'none',stroke:'var(--plan-a)','stroke-width':8},undefined,g);
+   else if(p.kind==='map'||p.kind==='scatter')[.2,.5,.8].forEach((v,i)=>el('circle',{cx:sx+sw*v,cy:sy+sh*(i%2?.3:.7),r:p.kind==='map'?sh*.18:sh*.08,fill:'var(--plan-a)','fill-opacity':p.kind==='map'?.35:1,stroke:'var(--plan-a)'},undefined,g));
+   else [.8,.6,.4].forEach((v,i)=>el('rect',{x:sx,y:sy+i*sh*.32,width:sw*v,height:sh*.2,fill:'var(--plan-a)'},undefined,g));
+   continue;
+  }
+  const data=p.data||[],max=Math.max(...data.map(d=>d.value),1);
+  if(p.kind==='bar'){const row=h/data.length;data.forEach((d,i)=>{const yy=y+i*row;label(x,yy+font,d.label,font,g);el('rect',{x:x+w*.3,y:yy+5,width:w*.5*d.value/max,height:Math.max(8,row*.45),fill:'var(--plan-a)'},undefined,g);label(x+w*.84,yy+font,fmt(d.value),font,g);});}
+  if(p.kind==='time'){const base=y+h-font*1.5,step=w/Math.max(data.length-1,1),range=Math.max(0,h-font*3);el('polyline',{points:data.map((d,i)=>`${x+i*step},${base-range*d.value/max}`).join(' '),fill:'none',stroke:'var(--plan-a)','stroke-width':5},undefined,g);data.forEach((d,i)=>{label(x+i*step,base+font*1.5,d.label,font,g).setAttribute('text-anchor',i===0?'start':i===data.length-1?'end':'middle');label(x+i*step,base-range*d.value/max-12,fmt(d.value),font,g).setAttribute('text-anchor',i===0?'start':i===data.length-1?'end':'middle');});}
+  if(p.kind==='donut'){const total=data.reduce((a,b)=>a+b.value,0),r=Math.min(h*.33,w*.21),cx=x+r+10,cy=y+h*.5;let offset=0;data.forEach((d,i)=>{const length=2*Math.PI*r*d.value/total;el('circle',{cx,cy,r,fill:'none',stroke:i%2?'var(--plan-b)':'var(--plan-a)','stroke-opacity':1-i*.15,'stroke-width':r*.42,'stroke-dasharray':`${length} ${2*Math.PI*r-length}`,'stroke-dashoffset':-offset,transform:`rotate(-90 ${cx} ${cy})`},undefined,g);offset+=length;label(x+w*.53,y+font+i*font*1.8,`${d.label} ${Math.round(d.value/total*100)}%`,font,g);});}
+  if(p.kind==='scatter'){const mx=Math.max(...data.map(d=>d.x),1);data.forEach(d=>{const xx=x+25+(w-110)*d.x/mx,yy=y+h-font*2-(h-font*3)*d.value/max;el('circle',{cx:xx,cy:yy,r:9,fill:'var(--plan-a)'},undefined,g);label(xx+14,yy,d.label,font,g);});label(x,y+h,p.unit,font,g);}
+  if(p.kind==='kpi'||p.kind==='table'){const row=h/data.length;data.forEach((d,i)=>label(x,y+font+i*row,`${d.label}: ${fmt(d.value)}${d.suffix||''}`,font,g));}
+  if(p.kind==='map'){const geo=plan.map.overview,s=Math.min(w/320,(h-font*2)/192),mapG=el('g',{transform:`translate(${x},${y}) scale(${s})`},undefined,g);geo.paths.forEach(a=>el('path',{d:a.d,fill:'var(--plan-land)',stroke:'var(--plan-line)','stroke-width':.8},undefined,mapG));if(p.configuration==='reach')plan.map.reaches.forEach(d=>el('path',{d,fill:'var(--plan-a)','fill-opacity':.15,stroke:'var(--plan-a)'},undefined,mapG));plan.map.cities.forEach((d,i)=>{el('circle',{cx:d.x,cy:d.y,r:p.configuration==='composition'?11:5,fill:'var(--plan-a)'},undefined,mapG);if(p.configuration==='composition')el('path',{d:`M${d.x},${d.y} l0,-11 a11,11 0 0,1 11,11 Z`,fill:'var(--plan-b)'},undefined,mapG);label(d.x+14,d.y+4,d.name,font/s,mapG);});label(x,y+h-font*1.6,'Illustrative geography · '+(p.configuration==='reach'?'distance contours':p.configuration),font,g);}
+  if(p.kind!=='scatter')label(p.x+24,p.y+p.h-12,p.unit,font,g);
  }
  [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+ root.querySelector('[data-source]').textContent=plan.map?'Map sketches: Natural Earth public-domain boundaries, d3-geo projection; example locations and reach, not geocoded source records.':(plan.data_note||'Representative proposal aggregates; verify in the report model.');
 }
 plan.pages.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=p.name;b.addEventListener('click',()=>show(i));nav.append(b);});
-for(const o of plan.options){const card=document.createElement('article');const heading=document.createElement('h2');heading.textContent=o.title;card.append(heading);for(const t of [o.benefit,`Prerequisites: ${o.needs}`,`Tradeoff: ${o.tradeoff}`]){const p=document.createElement('p');p.textContent=t;card.append(p);}document.getElementById('options').append(card);}
-show(0);
+show(0);new ResizeObserver(()=>show(active)).observe(canvas);
+})();
 </script>
-</html>
