@@ -281,9 +281,9 @@
         "graph"
       ],
       "group": "Exploration",
-      "title": "Focus a large relationship view",
-      "description": "Open around useful focus nodes and expose connected relationships through expansion.",
-      "benefit": "Make a large hierarchy understandable in manageable steps.",
+      "title": "Open around focus nodes",
+      "description": "Start at selected entities and expand their connected context.",
+      "benefit": "Investigate a large relationship network in manageable steps.",
       "needs": [
         "edges",
         "entity_id",
@@ -294,9 +294,10 @@
         "relationships"
       ],
       "tradeoff": "Opening scope and helper measures must preserve the intended filtered edge set.",
-      "preview": "graph",
+      "preview": "graph-focus",
       "sources": [
-        "references/recipes/graph/organizational-hierarchy.md"
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
       ]
     },
     {
@@ -646,6 +647,106 @@
         "references/visuals/map.md"
       ],
       "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation."
+    },
+    {
+      "id": "graph-full",
+      "products": [
+        "graph"
+      ],
+      "group": "Opening scope",
+      "title": "Show the full network",
+      "description": "Open all actual links and participating nodes together.",
+      "benefit": "See the overall topology, shared neighbors and dense hubs.",
+      "needs": [
+        "edges",
+        "entity_id"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Dense networks require zoom for names; keep isolated entities in a separate inventory.",
+      "preview": "graph-full",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ]
+    },
+    {
+      "id": "graph-group-colors",
+      "products": [
+        "graph"
+      ],
+      "group": "Group identity",
+      "title": "Distinguish groups by color",
+      "description": "Use category colors with one common node shape.",
+      "benefit": "Recognize groups without changing the node silhouette.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "categories"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Keep category colors and native legend meanings stable across filters.",
+      "preview": "graph-group-colors",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ]
+    },
+    {
+      "id": "graph-group-shapes",
+      "products": [
+        "graph"
+      ],
+      "group": "Group identity",
+      "title": "Distinguish groups by shape",
+      "description": "Deliberately assign different node shapes to categories.",
+      "benefit": "Add another group cue when it helps recognition.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "categories"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Check small-node visibility and use exact supported class or shape fields.",
+      "preview": "graph-group-shapes",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ]
+    },
+    {
+      "id": "graph-group-images",
+      "products": [
+        "graph"
+      ],
+      "group": "Group identity",
+      "title": "Recognize groups through node images",
+      "description": "Use a prepared image for each meaningful category.",
+      "benefit": "Make groups recognizable through imagery.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "categories",
+        "images"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Prepare consistent group assets and verify the Graph image bindings; illustrations are not runtime proof.",
+      "preview": "graph-group-images",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ]
     }
   ]
 }

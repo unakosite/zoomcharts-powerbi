@@ -28,6 +28,17 @@ if(f.preview==='map-pie'&&on){const ratio=[.65,.45,.8][i],a=ratio*Math.PI*2-Math
 if(f.preview==='map-cluster')s+=txt(x,y+4,[4,6,3][i],'text-anchor="middle" style="fill:var(--fc-bg)"')+txt(x+23,y+4,p.name);else s+=txt(x+r+6,y+4,f.preview==='map-color'?[110,82,105][i]+'%':f.preview==='map-size'||f.preview==='map-pie'?new Intl.NumberFormat('en').format(p.value)+' '+(data.preview_data.unit||'sales ($k)'):p.name);});
 return s+'</g>';}
 function sketch(f,on,w){const k=f.preview;if(k.startsWith('map-'))return mapSketch(f,on,w);let s='';const rows=data.preview_data.rows||[{label:'A',value:72},{label:'B',value:105},{label:'C',value:91},{label:'D',value:56}],v=rows.map(r=>r.value),x=rows.map((r,i)=>(i+1)/(rows.length+1)*w),base=145;
+if(['graph-full','graph-focus','graph-group-colors','graph-group-shapes','graph-group-images'].includes(k)){
+ const focus=k==='graph-focus'&&on||k==='graph-full'&&!on,styled=on&&k.startsWith('graph-group-');
+ const pts=focus?[[.25,88,0],[.7,48,1],[.75,95,1],[.62,145,1]]:[[.22,50,0],[.22,130,0],[.7,35,1],[.77,80,1],[.75,128,1],[.58,156,1]];
+ const edges=focus?[[0,1],[0,2],[0,3]]:[[0,2],[0,3],[0,4],[1,3],[1,4],[1,5]];
+ edges.forEach(([a,b])=>s+=line(pts[a][0]*w,pts[a][1],pts[b][0]*w,pts[b][1]));
+ pts.forEach(([xx,yy,group],i)=>{const cx=xx*w,c=k==='graph-group-colors'&&on&&group?'b':'a';
+  if(k==='graph-group-images'&&on)s+=`<image href="${data.graph_images[group]}" x="${cx-14}" y="${yy-14}" width="28" height="28"/>`;
+  else if(k==='graph-group-shapes'&&on&&group===0)s+=rect(cx-10,yy-10,20,20,c);
+  else s+=dot(cx,yy,10,c);
+  s+=txt(cx+15,yy+4,group?'T'+(i+1):'S'+(i+1));
+ });return s+txt(10,18,focus?'Focus + connected context':k==='graph-full'?'All links · overview':styled?'Sites / Trades · '+k.split('-').at(-1):'Common shape · base treatment');}
 if(k.startsWith('graph')){const nodes=on?[[.5,35],[.25,95],[.75,95],[.15,150],[.4,150],[.8,150]]:[[.25,65],[.5,65],[.75,65]];if(on)[[0,1],[0,2],[1,3],[1,4],[2,5]].forEach(([a,b])=>s+=line(nodes[a][0]*w,nodes[a][1],nodes[b][0]*w,nodes[b][1]));nodes.forEach(([a,b],i)=>{if(k==='graph-card'&&on)s+=rect(a*w-27,b-14,54,28,'ref')+txt(a*w,b+4,['Lead','Alex','Sam','Lee','Ari','Jo'][i],'text-anchor="middle"');else s+=dot(a*w,b,10,i?'b':'a');});return s+txt(12,20,on?'Connected context':'Initial entities');}
 if(k.startsWith('points')){const pts=[[.2,125],[.35,100],[.53,109],[.64,72],[.77,42]];if(on)s+=line(20,88,w-20,88,'border')+line(w*.5,30,w*.5,150,'border');pts.forEach(([a,b],i)=>s+=dot(a*w,b,k==='points-size'&&on?[7,12,17,10,21][i]:7,i===4&&on?'b':'a'));return s+txt(12,20,'Measure Y')+txt(w-12,169,'Measure X','text-anchor="end"');}
 if(k==='donut'){const cx=w*.5,cy=88,r=46;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--fc-ref)" stroke-width="24"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--fc-a)" stroke-width="24" stroke-dasharray="${r*4.1} ${r*2.2}" transform="rotate(-90 ${cx} ${cy})"/>`;if(on)s+=txt(cx,cy+3,'$80k','text-anchor="middle"')+txt(cx,cy+21,'80% of target','text-anchor="middle"');return s;}

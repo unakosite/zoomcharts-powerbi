@@ -142,9 +142,11 @@ class ValidatorTests(unittest.TestCase):
         self.report = {'resourcePackages': [{'name': kind, 'type': 'OrganizationalStoreCustomVisual', 'items': [{'type': 'CustomVisualMetadata'}]}]}
         self.assertEqual(self.validate(), [])
 
-    def test_optional_mode_off_does_not_warn_about_appearance(self):
+    def test_missing_label_settings_require_effective_verification_without_preset(self):
         self.visual['visual']['objects'] = {}
-        self.assertEqual(self.validate(), [])
+        findings = self.validate()
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all(f['level'] == 'warning' and 'slice' in f['message'] for f in findings))
 
     def test_complete_record_and_standard_have_no_warnings(self):
         self.assertEqual(self.validate('standard', self.record), [])
@@ -159,7 +161,7 @@ class ValidatorTests(unittest.TestCase):
                     labels['show'] = {'expr': {'Literal': {'Value': 'false'}}}
                 findings = self.validate('standard', self.record)
                 self.assertTrue(any(f['level'] == 'warning' and 'appearance' in f['message'] for f in findings))
-                self.assertFalse(any(f['level'] == 'error' for f in findings))
+                self.assertEqual(any(f['level'] == 'error' for f in findings), change == 'conflicting')
 
     def test_explicit_others_settings_warn_without_changing_them(self):
         for literal in ('true', 'false'):
@@ -201,7 +203,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertTrue(any('User requested a legend.' in f['message'] for f in findings))
 
     def test_warning_exit_code_is_zero_and_findings_are_retained(self):
-        self.visual['visual']['objects']['labels'][0]['properties']['show'] = {'expr': {'Literal': {'Value': 'false'}}}
+        self.visual['visual']['objects']['labels'][0]['properties']['enableDataNameLabel'] = {'expr': {'Literal': {'Value': 'false'}}}
         code, result = self.cli('--preset', 'standard')
         self.assertEqual(code, 0)
         self.assertEqual(result['status'], 'succeededWithWarnings')

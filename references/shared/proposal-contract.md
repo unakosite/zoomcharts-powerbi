@@ -50,6 +50,8 @@ For category-styled Map sketches, provide `legend` items with `label`, RGB `colo
 
 ## Review checks
 
+For candidate repetitive panels, optionally record `analysis.measure_ids` and `analysis.category_ids` using qualified model identities. The design helper flags the same measures across different categories or the same categories across different measures. Combine them with a field/measure parameter and use the space for another insight. A deliberate `parameter_group` or `simultaneous_comparison_reason` records an intentional exception; titles alone do not establish identical semantics. These checks supplement the [relationship safeguards](relationship-report-safeguards.md), including required Donut values/percentages, inline legends, group-color defaults and Reset spacing/sorts.
+
 ```text
 python <skill>/scripts/review-design.py --plan <task-owned-plan.json>
 python <skill>/scripts/review-design.py --plan <task-owned-plan.json> --report <report.Report>

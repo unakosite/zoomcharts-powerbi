@@ -1,0 +1,91 @@
+{
+  "width": 1280,
+  "height": 720,
+  "reset": true,
+  "pages": [
+    {
+      "name": "Relationship overview",
+      "purpose": "detail",
+      "panels": [
+        {
+          "id": "relationship",
+          "kind": "graph",
+          "product": "Graph Filter",
+          "title": "Which sites share trades?",
+          "unit": "Illustrative links · 2 sites and 3 trades",
+          "description": "Full-network scope; colors distinguish groups with common circular nodes.",
+          "illustrative": true,
+          "configuration": "full-network",
+          "features": [
+            "all-actual-links",
+            "category-colors"
+          ],
+          "x": 32,
+          "y": 180,
+          "w": 1216,
+          "h": 496,
+          "nodes": [
+            {
+              "id": "A",
+              "label": "Site A",
+              "group": "Sites",
+              "x": 0.25,
+              "y": 0.25,
+              "color": "#225E83"
+            },
+            {
+              "id": "B",
+              "label": "Site B",
+              "group": "Sites",
+              "x": 0.25,
+              "y": 0.73,
+              "color": "#225E83"
+            },
+            {
+              "id": "X",
+              "label": "Trade X",
+              "group": "Trades",
+              "x": 0.7,
+              "y": 0.18,
+              "color": "#2F8A83"
+            },
+            {
+              "id": "Y",
+              "label": "Trade Y",
+              "group": "Trades",
+              "x": 0.75,
+              "y": 0.49,
+              "color": "#2F8A83"
+            },
+            {
+              "id": "Z",
+              "label": "Trade Z",
+              "group": "Trades",
+              "x": 0.68,
+              "y": 0.8,
+              "color": "#2F8A83"
+            }
+          ],
+          "links": [
+            {
+              "source": "A",
+              "target": "X"
+            },
+            {
+              "source": "A",
+              "target": "Y"
+            },
+            {
+              "source": "B",
+              "target": "Y"
+            },
+            {
+              "source": "B",
+              "target": "Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

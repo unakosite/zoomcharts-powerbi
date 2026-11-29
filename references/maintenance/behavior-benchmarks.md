@@ -1,5 +1,16 @@
 # Behavioral benchmarks for skill maintenance
 
+## Relationship-report and Donut regressions
+
+- A relationship dataset with sites/trades and meaningful groups: explain report content first; offer illustrated full-network/focus and color/shape/image cards. Missing images remain a preparation condition. Selection/skips settle only the relevant decision, and default groups use colors with a common shape. An options table or organizational-card substitution fails. Render the separate Graph wireframe with real illustrative links and labels.
+- Two value-by-region/value-by-trade panels, or value/count panels sharing categories: use a category/measure parameter and reclaim space for a distinct question; document a real simultaneous-comparison exception. Exercise each parameter's unit/title/sort/Reset baseline where authorized.
+- Donut plus bars/columns: verify shared supported derived-gradient settings, inline native legends when used, and value plus percentage on slices. Deliberately disable slice values or percentages: validation must flag it even when the legend is on. Check crowded, child and filtered saved renders independently.
+- Three source links A→X, A→Y, B→Z plus isolated I: baseline 3 links / 5 connected nodes, selecting A 2 links / 3 nodes, selecting I 0. A zero-filled/constant-helper query retaining all links must fail the independent identity comparison; equal counts with wrong link IDs must also fail. This synthetic helper test is not a DAX engine or live Graph test.
+- Reset descending hub rank and ascending zero-first table after filters/navigation; preserve `orderBy` and projections through `bookmark_state.visual_state`. Verify native Reset icon/text clearance separately from the preview SVG. Do not use model totals alone as Reset acceptance.
+- Feed the six exact observed Donut numeric aliases to the validator: warnings, no source mutation. Reject neighboring values, other suffixes/properties/products and equivalents absent from the selected metadata. Preserve upstream exact-schema warnings. Do not attribute Graph runtime version evidence to Donut.
+
+Run `test_relationship_safeguards.py` and the affected existing suites. The repository-only `maintenance/test-relationship-preview.cjs` checks actual headless Graph cards/wireframes and Reset gap; these simulations do not establish live Power BI, conversational submission, license entitlement or graph UI performance.
+
 Use after meaningful workflow or preview changes. These are maintainer evaluations, not additional report approvals or mandatory per-report forms. Use isolated task-owned artifacts, synthetic inputs and permitted side effects. A browser simulation validates the gallery only, not a ZoomCharts/Power BI runtime. An instruction review establishes guidance coverage, not observed report-building success.
 
 | Realistic request and raw inputs | Evaluate observable outcome |

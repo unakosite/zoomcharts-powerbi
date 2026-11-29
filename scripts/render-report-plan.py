@@ -92,7 +92,7 @@ def validate(plan, stage='wireframe'):
                     raise ValueError('Every panel needs title, product and unit')
             if panel['title'].strip().isdigit() or str(panel.get('short_title', '')).strip().isdigit():
                 raise ValueError('Panel titles must communicate meaning, not only numbers')
-            if panel.get('kind') not in ('bar', 'donut', 'time', 'map', 'scatter', 'kpi', 'table'):
+            if panel.get('kind') not in ('bar', 'donut', 'time', 'map', 'scatter', 'graph', 'kpi', 'table'):
                 raise ValueError('Unknown chart sketch kind')
             if not all(number(panel.get(k)) for k in ('x', 'y', 'w', 'h')):
                 raise ValueError('Panel geometry must be finite')
@@ -121,6 +121,26 @@ def validate(plan, stage='wireframe'):
                     raise ValueError('Category-styled Map needs a generated legend matching its symbols')
                 if 'preview_data' in panel:
                     cards.preview_context({'preview_data': panel['preview_data']})
+            elif panel['kind']=='graph':
+                nodes, links = panel.get('nodes'), panel.get('links')
+                if panel.get('illustrative') is not True or not isinstance(nodes, list) or not nodes or not isinstance(links, list):
+                    raise ValueError('Graph sketch needs illustrative:true, labelled nodes and explicit links')
+                ids = set()
+                for node in nodes:
+                    if not isinstance(node, dict) or not isinstance(node.get('id'), str) or not node['id'] or node['id'] in ids:
+                        raise ValueError('Graph sketch needs unique stable node IDs')
+                    ids.add(node['id'])
+                    if not isinstance(node.get('label'), str) or not node['label'].strip() or not all(number(node.get(k)) and 0 <= node[k] <= 1 for k in ('x', 'y')):
+                        raise ValueError('Graph nodes need readable labels and normalized x/y positions')
+                    if node.get('shape', 'circle') not in ('circle', 'square', 'triangle'):
+                        raise ValueError('Unsupported Graph sketch shape')
+                    if 'color' in node and (not isinstance(node['color'], str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', node['color'])):
+                        raise ValueError('Graph node color needs RGB hex')
+                    if 'image' in node and (not isinstance(node['image'], str) or not re.match(r'^data:image/(png|jpeg|webp);base64,', node['image'])):
+                        raise ValueError('Graph sketch images need embedded raster data; no runtime image support is implied')
+                for link in links:
+                    if not isinstance(link, dict) or any(not isinstance(link.get(k), str) or link[k] not in ids for k in ('source', 'target')):
+                        raise ValueError('Graph sketch links must resolve to node IDs')
             elif panel['kind']=='table' and 'columns' in panel:
                 columns, rows = panel['columns'], panel.get('rows')
                 if not isinstance(columns,list) or not columns or any(not isinstance(c,str) or not c.strip() for c in columns):

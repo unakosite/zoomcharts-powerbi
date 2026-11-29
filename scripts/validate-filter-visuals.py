@@ -196,6 +196,12 @@ def resolve_theme_color(expression, effective_theme):
 
 def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resolutions=None):
     schemas, extensions = formatting_schemas(visual, cap)
+    legend_type = schemas.get('legend', {}).get('displayMode', {}).get('type', {})
+    inline_supported = any(option.get('value') == 'inline' for option in legend_type.get('enumeration', []))
+    if cap.get('visualId') != 'donut' and inline_supported:
+        objects = visual.get('objects', {})
+        if donut_checks.setting(objects, 'legend', 'show') is True and donut_checks.setting(objects, 'legend', 'displayMode') != 'inline':
+            emit('warning', where, 'Visible native legend should use supported inline displayMode; verify effective saved placement.')
     for group, entries in visual.get('objects', {}).items():
         schema = schemas.get(group)
         if schema is None:
@@ -208,7 +214,17 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
                     emit('error', f'{where}:{group}.{prop}', f'Undeclared formatting property {group}.{prop}.')
                     continue
                 if cap.get('visualId') == 'donut':
-                    expression = donut_checks.canonical_property(group, prop, expression)
+                    original_expression = expression
+                    canonical = donut_checks.canonical_property(group, prop, expression)
+                    canonical_raw = canonical.get('expr', {}).get('Literal', {}).get('Value') if isinstance(canonical, dict) else None
+                    declared = spec.get('type', {}).get('enumeration', [])
+                    if canonical != expression and any(isinstance(option.get('value'), str) and
+                            canonical_raw == "'" + option['value'] + "'" for option in declared):
+                        expression = canonical
+                    if expression != original_expression and (group, prop) in donut_checks.OBSERVED_INSIDE_ENUMS:
+                        emit('warning', f'{where}:{group}.{prop}',
+                             'Observed Desktop Donut numeric enum normalized for validation only; source unchanged. '
+                             'See references/maintenance/desktop-normalization.md; exact runtime version not inferred.')
                 typ = spec.get('type', {})
                 numeric_font = typ.get('formatting') == {'fontSize': True}
                 text_font = typ.get('formatting') in ({'fontFamily': True}, {'formatString': True})

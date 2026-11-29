@@ -22,6 +22,8 @@ Follow the [organizational hierarchy recipe](../recipes/graph/organizational-hie
 
 ## Formatting
 
+For general category/group distinctions, default to different colors with a common node shape. Different shapes and node images are deliberate alternatives, not automatic additions. Offer unresolved full-network/focus scope and group color/shape/image choices as illustrated cards. Preserve organizational Card-node guidance above and explicit user/reference choices. See [relationship-report safeguards](../shared/relationship-report-safeguards.md) for dense graphs, blank-safe filtering, radius units and an independent selected-link regression.
+
 Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) with visual slug `graph` and this product's [schema](../capabilities/graph.json).
 
 ## Package-verified binding contract

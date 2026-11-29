@@ -98,6 +98,8 @@ Compare apparent marker size, filled area, contrast and spacing at whole-page sc
 
 ## Acceptance checks
 
+Apply the [relationship-report safeguards](relationship-report-safeguards.md) alongside this table. In particular, a Donut must show slice values and percentages even with an inline legend; missing value labels fail. Legends use inline mode wherever supported. Inspect Reset icon-to-text clearance at whole-page size, and verify both ranking and zero-first sorting after Reset. Graph categories default to color distinctions with a common shape; preserve selected shape/image exceptions. Related-dimension filtering, settled marks and parameter-switch states require their own checks.
+
 Perform applicable checks for each affected page and relevant state. Concise notes or captures can supply evidence; no separate review form is required. A failed check stays unresolved until corrected, a precise blocker is reported, or the user explicitly changes the requirement. Keep technical validation, rendered design and exercised interaction results separate.
 
 | Check | Pass evidence | Failure requiring correction |

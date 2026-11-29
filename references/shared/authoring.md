@@ -144,6 +144,8 @@ Preserve schema identity from the actual same-report scaffold or Desktop-saved d
 
 ## Focused diagnostics and experiment evidence
 
+For relationship builds, apply [Graph filtering, Reset and saved-host safeguards](relationship-report-safeguards.md#graph-rows-must-disappear-when-excluded). The [scoped Desktop normalization rules](../maintenance/desktop-normalization.md) retain warnings for observed Donut literal aliases without rewriting reports or relabeling metadata versions. Public AppSource auto-resolution, an observed runtime version, an explicit Add transaction and licensing entitlement are separate evidence; do not infer one from another.
+
 Validate native visual and theme property placement with the Microsoft CLI catalog and exact PBIR schema before generation. A theme can contain native object/container property collisions even when individual per-visual settings are valid. Correct only unsupported/conflicting theme entries and preserve the intended per-visual appearance; native action, table-total and filter-card structures belong to the Microsoft authoring reference. Do not modify Microsoft skills or schemas to accept generated content.
 
 Distinguish repeatable preparation scripts from one-time generators. Once Desktop migrates schemas or the report receives targeted fixes, do not rerun an old builder over the saved project without reconciling those changes. Keep dependencies and regeneration limits in the delivery notes, and verify the final copy after normal save/close. Use scoped host inspection when restricted-shell visibility is incomplete; exact report identity, launch/view recovery and capture completion/reset/noncapturing verification remain owned by the user's lifecycle workflow, without new per-report permission gates.

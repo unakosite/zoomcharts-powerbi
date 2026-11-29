@@ -1,5 +1,7 @@
 # Feature discovery and preview cards
 
+For a general Graph, use [the Graph options example](../../assets/wireframes/example-graph-options.json) for unresolved full-network/focus scope and group colors/shapes/images. Keep group colors with a common shape as the default; images can need preparation. Explain the connected report content first. A text/table comparison does not substitute for illustrated cards. Set `graph_scope_settled` or `category_options_settled` only from actual supplied/selected direction, and honor explicit planning skips. Scope and styling choices can be combined; do not replay the whole gallery after either is settled.
+
 Use to compare meaningful unresolved chart configurations during report planning, recommend enhancements, or answer “show me what chart X can do.” For a new report, deliver an options-only preview before generating layout, receive the user's selection or custom approach, then show the full wireframe in a separate reply. Never combine the cards with the wireframe or repeat them afterward. Preserve [planning sequencing and skips](exploration-planning.md#configuration-choices-before-layout) and Microsoft's build approval boundary.
 
 ## Select and explain

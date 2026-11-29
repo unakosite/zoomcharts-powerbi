@@ -15,6 +15,19 @@ def review(plan=None, report=None):
     panels={}
     if plan:
         for page in plan['pages']:
+            # Optional exact analytical identities; do not infer sameness from titles.
+            analytical = [p for p in page['panels'] if p.get('analysis')]
+            for i, panel in enumerate(analytical):
+                a = panel['analysis']
+                for other in analytical[:i]:
+                    b = other['analysis']
+                    same_measure = bool(a.get('measure_ids')) and set(a['measure_ids']) == set(b.get('measure_ids', []))
+                    same_category = bool(a.get('category_ids')) and set(a['category_ids']) == set(b.get('category_ids', []))
+                    repeated = (same_measure and a.get('category_ids') != b.get('category_ids') or
+                                same_category and a.get('measure_ids') != b.get('measure_ids'))
+                    shared_switch = panel.get('parameter_group') and panel.get('parameter_group') == other.get('parameter_group')
+                    if repeated and not shared_switch and not (panel.get('simultaneous_comparison_reason') or other.get('simultaneous_comparison_reason')):
+                        emit('warning', 'REPEATED_ANALYSIS', f"{panel['title']} / {other['title']}: combine with a category/measure parameter and reclaim space, or record the benefit of simultaneous views.")
             complete = all(all(k in p for k in ('x','y','w','h')) for p in page['panels'])
             if complete:
                 area = plan['width'] * plan['height']

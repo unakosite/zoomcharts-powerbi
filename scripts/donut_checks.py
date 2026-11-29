@@ -24,11 +24,42 @@ def decode_literal(value):
     raise ValueError('unsupported literal encoding')
 
 
+OBSERVED_INSIDE_ENUMS = {
+    ('insideLabels', 'decimalsPercentage'): ('2D', '2'),
+    ('insideLabels', 'dataNameLabelInsideOrder'): ('1D', '1'),
+    ('insideLabels', 'valueLabelInsideOrder'): ('2D', '2'),
+    ('insideLabels', 'percentLabelInsideOrder'): ('3D', '3'),
+    ('insideLabels', 'changeLabelInsideOrder'): ('4D', '4'),
+    ('insideLabels', 'changeValueLabelInsideOrder'): ('5D', '5'),
+}
+
+
 def canonical_property(group, prop, expression):
-    """One observed Desktop encoding; never rewrite files or coerce other enums."""
+    """Observed Donut encodings only; see maintenance/desktop-normalization.md."""
     if (group, prop) == ('labels', 'percentLabelLine') and expression == {'expr': {'Literal': {'Value': '2L'}}}:
         return {'expr': {'Literal': {'Value': "'2'"}}}
+    observed = OBSERVED_INSIDE_ENUMS.get((group, prop))
+    if observed and expression == {'expr': {'Literal': {'Value': observed[0]}}}:
+        return {'expr': {'Literal': {'Value': "'" + observed[1] + "'"}}}
     return expression
+
+
+def check_slice_labels(visual, location, emit):
+    """Check explicit contradictions; missing settings need effective-host review."""
+    objects = visual.get('objects', {})
+    labels = setting(objects, 'labels', 'show')
+    legacy = setting(objects, 'labels', 'ensureBackwardsCompatibility')
+    mode = setting(objects, 'labels', 'mode')
+    for prop, word in [('enableValueLabel', 'value'), ('enablePercentLabel', 'percentage')]:
+        enabled = setting(objects, 'labels', prop)
+        hidden = labels is False or enabled is False or (legacy is True and isinstance(mode, str) and
+                    ('value' if word == 'value' else 'perc') not in mode)
+        if hidden:
+            emit('error', location, f'Donut slice {word} labels are disabled; a legend, tooltip or center KPI does not replace them. Recompose supported labels and review saved overrides.')
+        elif labels is not True or enabled is not True:
+            emit('warning', location, f'Donut slice {word} labels need effective saved-render verification; explicit enabled settings are incomplete.')
+    if setting(objects, 'legend', 'show') is True and setting(objects, 'legend', 'displayMode') != 'inline':
+        emit('warning', location, 'Donut legend must use inline displayMode; inspect the saved effective placement.')
 
 
 def ordinary_properties(objects, group):
@@ -299,6 +330,7 @@ def check_requested_features(visual, requested, location, emit):
 
 def check_visual(visual, page, record, visuals, location, emit,
                  preset=None, allow_kpi_targets=False, allow_features=(), experiment=False):
+    check_slice_labels(visual, location, emit)
     state = visual.get('query', {}).get('queryState', {})
     categories = state.get('Category', {}).get('projections', [])
     inactive = [p.get('queryRef', f'level {i + 1}') for i, p in enumerate(categories)

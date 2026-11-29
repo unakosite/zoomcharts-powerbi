@@ -26,6 +26,8 @@ Show options only where multiple viable configurations differ in analysis or exp
 
 Use [illustrated cards](feature-cards.md) to show defining differences, brief benefits/tradeoffs and necessary readiness conditions. Recommend an approach where justified and invite the user to choose one or describe their own. If a meaningful choice is pending, end this options-only turn and wait; no response is not selection. Once direction arrives, incorporate it into layout without replaying the cards. If no meaningful alternatives remain, proceed directly to wireframe without announcing or explaining every automatic choice.
 
+An options table or prose list does not satisfy illustrated configuration cards. For a general relationship Graph, show full-network versus focus-node cards while scope is unresolved. For meaningful groups, also offer colors, shapes and node images while group styling is unresolved; colors with a common shape are the default. Missing images are a preparation condition, not a reason to omit that option. Keep scope and group styling as independent choices. Preserve supplied selections and hierarchy-specific guidance. Use the bundled Graph cards and illustrative `graph` wireframe kind rather than substituting an organizational chart or writing a bespoke renderer; see [relationship-report safeguards](relationship-report-safeguards.md).
+
 Generate the options-only preview from the [example options](../../assets/wireframes/example-options.json):
 
 ```text

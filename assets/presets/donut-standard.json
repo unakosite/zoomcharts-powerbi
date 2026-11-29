@@ -157,6 +157,34 @@
                 "Value": "100L"
               }
             }
+          },
+          "gradientStep": {
+            "expr": {
+              "Literal": {
+                "Value": "30L"
+              }
+            }
+          },
+          "baseColorLightnessAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "49L"
+              }
+            }
+          },
+          "baseColorHueAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "52L"
+              }
+            }
+          },
+          "baseColorSaturationAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "50L"
+              }
+            }
           }
         }
       }

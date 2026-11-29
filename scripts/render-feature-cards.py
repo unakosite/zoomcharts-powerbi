@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render illustrative Filter feature cards; no packages, network or report writes."""
 import argparse
+import base64
 import json
 from pathlib import Path
 
@@ -36,13 +37,27 @@ def select_features(visual, context=None, mode='planning', limit=None):
     for f in candidates:
         f['needs'] = list(dict.fromkeys(base_needs + f['needs']))
     requested = context.get('features', [])
-    if 'category_options_settled' in context and not isinstance(context['category_options_settled'], bool):
-        raise ValueError('category_options_settled must be boolean')
+    for flag in ('category_options_settled', 'graph_scope_settled'):
+        if flag in context and not isinstance(context[flag], bool):
+            raise ValueError(flag + ' must be boolean')
     category_pair = (visual == 'map' and mode == 'planning' and
                      'categories' in context.get('available_data', []) and
                      not context.get('category_options_settled', False))
     if category_pair and requested:
         requested = list(dict.fromkeys([*requested, 'map-category-colors', 'map-category-icons']))
+    graph_choices = []
+    if visual == 'graph' and mode == 'planning':
+        if not context.get('graph_scope_settled', False):
+            graph_choices += ['graph-full', 'graph-focus']
+        if 'categories' in context.get('available_data', []) and not context.get('category_options_settled', False):
+            graph_choices += ['graph-group-colors', 'graph-group-shapes', 'graph-group-images']
+        if requested:
+            requested = list(dict.fromkeys([*requested, *graph_choices]))
+        else:
+            # General Graph planning is scope/group selection, not an org-chart gallery.
+            candidates = [f for f in candidates if f['id'] in graph_choices]
+            if not candidates:
+                raise ValueError('Graph scope and group choices are settled; proceed to the wireframe instead of replaying options.')
     valid_ids = {f['id'] for f in candidates}
     if set(requested) - valid_ids:
         raise ValueError('Feature not cataloged for this product: ' + ', '.join(sorted(set(requested) - valid_ids)))
@@ -83,6 +98,9 @@ def select_features(visual, context=None, mode='planning', limit=None):
         for feature_id in ('map-category-colors', 'map-category-icons'):
             if not any(f['id'] == feature_id for f in selected):
                 selected.append(next(f for f in candidates if f['id'] == feature_id))
+    for feature_id in graph_choices:
+        if not any(f['id'] == feature_id for f in selected):
+            selected.append(next(f for f in candidates if f['id'] == feature_id))
     return selected
 
 
@@ -135,6 +153,10 @@ def render(visual, context=None, mode='planning', limit=None):
             'report_idea': context.get('report_idea', ''), 'preview_data': preview_context(context)}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
+    if any(f['preview']=='graph-group-images' for f in features):
+        data['graph_images'] = ['data:image/png;base64,' + base64.b64encode(
+            (ROOT/'assets/examples/graph'/name).read_bytes()).decode('ascii')
+            for name in ('silhouette.png','synthetic-avatar.png')]
     # Untrusted question text remains data; never allow script-element termination.
     payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ASSETS / 'gallery.html').read_text(encoding='utf-8')
