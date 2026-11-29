@@ -14,9 +14,9 @@ Use explicit source/target node relationships and a numeric Value, with stable n
 
 ## Organizational and hierarchical views
 
-For large organizational or other hierarchical views, use focus nodes by default. Show the whole hierarchy only when all nodes and labels fit legibly in the intended viewport or the user requests it. Choose the initial expansion from rendered readability, not a fixed node-count cutoff. This is a hierarchy rule, not a default for every large graph.
+For organizational and other hierarchical views, offer focus nodes as a planning option alongside a full-hierarchy opening. Do not automatically select focus nodes because a hierarchy is large. Explain readability and exploration tradeoffs, preserve the selected scope, and choose initial expansion from rendered readability rather than a fixed node-count cutoff.
 
-Organizational charts default to **Card** nodes (`nodes.nodeType='verticalrecttext'`), with supplied images and a generic silhouette for missing employee images. Rectangle Text (`recttext`) is a different node type. Adjust image size as needed. For organizational charts only, default labels to employee name and role/title; keep additional values accessible in tooltips or detail unless requested on nodes. Open with enough connected reporting lines to explain the main structure and make repeated identities or unresolved roles clear. Keep this treatment specific to organizational charts; do not replace the general Graph preset.
+For organizational charts always offer a supported node-type choice during setup planning, recommending **Card** nodes by default. Honor the selected alternative and adapt node-specific geometry/image controls while preserving identity, labels and useful exploration. Organizational charts default to **Card** nodes (`nodes.nodeType='verticalrecttext'`), with supplied images and a generic silhouette for missing employee images. Rectangle Text (`recttext`) is a different node type. Adjust image size as needed. For organizational charts only, default labels to employee name and role/title; keep additional values accessible in tooltips or detail unless requested on nodes. Open with enough connected reporting lines to explain the main structure and make repeated identities or unresolved roles clear. Keep this treatment specific to organizational charts; do not replace the general Graph preset.
 
 Follow the [organizational hierarchy recipe](../recipes/graph/organizational-hierarchy.md) for assignment identity, endpoint lookups, missing managers, structural rows, blank-safe focus measures, native legends and the synthetic regression example.
 
@@ -75,3 +75,11 @@ Required initial bindings: `fromNodes` AND `toNodes` AND `Size`.
 Check identity collisions, repeated relationships, isolated nodes, edge direction, layout readability and actual filtering. Graph relationships are not a list of Donut Category levels.
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
+
+## Category images, radius inputs and selected states
+
+For selected category images, prepare the real assets and verify the host's image encoding independently of the wireframe. Use domain labels in cards and a representative, explicitly illustrative graph. Preserve all required links and isolated entities in their appropriate views; do not add fake links to display an isolated site.
+
+Inspect effective `categoryN.labelFormat`, category label positions and custom inside/outside controls as well as `nodes.labelFormat`. A global Name setting can lose to a category Value override. Check both overview and zoomed detail, selection into companions, expansion, return from an empty focus, and local/report Reset separately. Layout is a separate planning decision under [required behavior](../shared/required-behavior.md#separate-planning-decisions); a radial circumference can worsen dense-neighbor readability. Do not silently replace an approved scope or layout to hide a problem.
+
+`nodes.minRadius`/`maxRadius` are percentage factors; `sourceNodeRadius`/`targetNodeRadius` fields are distinct input controls. Verify their target-version semantics and inspect the actual result instead of reusing the percentage unit or claiming physical pixel sizes. A constant display input must remain blank-safe for excluded groups and be disclosed as presentation, not business magnitude. Check values/names/tooltips after any radius change. Do not promote one experiment's inputs or disable readability safeguards universally. Change one coherent sizing treatment, observe the effect and distinguish the cause established by evidence from a multi-setting hypothesis.

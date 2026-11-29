@@ -58,8 +58,33 @@ def check_slice_labels(visual, location, emit):
             emit('error', location, f'Donut slice {word} labels are disabled; a legend, tooltip or center KPI does not replace them. Recompose supported labels and review saved overrides.')
         elif labels is not True or enabled is not True:
             emit('warning', location, f'Donut slice {word} labels need effective saved-render verification; explicit enabled settings are incomplete.')
-    if setting(objects, 'legend', 'show') is True and setting(objects, 'legend', 'displayMode') != 'inline':
-        emit('warning', location, 'Donut legend must use inline displayMode; inspect the saved effective placement.')
+    legend = setting(objects, 'legend', 'show')
+    names = setting(objects, 'labels', 'enableDataNameLabel')
+    named = labels is not False and (names is True if legacy is not True else isinstance(mode, str) and 'name' in mode)
+    if legend is False and labels is True and names is False:
+        emit('error', location, 'Donut has neither category-name slice labels nor an identifying legend; enable one identification treatment.')
+    if named:
+        for entry in objects.get('legend', []):
+            if entry.get('selector'):
+                scoped = {'legend': [{'properties': dict(ordinary_properties(objects, 'legend'), **entry.get('properties', {}))}]}
+                if setting(scoped, 'legend', 'show') is True:
+                    emit('error', location, 'Donut saved legend selector duplicates category names already on slices; reconcile the selector override.')
+    if legend is True:
+        display = setting(objects, 'legend', 'displayMode')
+        if display is not None and display != 'inline':
+            emit('error', location, 'Donut legend must use inline displayMode; inspect the saved effective placement.')
+        elif display is None:
+            emit('warning', location, 'Donut inline legend placement is unresolved; inspect effective saved settings.')
+        if setting(objects, 'legend', 'position') in ('left', 'right'):
+            emit('error', location, 'Donut inline legend uses a side position that can stack entries vertically; use a top/bottom band and review actual wrapping.')
+        if named:
+            emit('error', location, 'Donut category names are duplicated in slice labels and legend. Use one identification treatment; retain slice values and percentages.')
+        # A member selector can re-enable a name despite a correct common setting.
+        for entry in objects.get('labels', []):
+            if entry.get('selector'):
+                scoped = {'labels': [{'properties': dict(ordinary_properties(objects, 'labels'), **entry.get('properties', {}))}]}
+                if setting(scoped, 'labels', 'enableDataNameLabel') is True and setting(scoped, 'labels', 'show') is not False:
+                    emit('error', location, 'Donut saved label selector duplicates category names with the legend; reconcile the selector override.')
 
 
 def ordinary_properties(objects, group):
@@ -85,6 +110,8 @@ def check_standard(visual, location, record, emit, page, allow_kpi_targets=False
     overrides = record.get('presetOverrides', {})
     # Units/precision are adaptive decisions, not fixed preset conformance.
     adaptive = {'labels.decimals', 'labels.decimalsPercentage', 'labels.displayUnits'}
+    # The two identifying-name treatments are legitimate resolved profiles.
+    adaptive.update({'legend.show', 'labels.mode', 'labels.enableDataNameLabel'})
     adaptive.update({'donut.radius', 'labels.fontSizeOutside', 'labels.dataNameLabelFontSize',
                      'labels.valueLabelFontSize', 'labels.percentLabelFontSize'})
     for group, entries in standard.items():

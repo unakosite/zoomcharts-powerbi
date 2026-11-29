@@ -35,7 +35,7 @@ const dir=path.resolve(process.argv[3]);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     const gap=await page.locator('[data-control="reset"]').evaluate(group=>{
      const icon=group.querySelector('[data-reset-icon]').getBoundingClientRect();
-     const text=[...group.querySelectorAll('text')].find(n=>n.textContent==='Reset').getBoundingClientRect();
+     const text=[...group.querySelectorAll('text')].find(n=>n.textContent==='Reset Filters').getBoundingClientRect();
      return text.left-icon.right;
     });
     assert.ok(gap>2,`Reset icon needs visible text gap at ${width}px; got ${gap}`);

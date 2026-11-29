@@ -37,6 +37,7 @@ def validate(plan, stage='wireframe'):
         groups = plan.get('configuration_groups')
         if not isinstance(groups, list) or not groups:
             raise ValueError('Options stage needs configuration groups; omit this stage when no choice is needed')
+        stages = set()
         for group in groups:
             if not isinstance(group, dict) or not isinstance(group.get('visual'), str):
                 raise ValueError('Configuration group needs a visual')
@@ -44,6 +45,9 @@ def validate(plan, stage='wireframe'):
             if not isinstance(context, dict) or not context.get('features'):
                 raise ValueError('Select explicit relevant features for each options group')
             cards.select_features(group['visual'], context)
+            stages.add(cards.decision_stage(group['visual'], context))
+        if len(stages) > 1:
+            raise ValueError('Present setup, interactions and Graph layout in separate card steps')
         return plan
     for key in ('width', 'height'):
         if not number(plan.get(key)) or plan[key] <= 0:

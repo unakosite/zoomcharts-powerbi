@@ -54,8 +54,10 @@ class RelationshipSafeguardsTests(unittest.TestCase):
     def test_graph_cards_preserve_unresolved_scope_and_group_images_without_images(self):
         context={'features':['graph-full'],'available_data':['edges','entity_id','actual','categories']}
         chosen=cards.select_features('graph',context,limit=1)
-        self.assertEqual([f['id'] for f in chosen],['graph-full','graph-focus','graph-group-colors','graph-group-shapes','graph-group-images'])
-        self.assertEqual(chosen[-1]['missing'],['images'])
+        self.assertEqual([f['id'] for f in chosen],['graph-full','graph-focus'])
+        setup=cards.select_features('graph',dict(context,features=[],decision_stage='setup'))
+        self.assertEqual([f['id'] for f in setup],['graph-group-colors','graph-group-shapes','graph-group-images'])
+        self.assertEqual(setup[-1]['missing'],['images'])
         self.assertEqual(context['features'],['graph-full'])
         context.update(graph_scope_settled=True,category_options_settled=True)
         self.assertEqual([f['id'] for f in cards.select_features('graph',context)],['graph-full'])

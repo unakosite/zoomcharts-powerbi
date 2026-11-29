@@ -11,12 +11,12 @@
 (()=>{
 const plan=__REPORT_PLAN_DATA__;
 const root=document.getElementById('zc-report-plan'),canvas=root.querySelector('svg'),ns='http://www.w3.org/2000/svg';
-let active=0;
+let active=0,readableFloor=11;
 function el(tag,attrs={},text,parent=canvas){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text!==undefined)e.textContent=text;parent.append(e);return e;}
-function label(x,y,text,size=24,parent=canvas){return el('text',{x,y,'font-size':size},text,parent);}
+function label(x,y,text,size=24,parent=canvas){return el('text',{x,y,'font-size':Math.max(size,readableFloor)},text,parent);}
 function fmt(n,options={}){const digits=options.decimals;return (options.prefix||'')+new Intl.NumberFormat('en',{maximumFractionDigits:digits??1,minimumFractionDigits:digits??0}).format(n/(options.scale||1))+(options.suffix||'');}
 function valueFmt(p,d){return fmt(d.value,{...p.number_format,...d.number_format});}
-function wrap(x,y,text,size,width,parent=canvas){const words=text.split(/\s+/);let line='',row=0;for(const word of words){if((line+' '+word).length*size*.55>width&&line){label(x,y+row*size*1.2,line,size,parent);row++;line=word;}else line+=(line?' ':'')+word;}label(x,y+row*size*1.2,line,size,parent);return (row+1)*size*1.2;}
+function wrap(x,y,text,size,width,parent=canvas){size=Math.max(size,readableFloor);const words=text.split(/\s+/);let line='',row=0;for(const word of words){if((line+' '+word).length*size*.55>width&&line){label(x,y+row*size*1.2,line,size,parent);row++;line=word;}else line+=(line?' ':'')+word;}label(x,y+row*size*1.2,line,size,parent);return (row+1)*size*1.2;}
 function symbol(item,x,y,r,parent){
  if(item.image)return el('image',{href:item.image,x:x-r,y:y-r,width:r*2,height:r*2},undefined,parent);
  const a={fill:item.color||'var(--plan-a)'};
@@ -26,7 +26,7 @@ function symbol(item,x,y,r,parent){
 }
 function show(index){
  active=index;canvas.replaceChildren();canvas.setAttribute('viewBox',`0 0 ${plan.width} ${plan.height}`);canvas.setAttribute('aria-label',plan.pages[index].name+' report proposal');
- const scale=Math.max(canvas.getBoundingClientRect().width/plan.width,.1),font=Math.max(24,11/scale),small=scale<.25;
+ const scale=Math.max(canvas.getBoundingClientRect().width/plan.width,.1),font=Math.max(24,11/scale),small=scale<.25;readableFloor=11/scale;
  const side=plan.navigation?.placement==='side',navX=24,navY=16;
  if(side)el('rect',{x:16,y:16,width:210,height:plan.height-32,fill:'var(--plan-panel)' });
  if(plan.pages.length>1)plan.pages.forEach((page,i)=>{
@@ -38,10 +38,10 @@ function show(index){
   button.addEventListener('click',()=>show(i));button.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i);root.querySelector(`[data-page-index="${i}"]`)?.focus();}});
  });
  if(plan.reset!==false){
-  const x=plan.width-248,y=16,g=el('g',{'data-control':'reset','aria-label':'Reset (illustrative bookmark action)'});
-  el('rect',{x,y,width:216,height:48,rx:5,fill:'var(--plan-panel)',stroke:'var(--plan-line)'},undefined,g);
+  const x=plan.width-304,y=16,g=el('g',{'data-control':'reset','aria-label':'Reset Filters (illustrative bookmark action)'});
+  el('rect',{x,y,width:272,height:48,rx:5,fill:'var(--plan-panel)',stroke:'var(--plan-line)'},undefined,g);
   el('path',{d:`M${x+19},${y+25} a12,12 0 1,1 4,9 M${x+19},${y+14} v12 h12`,fill:'none',stroke:'currentColor','stroke-width':3,'data-reset-icon':'true'},undefined,g);
-  label(x+68,y+32,'Reset',Math.min(28,font),g);
+  label(x+68,y+24,'Reset Filters',Math.min(24,font),g).setAttribute('dominant-baseline','middle');
  }
  label(side?258:32,112,plan.pages[index].name,Math.min(40,Math.max(32,font)));
  for(const c of plan.pages[index].controls||plan.controls||[]){
@@ -93,7 +93,7 @@ function show(index){
   if(p.kind==='graph'){
    const positions=new Map(p.nodes.map(n=>[n.id,{x:x+w*(.08+n.x*.84),y:y+h*(.06+n.y*.78)}]));
    p.links.forEach(e=>{const a=positions.get(e.source),b=positions.get(e.target);el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--plan-line)','stroke-width':2,'data-graph-link':'true'},undefined,g);});
-   p.nodes.forEach(n=>{const pos=positions.get(n.id),node=el('g',{'data-graph-node':n.id},undefined,g),fill=n.color||'var(--plan-a)',r=small?16:22;
+   p.nodes.forEach(n=>{const pos=positions.get(n.id),node=el('g',{'data-graph-node':n.id},undefined,g),fill=n.color||'var(--plan-a)',r=Math.max(small?16:22,10/scale);
     if(n.image)el('image',{href:n.image,x:pos.x-r,y:pos.y-r,width:2*r,height:2*r},undefined,node);
     else if(n.shape==='square')el('rect',{x:pos.x-r,y:pos.y-r,width:2*r,height:2*r,fill},undefined,node);
     else if(n.shape==='triangle')el('path',{d:`M${pos.x},${pos.y-r} L${pos.x+r},${pos.y+r} L${pos.x-r},${pos.y+r} Z`,fill},undefined,node);

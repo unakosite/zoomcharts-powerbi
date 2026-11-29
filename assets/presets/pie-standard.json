@@ -427,6 +427,75 @@
                     "Value": "'left'"
                   }
                 }
+              },
+              "position": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'top'"
+                  }
+                }
+              },
+              "width": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
+              },
+              "height": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "properties": {
+              "show": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "ensureBackwardsCompatibility": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "mode": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'value+perc'"
+                  }
+                }
+              },
+              "enableDataNameLabel": {
+                "expr": {
+                  "Literal": {
+                    "Value": "false"
+                  }
+                }
+              },
+              "enableValueLabel": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
+              },
+              "enablePercentLabel": {
+                "expr": {
+                  "Literal": {
+                    "Value": "true"
+                  }
+                }
               }
             }
           }

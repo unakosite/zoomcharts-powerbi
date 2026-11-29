@@ -3,15 +3,28 @@
 import argparse
 import json
 from pathlib import Path
+from donut_checks import check_slice_labels
 
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
-def review(plan=None, report=None):
+def review(plan=None, report=None, acceptance=None):
     findings=[]
     def emit(level,code,message):findings.append(dict(level=level,code=code,message=message))
+    if acceptance is not None:
+        if not isinstance(acceptance, dict) or not isinstance(acceptance.get('checks'), list):
+            raise ValueError('Acceptance evidence needs a checks list')
+        for check in acceptance['checks']:
+            if not isinstance(check, dict) or not check.get('id') or check.get('status') not in ('passed','failed','unverified'):
+                raise ValueError('Acceptance checks need an id and passed/failed/unverified status')
+            if check['status']=='failed':
+                emit('error','ACCEPTANCE_FAILED',f"{check['id']}: {check.get('note','Observed requirement failed; correct and recheck before acceptance.')}")
+            elif check['status']=='unverified':
+                emit('warning','ACCEPTANCE_UNVERIFIED',str(check['id']))
+            elif not isinstance(check.get('evidence'),str) or not check['evidence'].strip():
+                emit('error','ACCEPTANCE_WITHOUT_EVIDENCE',f"{check['id']}: a declared pass needs a concrete observation or evidence reference")
     panels={}
     if plan:
         for page in plan['pages']:
@@ -64,6 +77,8 @@ def review(plan=None, report=None):
             page=read(page_path);rows=[]
             for path in (page_path.parent/'visuals').glob('*/visual.json'):
                 v=read(path);visuals[v['name']]=v;rows.append(v)
+                if v.get('visual',{}).get('visualType','').removesuffix('_OrgStore')=='ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500':
+                    check_slice_labels(v['visual'],v['name'],lambda level,where,message:emit(level,'DONUT_LABEL_CONTRACT',f'{where}: {message}'))
                 if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
                     emit('warning','WIDE_REPORT_BAR',f"{v['name']}: exceeds 40% of {page.get('displayName',page['name'])}; review the brief's exception reason.")
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']
@@ -72,6 +87,8 @@ def review(plan=None, report=None):
                 if body.get('visualType')!='actionButton':continue
                 texts=[entry.get('properties',{}).get('text',{}).get('expr',{}).get('Literal',{}).get('Value','') for entry in body.get('objects',{}).get('text',[])]
                 if not any('reset' in t.lower() for t in texts):continue
+                if not any(t.strip("'").strip().lower()=='reset filters' for t in texts):
+                    emit('warning','RESET_LABEL_REVIEW',f"{v['name']}: new report Reset defaults to 'Reset Filters'; preserve an explicit requested/existing label and review the icon-left horizontal arrangement.")
                 pos=v['position']
                 top_nav=[n for n in nav if n['position']['width']>=n['position']['height']]
                 header_y=min((n['position']['y'] for n in top_nav),default=0)
@@ -83,6 +100,8 @@ def review(plan=None, report=None):
                 graphic=any(literal(e,'shapeType') not in (None,"'blank'") or e.get('properties',{}).get('image') for e in icons)
                 if not (visible and graphic):
                     emit('warning','RESET_ICON_UNVERIFIED',f"{v['name']}: verify a visible reset icon alongside the label; separately drawn icons need visual review.")
+                if any(literal(e,'placement') in ("'right'","'above'","'below'") for e in icons):
+                    emit('warning','RESET_ICON_PLACEMENT',f"{v['name']}: place the reset arrow left of its label on one vertically centered row; verify gap and balanced padding in saved default/hover/focus states.")
             titles=[v for v in rows if v.get('visual',{}).get('visualType')=='textbox' and v['position']['y']<page['height']*.2]
             for n in nav:
                 pos=n['position']
@@ -109,10 +128,10 @@ def review(plan=None, report=None):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);a=p.parse_args()
-    if not a.plan and not a.report:p.error('Provide --plan and/or --report')
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);p.add_argument('--acceptance',type=Path);a=p.parse_args()
+    if not a.plan and not a.report and not a.acceptance:p.error('Provide --plan, --report and/or --acceptance')
     try:
-        result=review(read(a.plan) if a.plan else None,a.report);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+        result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
     except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
 
 

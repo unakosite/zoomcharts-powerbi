@@ -4,8 +4,10 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import sys
 
 ROOT=Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/'scripts'))
 spec=importlib.util.spec_from_file_location('design',ROOT/'scripts/review-design.py')
 design=importlib.util.module_from_spec(spec);spec.loader.exec_module(design)
 
@@ -32,8 +34,9 @@ class DesignFidelityTests(unittest.TestCase):
             (folder/'page.json').write_text(json.dumps({'name':'a','width':1920,'height':1080}),encoding='utf-8')
             v={'name':'reset','position':{'x':1500,'y':150,'width':200,'height':48},'visual':{'visualType':'actionButton','objects':{'text':[{'properties':{'text':{'expr':{'Literal':{'Value':"'Reset'"}}}}}]}}}
             p=folder/'visuals/reset/visual.json';p.write_text(json.dumps(v),encoding='utf-8')
-            self.assertEqual({f['code'] for f in design.review(report=task)['findings']},{'RESET_NOT_IN_HEADER','RESET_ICON_UNVERIFIED'})
+            self.assertEqual({f['code'] for f in design.review(report=task)['findings']},{'RESET_NOT_IN_HEADER','RESET_ICON_UNVERIFIED','RESET_LABEL_REVIEW'})
             v['position'].update(x=1688,y=16)
+            v['visual']['objects']['text'][0]['properties']['text']['expr']['Literal']['Value']="'Reset Filters'"
             v['visual']['objects']['icon']=[{'properties':{'show':{'expr':{'Literal':{'Value':'true'}}},'shapeType':{'expr':{'Literal':{'Value':"'reset'"}}}}}]
             p.write_text(json.dumps(v),encoding='utf-8')
             self.assertEqual(design.review(report=task)['findings'],[])

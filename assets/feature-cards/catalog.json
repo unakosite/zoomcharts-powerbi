@@ -86,7 +86,8 @@
       "preview": "overlap",
       "sources": [
         "references/shared/comparison-and-snapshot-review.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "series-colors",
@@ -110,7 +111,8 @@
       "preview": "conditional",
       "sources": [
         "references/recipes/combo-family/series-design.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "threshold",
@@ -135,7 +137,8 @@
       "preview": "threshold",
       "sources": [
         "references/recipes/combo-family/series-design.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "mixed-series",
@@ -162,7 +165,8 @@
       "sources": [
         "references/shared/preferred-defaults.md",
         "references/shared/presets.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "stack-contributions",
@@ -189,7 +193,8 @@
       "preview": "stack",
       "sources": [
         "references/shared/presets.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "category-drill",
@@ -216,7 +221,8 @@
       "sources": [
         "references/shared/binding-and-readiness.md",
         "references/shared/preferred-defaults.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "chart-filter",
@@ -249,7 +255,8 @@
       "preview": "filter",
       "sources": [
         "references/shared/authoring.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "donut-kpi",
@@ -273,7 +280,8 @@
       "preview": "donut",
       "sources": [
         "references/recipes/donut/kpi-targets.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "graph-focus",
@@ -298,7 +306,8 @@
       "sources": [
         "references/visuals/graph.md",
         "references/shared/relationship-report-safeguards.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "graph-cards",
@@ -322,7 +331,8 @@
       "preview": "graph-card",
       "sources": [
         "references/recipes/graph/organizational-hierarchy.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "network-path",
@@ -345,7 +355,8 @@
       "preview": "graph",
       "sources": [
         "references/visuals/network.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "point-context",
@@ -370,7 +381,8 @@
       "preview": "points",
       "sources": [
         "references/shared/point-chart-review.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "bubble-size",
@@ -395,7 +407,8 @@
       "preview": "points-size",
       "sources": [
         "references/visuals/bubble.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "time-navigation",
@@ -420,7 +433,8 @@
       "sources": [
         "references/visuals/timeline.md",
         "references/visuals/timeseries.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "waterfall-bridge",
@@ -442,7 +456,8 @@
       "preview": "waterfall",
       "sources": [
         "references/visuals/waterfall.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-size",
@@ -468,7 +483,8 @@
       "sources": [
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-cluster",
@@ -494,7 +510,8 @@
       "sources": [
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-pie",
@@ -521,7 +538,8 @@
       "sources": [
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-reach",
@@ -544,7 +562,8 @@
       "preview": "map-reach",
       "sources": [
         "references/visuals/map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-reference",
@@ -570,7 +589,8 @@
       "sources": [
         "references/visuals/map.md",
         "references/documentation/map.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "map-shapes",
@@ -596,7 +616,8 @@
       "sources": [
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-category-colors",
@@ -620,7 +641,8 @@
       "preview": "map-types",
       "sources": [
         "references/visuals/map.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "map-category-icons",
@@ -646,7 +668,8 @@
       "sources": [
         "references/visuals/map.md"
       ],
-      "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation."
+      "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation.",
+      "decision_stage": "setup"
     },
     {
       "id": "graph-full",
@@ -670,7 +693,8 @@
       "sources": [
         "references/visuals/graph.md",
         "references/shared/relationship-report-safeguards.md"
-      ]
+      ],
+      "decision_stage": "interactions"
     },
     {
       "id": "graph-group-colors",
@@ -695,7 +719,8 @@
       "sources": [
         "references/visuals/graph.md",
         "references/shared/relationship-report-safeguards.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "graph-group-shapes",
@@ -720,7 +745,8 @@
       "sources": [
         "references/visuals/graph.md",
         "references/shared/relationship-report-safeguards.md"
-      ]
+      ],
+      "decision_stage": "setup"
     },
     {
       "id": "graph-group-images",
@@ -746,7 +772,83 @@
       "sources": [
         "references/visuals/graph.md",
         "references/shared/relationship-report-safeguards.md"
-      ]
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "graph-layout-dynamic",
+      "products": [
+        "graph"
+      ],
+      "group": "Graph layout",
+      "title": "Let connected nodes arrange dynamically",
+      "description": "Distribute linked entities through a dynamic layout.",
+      "benefit": "Explore irregular relationships while retaining the selected opening scope.",
+      "needs": [
+        "edges",
+        "entity_id"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Positions can move; inspect stability and readability after focus changes.",
+      "preview": "graph-layout-dynamic",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ],
+      "decision_stage": "layout"
+    },
+    {
+      "id": "graph-layout-radial",
+      "products": [
+        "graph"
+      ],
+      "group": "Graph layout",
+      "title": "Arrange connections radially",
+      "description": "Arrange connected context around a radial structure.",
+      "benefit": "Compare the topology around a central entity.",
+      "needs": [
+        "edges",
+        "entity_id"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Dense neighbors may crowd one circumference; verify image and name detail.",
+      "preview": "graph-layout-radial",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ],
+      "decision_stage": "layout"
+    },
+    {
+      "id": "graph-layout-hierarchy",
+      "products": [
+        "graph"
+      ],
+      "group": "Graph layout",
+      "title": "Arrange a hierarchy in levels",
+      "description": "Use a hierarchical layout only when directed edges describe a meaningful hierarchy.",
+      "benefit": "Follow parent-to-child structure across levels.",
+      "needs": [
+        "edges",
+        "entity_id"
+      ],
+      "tags": [
+        "relationships",
+        "recognition"
+      ],
+      "tradeoff": "Shared or cyclic relationships need careful interpretation; do not invent a tree.",
+      "preview": "graph-layout-hierarchy",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/relationship-report-safeguards.md"
+      ],
+      "decision_stage": "layout"
     }
   ]
 }

@@ -16,6 +16,30 @@ def catalog():
     return data['features']
 
 
+def decision_stage(visual, context, mode='planning'):
+    """One decision type per planning step; galleries may intentionally span types."""
+    stage = context.get('decision_stage')
+    if stage is not None and stage not in ('setup', 'interactions', 'layout'):
+        raise ValueError('decision_stage must be setup, interactions or layout')
+    if mode == 'gallery':
+        return stage
+    requested = context.get('features', [])
+    stages = {f.get('decision_stage', 'setup') for f in catalog() if f['id'] in requested and visual in f['products']}
+    if len(stages) > 1 or stage and stages and stages != {stage}:
+        raise ValueError('Split setup, interactions and Graph layout choices into separate card steps')
+    if stage or stages:
+        return stage or next(iter(stages))
+    if visual == 'graph':
+        if 'categories' in context.get('available_data', []) and not context.get('category_options_settled', False):
+            return 'setup'
+        if not context.get('graph_scope_settled', False):
+            return 'interactions'
+        if context.get('graph_layout_choice_needed', False) and not context.get('graph_layout_settled', False):
+            return 'layout'
+        raise ValueError('Graph choices are settled; proceed to the wireframe instead of replaying options')
+    return 'setup' if any(visual in f['products'] and f.get('decision_stage','setup')=='setup' for f in catalog()) else 'interactions'
+
+
 def select_features(visual, context=None, mode='planning', limit=None):
     context = {} if context is None else context
     if not isinstance(context, dict):
@@ -37,20 +61,25 @@ def select_features(visual, context=None, mode='planning', limit=None):
     for f in candidates:
         f['needs'] = list(dict.fromkeys(base_needs + f['needs']))
     requested = context.get('features', [])
-    for flag in ('category_options_settled', 'graph_scope_settled'):
+    stage = decision_stage(visual, context, mode)
+    if stage:
+        candidates = [f for f in candidates if f.get('decision_stage', 'setup') == stage]
+    for flag in ('category_options_settled', 'graph_scope_settled', 'graph_layout_choice_needed', 'graph_layout_settled'):
         if flag in context and not isinstance(context[flag], bool):
             raise ValueError(flag + ' must be boolean')
-    category_pair = (visual == 'map' and mode == 'planning' and
+    category_pair = (visual == 'map' and mode == 'planning' and stage == 'setup' and
                      'categories' in context.get('available_data', []) and
                      not context.get('category_options_settled', False))
     if category_pair and requested:
         requested = list(dict.fromkeys([*requested, 'map-category-colors', 'map-category-icons']))
     graph_choices = []
     if visual == 'graph' and mode == 'planning':
-        if not context.get('graph_scope_settled', False):
+        if stage == 'interactions' and not context.get('graph_scope_settled', False):
             graph_choices += ['graph-full', 'graph-focus']
-        if 'categories' in context.get('available_data', []) and not context.get('category_options_settled', False):
+        if stage == 'setup' and 'categories' in context.get('available_data', []) and not context.get('category_options_settled', False):
             graph_choices += ['graph-group-colors', 'graph-group-shapes', 'graph-group-images']
+        if stage == 'layout' and not context.get('graph_layout_settled', False):
+            graph_choices += ['graph-layout-dynamic', 'graph-layout-radial', 'graph-layout-hierarchy']
         if requested:
             requested = list(dict.fromkeys([*requested, *graph_choices]))
         else:
@@ -107,8 +136,19 @@ def select_features(visual, context=None, mode='planning', limit=None):
 def preview_context(context):
     """Small representative inputs, never inferred business facts or arbitrary HTML."""
     preview = context.get('preview_data', {})
-    if not isinstance(preview, dict) or set(preview) - {'unit', 'scope', 'locations', 'radius_km', 'category_labels', 'rows'}:
+    if not isinstance(preview, dict) or set(preview) - {'unit', 'scope', 'locations', 'radius_km', 'category_labels', 'rows', 'graph_group_labels', 'graph_node_labels', 'graph_images'}:
         raise ValueError('Unsupported preview_data fields')
+    for key, count in [('graph_group_labels', 2), ('graph_node_labels', 6), ('graph_images', 2)]:
+        if key not in preview:
+            continue
+        values = preview[key]
+        if not isinstance(values, list) or len(values) != count or any(not isinstance(x, str) or not x.strip() for x in values):
+            raise ValueError(f'preview_data.{key} needs {count} nonempty strings')
+        if key == 'graph_images':
+            import re
+            for value in values:
+                if not re.fullmatch(r'data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}', value):
+                    raise ValueError('Graph preview images must be embedded raster data URLs')
     for key in ('unit', 'scope'):
         if key in preview and (not isinstance(preview[key], str) or not preview[key].strip()):
             raise ValueError(f'preview_data.{key} must be non-empty text')
@@ -150,11 +190,12 @@ def render(visual, context=None, mode='planning', limit=None):
     context = {} if context is None else context
     features = select_features(visual, context, mode, limit)
     data = {'visual': visual, 'question': context.get('question', ''), 'features': features,
+            'decision_stage': decision_stage(visual, context, mode),
             'report_idea': context.get('report_idea', ''), 'preview_data': preview_context(context)}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
     if any(f['preview']=='graph-group-images' for f in features):
-        data['graph_images'] = ['data:image/png;base64,' + base64.b64encode(
+        data['graph_images'] = data['preview_data'].get('graph_images') or ['data:image/png;base64,' + base64.b64encode(
             (ROOT/'assets/examples/graph'/name).read_bytes()).decode('ascii')
             for name in ('silhouette.png','synthetic-avatar.png')]
     # Untrusted question text remains data; never allow script-element termination.

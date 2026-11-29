@@ -79,7 +79,8 @@ class FeatureCardsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             cards.select_features('donut', {'features': ['map-reach']})
         ids = [f['id'] for f in cards.catalog() if 'combo' in f['products']]
-        self.assertEqual(len(cards.select_features('combo', {'features': ids})), len(ids))
+        self.assertEqual(len(cards.select_features('combo', {'features': ids}, mode='gallery')), len(ids))
+        with self.assertRaises(ValueError):cards.select_features('combo', {'features': ids})
 
     def test_context_types_and_tokens_are_checked(self):
         for context in [[], {'features': 'threshold'}, {'question': 123},

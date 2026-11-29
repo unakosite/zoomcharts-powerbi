@@ -37,8 +37,9 @@ if(['graph-full','graph-focus','graph-group-colors','graph-group-shapes','graph-
   if(k==='graph-group-images'&&on)s+=`<image href="${data.graph_images[group]}" x="${cx-14}" y="${yy-14}" width="28" height="28"/>`;
   else if(k==='graph-group-shapes'&&on&&group===0)s+=rect(cx-10,yy-10,20,20,c);
   else s+=dot(cx,yy,10,c);
-  s+=txt(cx+15,yy+4,group?'T'+(i+1):'S'+(i+1));
- });return s+txt(10,18,focus?'Focus + connected context':k==='graph-full'?'All links · overview':styled?'Sites / Trades · '+k.split('-').at(-1):'Common shape · base treatment');}
+  s+=txt(cx+15,yy+4,data.preview_data.graph_node_labels?.[i]||((data.preview_data.graph_group_labels||['Source','Target'])[group]+' '+(i+1)));
+ });return s+txt(10,18,focus?'Focus + connected context':k==='graph-full'?'All links · overview':styled?(data.preview_data.graph_group_labels||['Sources','Targets']).join(' / ')+' · '+k.split('-').at(-1):'Common shape · base treatment');}
+if(k.startsWith('graph-layout-')){const kind=on?k.slice(13):'initial',pts=kind==='initial'?[[.2,50],[.5,50],[.8,50],[.2,130],[.5,130],[.8,130]]:kind==='hierarchy'?[[.5,35],[.25,90],[.75,90],[.15,145],[.4,145],[.8,145]]:kind==='radial'?[[.5,90],[.5,35],[.78,65],[.78,130],[.5,150],[.22,110]]:[[.45,84],[.2,40],[.8,50],[.72,145],[.25,145],[.55,30]];const edges=[[0,1],[0,2],[1,3],[1,4],[2,5]];edges.forEach(([a,b])=>s+=line(pts[a][0]*w,pts[a][1],pts[b][0]*w,pts[b][1]));pts.forEach(([a,b],i)=>s+=dot(a*w,b,10,i?'b':'a'));return s+txt(12,20,kind+' arrangement · illustrative');}
 if(k.startsWith('graph')){const nodes=on?[[.5,35],[.25,95],[.75,95],[.15,150],[.4,150],[.8,150]]:[[.25,65],[.5,65],[.75,65]];if(on)[[0,1],[0,2],[1,3],[1,4],[2,5]].forEach(([a,b])=>s+=line(nodes[a][0]*w,nodes[a][1],nodes[b][0]*w,nodes[b][1]));nodes.forEach(([a,b],i)=>{if(k==='graph-card'&&on)s+=rect(a*w-27,b-14,54,28,'ref')+txt(a*w,b+4,['Lead','Alex','Sam','Lee','Ari','Jo'][i],'text-anchor="middle"');else s+=dot(a*w,b,10,i?'b':'a');});return s+txt(12,20,on?'Connected context':'Initial entities');}
 if(k.startsWith('points')){const pts=[[.2,125],[.35,100],[.53,109],[.64,72],[.77,42]];if(on)s+=line(20,88,w-20,88,'border')+line(w*.5,30,w*.5,150,'border');pts.forEach(([a,b],i)=>s+=dot(a*w,b,k==='points-size'&&on?[7,12,17,10,21][i]:7,i===4&&on?'b':'a'));return s+txt(12,20,'Measure Y')+txt(w-12,169,'Measure X','text-anchor="end"');}
 if(k==='donut'){const cx=w*.5,cy=88,r=46;s+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--fc-ref)" stroke-width="24"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--fc-a)" stroke-width="24" stroke-dasharray="${r*4.1} ${r*2.2}" transform="rotate(-90 ${cx} ${cy})"/>`;if(on)s+=txt(cx,cy+3,'$80k','text-anchor="middle"')+txt(cx,cy+21,'80% of target','text-anchor="middle"');return s;}
@@ -64,7 +65,7 @@ data.features.forEach(f=>{
   if(!window.openai?.sendFollowUpMessage){button.textContent='Choose this option';status.textContent='Selection is unavailable in this standalone preview. Open the conversational preview to choose.';return;}
   button.disabled=true;status.textContent='Sending your selection…';
   try{
-   await window.openai.sendFollowUpMessage({prompt:`I choose "${f.title}" (${product} Filter; option ID: ${f.id}) for "${data.question||'this chart'}". Carry its defining configuration into the wireframe and final report.`,title:'Choose '+f.title});
+   await window.openai.sendFollowUpMessage({prompt:`I choose "${f.title}" (${product} Filter; option ID: ${f.id}) for "${data.question||'this chart'}" (${data.decision_stage||'gallery'} decision). Carry its defining configuration into the wireframe and final report.`,title:'Choose '+f.title});
    status.textContent='Selection sent: '+f.title;button.textContent='Selection sent';
   }catch(error){button.textContent='Choose this option';status.textContent='Selection was not sent. Try choosing again.';}
   finally{button.disabled=false;}

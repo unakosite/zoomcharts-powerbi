@@ -67,8 +67,8 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             merge_objects(objects,preset['conditionalProfiles']['legend']['objects'])
         else:put(objects,'legend',show=False)
         decision='Explicit '+legend if legend!='auto' else 'Categorical encoding' if categorical else 'Multiple comparable series' if len(series)>1 else 'Redundant single encoding'
-        # Named Donut/Pie slices already identify their categorical encoding.
-        # Explicit show/hide remains authoritative for independent meanings/access.
+        # Named slices and their identifying legend are alternative treatments.
+        # Explicit visibility chooses the treatment, not permission to duplicate names.
         if legend=='auto' and preset.get('name') in ('donut-standard','pie-standard'):
             effective_labels=copy.deepcopy(objects.get('labels',[]))
             effective={'labels':effective_labels}
@@ -83,6 +83,18 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             elif counts.get('Category',0):
                 merge_objects(objects,preset['conditionalProfiles']['legend']['objects'])
                 decision='Category names disabled; native legend identifies slices'
+        if preset.get('name') in ('donut-standard','pie-standard'):
+            if setting(objects,'legend','show') is True:
+                put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
+                    mode='value+perc',enableDataNameLabel=False,
+                    enableValueLabel=True,enablePercentLabel=True)
+                put(objects,'legend',displayMode='inline',position='top',width=0,height=0)
+                decision += '; category names in legend only; slice values and percentages retained'
+            elif legend=='hide':
+                put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
+                    mode='name+value+perc',enableDataNameLabel=True,
+                    enableValueLabel=True,enablePercentLabel=True)
+                decision += '; slice labels identify categories'
     elif legend=='show':raise ValueError('This product has no bundled legend object; do not copy another product\u2019s properties.')
     if profile=='stacked':
         stack=preset.get('conditionalProfiles',{}).get('stacked')

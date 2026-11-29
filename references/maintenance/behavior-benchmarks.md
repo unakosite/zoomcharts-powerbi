@@ -115,3 +115,11 @@ Review these decision paths against the instructions during skill maintenance. T
 | Capture succeeds while custom visuals are loading; all-pages marks report dirty | Do not pass visual acceptance. Preserve save/edit ordering, inspect permitted settled captures, report unverified checks and update the single current log summary. |
 
 Run focused Python tests for build inputs, design fidelity, feature cards and report plans, plus the headless preview runtime checks for precision, category alternatives, selection prominence, navigation and narrow/light/dark rendering. These are template/helper regressions; they do not establish live Power BI behavior.
+
+## Required behavior regressions
+
+- Start with category-image setup, receive a selection, then ask an independent opening-scope question: the follow-up is a new interactions card step, preserving images. If Graph arrangement needs a choice, show layout cards separately with unchanged entities/links. Mixed planning stages are rejected; an explicitly requested broad gallery remains available.
+- Resolve a named Donut with `--legend show`, merge its entire profile, then simulate a saved label selector re-enabling names: the resolved profile is nonduplicating and the saved contradiction fails validation. Slice values/percentages remain enabled. A side position is not sufficient for the requested horizontal inline legend; inspect the top/bottom band after save.
+- Present Reset Filters at whole-page size with its reset arrow left of the label: verify horizontal gap, vertical centering and default/hover/focus contrast. Use words/directions, never the user's screenshot as a skill asset.
+- A structural pass accompanied by a failed appearance observation cannot become a design pass. Optional machine-readable acceptance must retain failures/unverified states and require evidence for a declared pass.
+- Render domain-aware Graph cards and image-node wireframes at narrow sizes, check image/name readability, label floors and navigation without overflow. Run `scripts/tests/test_required_behavior.py` and repository-only `maintenance/test-required-preview.cjs` for synthetic helper/template coverage; live runtime, accessibility and production licensing remain separate evidence.

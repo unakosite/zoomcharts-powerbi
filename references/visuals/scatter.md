@@ -6,6 +6,8 @@ Apply [shared feature checks](../shared/feature-review.md) to supported optional
 
 For data-shape preparation and independent reconciliation, read [data preparation](../shared/data-preparation.md). For feature discovery, use [preview cards](../shared/feature-cards.md); illustrations do not establish runtime acceptance.
 
+Read [paired visual guidance](../shared/paired-visual-guidance.md) and the counterpart guide before applying this product: the pair shares the complete instruction set, with only documented capability/orientation exceptions.
+
 ## Data and hierarchy
 
 Required **display fields**: X-Axis; Y-Axis.

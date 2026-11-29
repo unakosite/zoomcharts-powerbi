@@ -14,11 +14,7 @@ Before allocating space, identify repeated analyses. The same measure across dif
 
 ## Donut, legends and Reset presentation
 
-Donut uses the supported shared derived-gradient treatment: opacity 100, start 30, lightness 49, hue 52, saturation 50. Donut has no column direction setting; do not copy `gradientMode` from bars. Keep semantic/category base colors stable. The authored profile is separate from manufacturer defaults. Review effective saved selectors and fill overrides, rather than assuming the preset won.
-
-If used, legends are inline wherever supported, including Donut. Donut slices show value and percentage even with a legend. Category names may move to the legend when useful; values must not disappear. At least missing value labels fail acceptance. Check global, inside/outside and saved selector overrides at root, child and filtered states. Fix geometry, units/precision, grouping or supported placement to keep required labels readable. A tooltip, center KPI or legend percentage does not replace slice values.
-
-Reset belongs in the global header with visible icon-to-text clearance. Adjust only supported native padding/spacing/placement; do not invent a shared property. A sketch's gap does not prove the native button's gap. Inspect normal whole-page default/hover/focus states where authorized. Report data Reset and Graph-local view Reset have distinct scopes.
+Apply the authoritative [required presentation contract](required-behavior.md#donut-category-identification): category names on slices or in an inline legend, retained values/percentages, and the icon-left Reset Filters arrangement with saved-state review. Use the matching binding-aware preset and derived-gradient profile; inspect effective selectors rather than assuming a profile won.
 
 ## Graph rows must disappear when excluded
 

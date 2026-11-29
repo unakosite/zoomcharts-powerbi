@@ -197,13 +197,13 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(self.validate('standard', self.record), [])
 
     def test_valid_conflict_override_remains_visible(self):
-        self.visual['visual']['objects']['legend'][0]['properties']['show'] = {'expr': {'Literal': {'Value': 'true'}}}
-        self.record['visuals']['page/donut']['presetOverrides'] = {'legend.show': 'User requested a legend.'}
+        self.visual['visual']['objects']['donut'][0]['properties']['innerRadius'] = {'expr': {'Literal': {'Value': '60L'}}}
+        self.record['visuals']['page/donut']['presetOverrides'] = {'donut.innerRadius': 'User requested a larger hole.'}
         findings = self.validate('standard', self.record)
-        self.assertTrue(any('User requested a legend.' in f['message'] for f in findings))
+        self.assertTrue(any('User requested a larger hole.' in f['message'] for f in findings))
 
     def test_warning_exit_code_is_zero_and_findings_are_retained(self):
-        self.visual['visual']['objects']['labels'][0]['properties']['enableDataNameLabel'] = {'expr': {'Literal': {'Value': 'false'}}}
+        self.visual['visual']['objects']['donut'][0]['properties']['innerRadius'] = {'expr': {'Literal': {'Value': '60L'}}}
         code, result = self.cli('--preset', 'standard')
         self.assertEqual(code, 0)
         self.assertEqual(result['status'], 'succeededWithWarnings')

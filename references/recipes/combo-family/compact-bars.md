@@ -10,3 +10,7 @@ Use with the [Combo Bar guide](../../visuals/combo-bar.md) and exact runtime met
 6. Inspect saved opening, filtered, drilled and empty states; verify persistence after the relevant save/reload workflow. Check neighboring panels and whole-page proportions after the local correction.
 
 Record the chosen dimensions and settings in task notes. The reusable rule is this dependency-aware sizing and verification process, not a fixed bar height, gap, maximum slot size or category-count threshold.
+
+## Complete small-set review
+
+When a title promises a small top-N set, count visible bars in the saved opening render as well as query rows. A maximum unit height with automatic initial sizing may still hide a row. Reconcile the product's initial unit height, fixed-height switch, drawn height, spacing and available plot area; use the exact Combo Bar capability names rather than native column controls. Recheck labels, sort and required filtered/child states after correction. Dataset-specific heights are evidence, not new global defaults.
