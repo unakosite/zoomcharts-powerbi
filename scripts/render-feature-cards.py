@@ -25,6 +25,8 @@ def select_features(visual, context=None, mode='planning', limit=None):
             raise ValueError(f'{field} must be a list of strings')
     if 'question' in context and not isinstance(context['question'], str):
         raise ValueError('question must be text')
+    if 'report_idea' in context and not isinstance(context['report_idea'], str):
+        raise ValueError('report_idea must be text')
     all_features = catalog()
     products = {p for f in all_features for p in f['products']}
     if visual not in products:
@@ -34,6 +36,13 @@ def select_features(visual, context=None, mode='planning', limit=None):
     for f in candidates:
         f['needs'] = list(dict.fromkeys(base_needs + f['needs']))
     requested = context.get('features', [])
+    if 'category_options_settled' in context and not isinstance(context['category_options_settled'], bool):
+        raise ValueError('category_options_settled must be boolean')
+    category_pair = (visual == 'map' and mode == 'planning' and
+                     'categories' in context.get('available_data', []) and
+                     not context.get('category_options_settled', False))
+    if category_pair and requested:
+        requested = list(dict.fromkeys([*requested, 'map-category-colors', 'map-category-icons']))
     valid_ids = {f['id'] for f in candidates}
     if set(requested) - valid_ids:
         raise ValueError('Feature not cataloged for this product: ' + ', '.join(sorted(set(requested) - valid_ids)))
@@ -68,7 +77,13 @@ def select_features(visual, context=None, mode='planning', limit=None):
     count = limit if limit is not None else (len(candidates) if requested or mode == 'gallery' else 4)
     if not 1 <= count <= 30:
         raise ValueError('limit must be between 1 and 30')
-    return candidates[:count]
+    selected = candidates[:count]
+    if category_pair:
+        # Preserve relevant identity options even when a rank/limit would omit missing images.
+        for feature_id in ('map-category-colors', 'map-category-icons'):
+            if not any(f['id'] == feature_id for f in selected):
+                selected.append(next(f for f in candidates if f['id'] == feature_id))
+    return selected
 
 
 def preview_context(context):
@@ -117,7 +132,7 @@ def render(visual, context=None, mode='planning', limit=None):
     context = {} if context is None else context
     features = select_features(visual, context, mode, limit)
     data = {'visual': visual, 'question': context.get('question', ''), 'features': features,
-            'preview_data': preview_context(context)}
+            'report_idea': context.get('report_idea', ''), 'preview_data': preview_context(context)}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
     # Untrusted question text remains data; never allow script-element termination.

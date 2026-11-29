@@ -23,10 +23,19 @@ class ReportPlanTests(unittest.TestCase):
         self.assertNotIn('id="zc-report-plan"', result)
         self.assertNotIn('__FEATURE_CARD_DATA__', result)
         features = renderer.cards.select_features('map', self.options['configuration_groups'][0]['context'])
-        self.assertEqual([f['preview'] for f in features], ['map-size', 'map-reach', 'map-pie'])
-        self.assertTrue(all(f['missing'] == ['coordinates'] for f in features))
+        self.assertEqual([f['preview'] for f in features], ['map-size', 'map-reach', 'map-pie', 'map-types', 'map-icons'])
+        self.assertTrue(all(f['missing'] == ['coordinates'] for f in features[:-1]))
+        self.assertEqual(features[-1]['missing'], ['coordinates', 'images'])
         self.assertIn('natural-earth-vector', result)
         self.assertIn('AI can obtain and validate missing coordinates', result)
+
+    def test_explicit_precision_and_invalid_formats(self):
+        panel=self.plan['pages'][0]['panels'][0]
+        panel['number_format']={'decimals':2,'prefix':'€','scale':1000,'suffix':'K'}
+        self.assertIs(renderer.validate(self.plan), self.plan)
+        for bad in ({'decimals':True},{'decimals':7},{'scale':0},{'scale':float('nan')},{'prefix':3},{'unknown':1}):
+            panel['number_format']=bad
+            with self.subTest(bad=bad),self.assertRaises(ValueError):renderer.validate(self.plan)
 
     def test_empty_panels_and_unlabeled_marks_are_rejected(self):
         for mutate in [lambda p: p.update(data=[]), lambda p: p['data'][0].update(label=''),

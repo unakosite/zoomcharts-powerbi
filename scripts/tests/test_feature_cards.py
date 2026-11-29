@@ -13,6 +13,16 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_category_map_options_survive_limit_and_missing_images(self):
+        context = {'available_data':['categories','coordinates','location_id','size'],
+                   'features':['map-size']}
+        selected = cards.select_features('map', context, limit=1)
+        self.assertEqual([f['id'] for f in selected], ['map-size','map-category-colors','map-category-icons'])
+        self.assertEqual(selected[-1]['missing'], ['images'])
+        self.assertEqual(context['features'], ['map-size'])
+        context['category_options_settled'] = True
+        self.assertEqual(len(cards.select_features('map', context)), 1)
+
     def test_contextual_preview_preserves_geometry_identity_and_rejects_false_distance(self):
         geo=json.loads((cards.ASSETS/'baltic-map.json').read_text(encoding='utf-8'))
         rows=[{'name':city['name'],'value':120} for city in geo['cities']]

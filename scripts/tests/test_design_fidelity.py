@@ -11,6 +11,21 @@ design=importlib.util.module_from_spec(spec);spec.loader.exec_module(design)
 
 
 class DesignFidelityTests(unittest.TestCase):
+    def test_sparse_overview_and_dominant_supporting_regions(self):
+        plan={'width':1920,'height':1080,'pages':[{'name':'Overview','panels':[
+            {'kind':'time','title':'Demand','x':32,'y':500,'w':1100,'h':500,'data':[{'value':1}]*6},
+            {'kind':'bar','title':'Service','x':1150,'y':500,'w':700,'h':500,'data':[{'value':1}]*7},
+            {'kind':'kpi','title':'Requests','x':32,'y':250,'w':1800,'h':200}]}]}
+        codes={f['code'] for f in design.review(plan)['findings']}
+        self.assertTrue({'SPARSE_OVERVIEW','OVERSIZED_SPARSE_PANEL','DOMINANT_KPI_BAND','LARGE_HEADER_BAND'} <= codes)
+        page=plan['pages'][0]
+        page['purpose']='detail'
+        page['composition_reason']='Detailed comparison needs simultaneous controls'
+        page['panels'][0]['space_reason']='Required detailed comparison'
+        page['panels'][2].update(w=300,h=100,y=100)
+        codes={f['code'] for f in design.review(plan)['findings']}
+        self.assertFalse({'SPARSE_OVERVIEW','OVERSIZED_SPARSE_PANEL','DOMINANT_KPI_BAND','LARGE_HEADER_BAND'} & codes)
+
     def test_reset_on_slicer_row_without_icon_is_flagged(self):
         with tempfile.TemporaryDirectory() as task:
             folder=Path(task)/'definition/pages/a';(folder/'visuals/reset').mkdir(parents=True)

@@ -40,3 +40,7 @@ For Bubble, verify the size measure and smallest/largest marks, meaningful magni
 ## Subordinate axis titles
 
 Apply the [axis-title acceptance check](layout-and-readability-review.md#compact-controls-and-complete-small-category-review) to both Scatter and Bubble. Compare X/Y titles with chart titles, ticks, legends and neighboring report text at the intended whole-page scale. Correct titles that dominate the report, using exact supported per-axis settings and intentional unit conversion; preserve required names, units, reference labels and numerical meaning. No universal numeric font size or title removal is prescribed.
+
+## Proportionate node visibility
+
+In a roomy Scatter panel, tiny uniform nodes are not accepted merely because they are visible in a crop. Choose supported node size from whole-page visibility, plot dimensions and local density; enlarge when practical and recheck overlapping groups, outliers and selection targets. No extra size measure is required. Preserve stable identity, all eligible records and any meaningful size encoding. Record local settings in the report notes rather than turning one panel's radius into a global preset.

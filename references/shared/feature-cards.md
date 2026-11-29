@@ -22,7 +22,7 @@ python <skill>/scripts/render-feature-cards.py --visual map --context <context.j
 python <skill>/scripts/render-feature-cards.py --visual donut --list
 ```
 
-Context JSON uses optional `question` (display text), `available_data` (verified concept tokens), `opportunities` (priority tags), and `features` (explicit catalog IDs). Example:
+Context JSON uses optional `report_idea` (the connected report explanation shown before the choice heading), `question` (display text), `available_data` (verified concept tokens), `opportunities` (priority tags), and `features` (explicit catalog IDs). Example:
 
 ```json
 {"question":"Where are stores missing their targets?","available_data":["categories","actual","target","coordinates","location_id"],"opportunities":["comparison","exceptions"]}
@@ -43,3 +43,9 @@ Validate generated output at narrow/normal widths, the Choose action, failed/una
 ## Contextual preview inputs
 
 Use `preview_data` for small representative inputs instead of replacing generated HTML: `unit`, `scope`, optional 2–4 labeled numeric `rows` for basic categorical sketches, three `locations` with `name`/`value`, optional `category_labels`, and `radius_km` (80 for the bundled contours). Geography stays the sourced Baltic illustration; do not rename its cities as unrelated source locations or imply it shows the full report. Other distances require correctly projected geometry, not a relabeled 80 km contour. Wireframe tables accept `columns` and `rows`; see the [proposal contract](proposal-contract.md).
+
+## Clear selection and category-ready maps
+
+Precede the cards with a substantive report explanation under the planning guidance. Use a larger, prominent choice heading and a bold visible instruction explaining that the user should choose a card or propose another approach. Keep one clear Choose action per card; preserve keyboard access and honest sent/unavailable feedback. A subtle footer is insufficient.
+
+For a Map decision with meaningful categories, explicitly include `map-category-colors` and `map-category-icons`, even if `images` is missing. The helper preserves this pair when `available_data` confirms `categories`; mark absent images as needing preparation, not ready. Use contextual enrichment text describing generation and Base64 category-data preparation, with runtime compatibility verified separately under the Map guide. A deliberate `category_options_settled: true` context may omit the pair only when the conversation already settled/skipped this choice. This is not a way to suppress relevant alternatives arbitrarily.

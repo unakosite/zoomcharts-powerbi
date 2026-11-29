@@ -15,6 +15,20 @@ def review(plan=None, report=None):
     panels={}
     if plan:
         for page in plan['pages']:
+            complete = all(all(k in p for k in ('x','y','w','h')) for p in page['panels'])
+            if complete:
+                area = plan['width'] * plan['height']
+                charts = [p for p in page['panels'] if p['kind'] not in ('kpi','table')]
+                if page.get('purpose', 'overview') == 'overview' and len(charts) < 3 and not page.get('composition_reason'):
+                    emit('warning','SPARSE_OVERVIEW',f"{page['name']}: plan 3–5 complementary charts or record an analytical reason for fewer.")
+                for p in charts:
+                    if p['kind'] in ('bar','time','donut') and len(p.get('data', [])) <= 7 and p['w']*p['h']/area > .22 and not p.get('space_reason'):
+                        emit('warning','OVERSIZED_SPARSE_PANEL',f"{p['title']}: sparse content occupies over 22% of the canvas; review compact alternatives or record content needs.")
+                kpis = [p for p in page['panels'] if p['kind'] == 'kpi']
+                if sum(p['w']*p['h'] for p in kpis)/area > .12:
+                    emit('warning','DOMINANT_KPI_BAND',f"{page['name']}: KPIs occupy over 12% of the canvas; verify compact content-sized cards and approved proportions.")
+                if charts and min(p['y'] for p in page['panels'])/plan['height'] > .2:
+                    emit('warning','LARGE_HEADER_BAND',f"{page['name']}: content starts below 20% of the canvas; inspect unused header space and control grouping.")
             for p in page['panels']:
                 if p.get('id') in panels:emit('error','DUPLICATE_PANEL_ID',str(p['id']))
                 if p.get('id'):panels[p['id']]=p

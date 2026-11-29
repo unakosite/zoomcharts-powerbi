@@ -17,6 +17,17 @@ def number(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
 
 
+def validate_format(value):
+    if not isinstance(value, dict) or set(value) - {'decimals', 'scale', 'prefix', 'suffix'}:
+        raise ValueError('number_format accepts decimals, scale, prefix and suffix')
+    if 'decimals' in value and (type(value['decimals']) is not int or not 0 <= value['decimals'] <= 6):
+        raise ValueError('decimals must be an integer from 0 to 6')
+    if 'scale' in value and (not number(value['scale']) or value['scale'] <= 0):
+        raise ValueError('scale must be positive and finite')
+    if any(not isinstance(value[k], str) for k in ('prefix', 'suffix') if k in value):
+        raise ValueError('prefix and suffix must be text')
+
+
 def validate(plan, stage='wireframe'):
     if not isinstance(plan, dict):
         raise ValueError('Plan must be an object')
@@ -62,6 +73,20 @@ def validate(plan, stage='wireframe'):
         for panel in page['panels']:
             if not isinstance(panel, dict):
                 raise ValueError('Panel must be an object')
+            if 'number_format' in panel:
+                validate_format(panel['number_format'])
+            for axis in ('x_axis', 'y_axis'):
+                if 'number_format' in panel.get(axis, {}):
+                    validate_format(panel[axis]['number_format'])
+            if 'percentage_decimals' in panel and (type(panel['percentage_decimals']) is not int or not 0 <= panel['percentage_decimals'] <= 6):
+                raise ValueError('percentage_decimals must be an integer from 0 to 6')
+            if panel.get('label_layout', 'list') not in ('list', 'outside'):
+                raise ValueError('label_layout must be list or outside')
+            if 'column_formats' in panel:
+                if not isinstance(panel['column_formats'], list) or len(panel['column_formats']) != len(panel.get('columns', [])):
+                    raise ValueError('column_formats must match columns')
+                for value in panel['column_formats']:
+                    validate_format(value)
             for key in ('title', 'product', 'unit'):
                 if not isinstance(panel.get(key), str) or not panel[key].strip():
                     raise ValueError('Every panel needs title, product and unit')
@@ -113,6 +138,8 @@ def validate(plan, stage='wireframe'):
                         raise ValueError('Data rows need readable labels')
                     if not number(row.get('value')) or row['value'] < 0:
                         raise ValueError('Sketch values must be finite and nonnegative')
+                    if 'number_format' in row:
+                        validate_format(row['number_format'])
                     if panel['kind'] == 'scatter' and not number(row.get('x')):
                         raise ValueError('Scatter rows need finite x values')
                 if panel['kind']=='scatter':

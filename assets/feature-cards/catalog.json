@@ -615,7 +615,7 @@
         "geography",
         "identity"
       ],
-      "tradeoff": "Keep a native legend and stable category colors across pages.",
+      "tradeoff": "Generate a category legend from the same mapping; keep node colors stable across pages.",
       "preview": "map-types",
       "sources": [
         "references/visuals/map.md"
@@ -640,11 +640,12 @@
         "geography",
         "identity"
       ],
-      "tradeoff": "AI can prepare a small icon mapping; retain readable sizes, fallback images and exact product image-format support.",
+      "tradeoff": "Retain recognizable sizes, a generated category-image legend, fallback images and exact product image-format support.",
       "preview": "map-icons",
       "sources": [
         "references/visuals/map.md"
-      ]
+      ],
+      "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation."
     }
   ]
 }

@@ -15,7 +15,9 @@
         "features": [
           "map-size",
           "map-reach",
-          "map-pie"
+          "map-pie",
+          "map-category-colors",
+          "map-category-icons"
         ],
         "configurations": {
           "map-size": {
@@ -36,12 +38,18 @@
             "benefit": "Show category contributions when dense shop locations need clustering.",
             "tradeoff": "Clustering hides individual locations at the opening view; density must justify it.",
             "enrichment_note": "AI can obtain and validate missing coordinates from addresses, with permission where needed."
+          },
+          "map-category-icons": {
+            "benefit": "Recognize each shop type through a consistent category image.",
+            "enrichment_note": "AI can generate category assets and prepare Base64 image data; runtime Image support must be verified.",
+            "tradeoff": "Images need a clear category legend and sufficient size; check overlap and host compatibility."
           }
         },
         "preview_data": {
           "unit": "requests",
           "scope": "Baltic illustrative subset; full report geography may differ."
-        }
+        },
+        "report_idea": "The report will connect support demand, receipts, customer ratings and staffing so readers can understand where activity is concentrated and how it changes over time. The overview will combine demand and receipt trends with service mix and the distribution of recorded ratings. A location page will connect the European centers to workload per roster employee and center details, allowing readers to investigate a country or center while retaining the relevant context."
       }
     }
   ]

@@ -107,3 +107,13 @@ Stop unchanged requests to a refused tile endpoint; do not equate repeated retri
 ## Acceptance
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
+
+## Category options and image preparation
+
+When an unresolved Map configuration has a meaningful category split of locations, always offer category-colored nodes and category-image nodes among the relevant alternatives, alongside workload sizing, factual reach or density-justified clustering as appropriate. Do not omit images because the workbook lacks them. Preserve explicit user selections/skips and delegated design authority; do not reopen settled options. Missing category semantics cannot be invented from a convenient column.
+
+Explain what each treatment helps distinguish and show its defining appearance. Keep workload sizing and category identity independently understandable; include the generated Map legend from the same category mapping. Category treatments are not restricted to cluster pies.
+
+If image nodes are selected, reuse suitable provided images or generate consistent category assets. Prepare a task-owned category table with stable category key, display label, asset provenance and a Base64 raster data-URL column when it is absent; join/derive a context-correct Image measure at location grain. Keep one asset per category, avoid duplicating large strings per request, validate MIME/encoding, missing-category fallback and refresh paths, and preserve original source facts. Generate images during authorized preparation/build, not as a prerequisite to choosing an illustrative option.
+
+Preparation and runtime compatibility are separate: the bundled Map documentation describes Image URLs, so preparing Base64 does not prove this host/version accepts it. Verify the actual image-role representation in a minimal authorized runtime instance. If data URLs are unsupported, keep the prepared category assets, disclose the precise limit and resolve a supported image route with the user; never silently upload assets, substitute colors for selected images, or claim an unverified binding works. External data transmission and image-generation tools retain their normal authorization requirements.
