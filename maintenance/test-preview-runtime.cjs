@@ -40,6 +40,9 @@ const dir=path.resolve(process.argv[3]),edge=process.argv[4];
       assert.ok(Math.abs(reset.y-nav.y)<2,'Reset must share the navigation row');
       assert.ok(await page.locator('[data-reset-icon]').count()===1);
       assert.equal(await page.locator('[data-control="slicer"]').count(),2);
+      for(const control of await page.locator('[data-control="slicer"] rect').all()){
+       assert.equal(await control.getAttribute('fill'),'none','Slicer surface should integrate with canvas');
+      }
       // Page switching preserves reach and area treatments, not just page labels.
       await page.getByRole('button',{name:'Locations & capacity'}).click();
       assert.ok(await page.locator('g[data-kind="map"] path[fill-opacity="0.15"]').count()>0);

@@ -95,6 +95,8 @@ For a light, modern brief, use restrained accents, coordinated color families an
 
 Treat canvas, panels, cards and label backgrounds as one page-wide surface system. Evaluate palette changes in the whole composition; warm neutrals, tinted panels, transparency and a particular color pair are not defaults for modern design. Use these treatments only when they improve hierarchy and grouping, and simplify competing surface colors when they weaken coherence.
 
+For retained slicers in a light layout, prefer integration with the canvas/header background rather than separate white panels. Keep labels, selected values, dropdown affordances, focus and practical targets readable. Use a distinct surface when contrast, grouping or an explicit reference needs it; do not remove necessary control boundaries. Carry this treatment consistently from wireframe to report.
+
 ## Typography and space
 
 Waterfall is an exception to the ordinary categorical-navigation default: apply its [complete-bridge fit rule](../visuals/waterfall.md#complete-bridge-visibility) so opening, subtotal and closing context remain visible together.
@@ -129,6 +131,8 @@ Outside the approved Map exception, if the exact product/version cannot represen
 Default column/bar marks in **Combo, Combo Bar, Timeline, TimeSeries and Waterfall** to corner radius **8 px**, Fill Mode **Gradient to a derived color**, Outer Opacity **100**, Gradient Start Location **30**, Lightness Adjustment **49**, Hue Adjustment **52**, Saturation Adjustment **50**. Use the UI's **Vertical** direction for columns and **Horizontal** for horizontal bars. Preserve explicit user/reference alternatives and semantic base colors.
 
 The declared mappings are `fillSettings.gradient='derived'`, `opacity=100`, `gradientStep=30`, `baseColorLightnessAdjustment=49`, `baseColorHueAdjustment=52`, `baseColorSaturationAdjustment=50`, and the actual series `cornerRadius=8`. Resolve `gradientMode` by the product's displayed direction: the Combo Bar snapshot maps UI Horizontal to literal `vertical`, whereas Combo/Timeline/TimeSeries/Waterfall map UI Vertical to literal `vertical`. Never infer direction from the enum spelling alone; inspect matching metadata and the host. Apply direct and normalized series overrides where applicable. Radius belongs to the marks, not label backgrounds.
+
+Verify rounding and gradient independently on saved marks. A correct gradient does not pass corner treatment. Compare direct series properties, normalized `seriesDefault.cornerRadiusN`, inheritance/customization and the actual loaded version. Keep the 8 px default unless an explicit user/reference alternative applies; changing a disputed rounded treatment to square merely to clear a formatting issue is not a verified fix. Record user-reported symptoms separately from earlier agent adjustments and resolve the intended treatment before acceptance.
 
 Line and area series retain their separate treatment; these opaque column endpoints must not replace the lighter area fill. Reconcile shared fill settings in mixed-type charts and verify the rendered result rather than forcing an unsupported per-series fill card. For compact horizontal bars, read the [sizing recipe](../recipes/combo-family/compact-bars.md) before changing widths: sizing mode, mark height, gaps and usable category slots must agree.
 

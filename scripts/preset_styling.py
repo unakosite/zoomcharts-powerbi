@@ -179,6 +179,8 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             # A direct slot created by treatment resolution must not fall back
             # to the manufacturer's square corners when inheritance is disabled.
             put(objects,f'series{n}',cornerRadius=8)
+            if 'seriesDefault' in objects:
+                put(objects,'seriesDefault',**{f'cornerRadius{n}':8})
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
         'seriesTreatment':treatment,'seriesColor':series_color,
         'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,

@@ -24,6 +24,23 @@ def intent(data,slug):return checks.validate_intent(data,read(f'references/capab
 def schema(data,slug):return checks.validate_preset(data,read(f'references/capabilities/{slug}.json'))
 
 class StylingTests(unittest.TestCase):
+    def test_bound_radius_survives_normalized_slot_precedence(self):
+        for slug in ('combo','combo-bar','timeline'):
+            source=visual(slug)
+            put(source.setdefault('objects',{}),'seriesDefault',cornerRadius1=0)
+            resolved=resolve_preset(preset(slug),source)
+            objects=resolved['objects']
+            self.assertEqual(setting(objects,'series1','cornerRadius'),8)
+            self.assertEqual(setting(objects,'seriesDefault','cornerRadius1'),8)
+            # Simulate Desktop retaining the normalized slot, dropping direct series.
+            del objects['series1']
+            self.assertEqual(setting(objects,'seriesDefault','cornerRadius1'),8)
+            self.assertEqual(schema(resolved,slug),[])
+        direct=resolve_preset(preset('timeseries'),visual('timeseries'))
+        self.assertNotIn('seriesDefault',direct['objects'])
+        self.assertEqual(setting(direct['objects'],'series1','cornerRadius'),8)
+        self.assertEqual(schema(direct,'timeseries'),[])
+
     def test_column_bar_profile_uses_product_ui_direction_and_effective_radius(self):
         for slug in ('combo','combo-bar','timeline','timeseries','waterfall'):
             data=preset(slug);cap=read(f'references/capabilities/{slug}.json');o=data['objects']

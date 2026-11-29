@@ -102,6 +102,8 @@ For labels, inspect `nodes.labelLocation`, `nodes.valueLocation` and the applica
 
 For a raster 403/policy error, distinguish provider refusal from failed node data or country geometry. Verify terms, attribution and any required API key from current provider documentation; browser success does not prove Power BI compatibility. Supported `baseLayer.type='none'` with an enabled built-in country layer can serve a country-level overview when consistent with the brief, but loses street detail. Disclose that tradeoff and obtain agreement for material design changes; do not silently acquire another provider account or key. Test reach, labels and filtering independently of tile availability.
 
+Stop unchanged requests to a refused tile endpoint; do not equate repeated retries with recovery. A successful geocoder, valid node coordinates and working country boundaries do not establish raster-tile availability. Inspect an opening view with actual populated locations and real reach distances, then relevant authorized local/filtered views. If labels are optional, supported suppression or shorter display names can clear overlap while preserving identity in usable detail; required labels cannot be silently removed. At an overview scale, a small reach contour can sit beneath a workload node: distinguish occlusion from missing reach data/configuration and verify through supported framing and authorized zoom.
+
 ## Acceptance
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.

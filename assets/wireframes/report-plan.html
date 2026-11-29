@@ -45,7 +45,7 @@ function show(index){
  label(side?258:32,112,plan.pages[index].name,Math.min(40,Math.max(32,font)));
  for(const c of plan.pages[index].controls||plan.controls||[]){
   const g=el('g',{'data-control':'slicer','aria-label':c.label+' (illustrative)'});
-  el('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:4,fill:'var(--plan-panel)',stroke:'var(--plan-line)'},undefined,g);
+  el('rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:4,fill:'none',stroke:'var(--plan-line)'},undefined,g);
   label(c.x+10,c.y+24,c.label,Math.min(font,22),g);label(c.x+10,c.y+c.h-12,c.value||'All',Math.min(font,22),g);
   el('path',{d:`M${c.x+c.w-25},${c.y+c.h-24} l7,7 7,-7`,fill:'none',stroke:'currentColor','stroke-width':2},undefined,g);
  }

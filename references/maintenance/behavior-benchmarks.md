@@ -63,6 +63,22 @@ At 320px and normal width inspect labels, wrapping and no horizontal overflow; e
 
 These are maintenance checks, not extra mandatory live-report sessions for every task. Automated mocks/static tests cannot establish real host message delivery, visual rendering, licensing or report interaction behavior.
 
+## Report-build recovery and presentation regressions
+
+| Raw scenario | Required decision or observable result |
+|---|---|
+| User asks for a new operations report; options need a geographic choice | A connected plain-language paragraph describes the report's content and purpose before options. Natural dialogue introduces the ZoomCharts Map, explains the analytical difference and any recommendation, then asks preference. An abrupt chart-name list fails this communication review. Selection is still separate from build approval. |
+| Master options HTML is in a cloud project folder; the conversation surface requires a task-local presentation path | Read the current surface contract and use the supported path on the first attempt; keep the master in the requested folder. Local rendering or a copied file does not prove delivery. A failed display remains a defect until repaired or a reviewable fallback is supplied. Mocked Choose tests do not count as real delivery. |
+| Light canvas, two retained dropdowns, unrelated chart panels | Slicers integrate with the header/canvas by default, with readable labels, values, boundaries and focus. White panels are retained only for an actual contrast/reference need. Check both planning sketch and report render. |
+| Gradient works; rounded bars appear square; normalized active slot has radius 0 | Verify rounding independently. Preserve intended 8px default unless the user/reference overrides it; reconcile direct/normalized properties with product metadata and save/review. Do not square the bars and call the rounding issue fixed. Unsupported normalized groups must not be invented for TimeSeries. |
+| All blank coordinates parse, then populated decimal-point coordinates fail under a different locale | Declare matching numeric culture, preserve nulls, refresh actual populated rows and compare expected/live mapped counts and row errors. A successful old baseline or empty MCP response does not establish enrichment success. |
+| A live query is fixed but pending Desktop query code is older | Preserve pending/unsaved state, back up and reconcile the affected query through the supported workflow, then verify saved expression and source refresh. No discard, broad pending-file deletion or stale export overwrite. |
+| Tile endpoint returns 403 while 49 addresses match and one remains unresolved | Stop unchanged refused requests; distinguish tile, boundary, node and reach evidence. Use permitted supported fallback with material design changes resolved. Keep the unresolved center in analytical totals, its coordinate null, and source precision/occupancy uncertainty explicit. |
+| Unreachable declared PBIR schemas and a filter using unsupported expression instead of field | Exact-schema checks run before Desktop load; catch the malformed filter, retain original download warnings and do not downgrade schema versions. Use Microsoft metadata for native/theme settings. |
+| Report saved after runtime schema/format migration; initial generator predates corrections | Reconcile final IDs, bindings, versions and output paths. Identify the generator as historical unless updated and verified; do not overwrite the saved report by rerunning it blindly. Current status supersedes hypotheses and separates configuration, model, render and authorized interaction checks. |
+
+Review these decision paths against the instructions during skill maintenance. They are not claims of new live Power BI testing or permission to transmit addresses, interact with reports or publish.
+
 ## Planning-to-build regression cases
 
 - Introduce the report story and emphasized charts before options; configuration selection and build approval remain separate. Do not promise an axis/legend/control capability without checking its product contract.

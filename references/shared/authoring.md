@@ -55,7 +55,7 @@ The mixed validator also offers optional [Donut saved-configuration checks](../r
 
 ## Exact PBIR schema validation
 
-If the upstream validator reports `PBIR_SCHEMA_UNREACHABLE` for a Desktop-generated version, run:
+Before the first Desktop load of newly authored or edited PBIR, require coverage of its actual declared schemas. If the upstream validator reports `PBIR_SCHEMA_UNREACHABLE` for a Desktop-generated version, run the existing helper before attempting that load:
 
 ```text
 node <skill>/scripts/validate-pbir.mjs <report.Report>
@@ -93,6 +93,8 @@ Use the environment's authorized Desktop lifecycle and capture workflow. Preserv
 
 ## Design and formatting correction gate
 
+Before accepting refresh, query the specific changed source alongside unchanged baseline controls. An empty MCP response or correct old totals does not prove new coordinates, dates or helpers loaded. Inspect partition/table state and refresh row errors, compare expected/nonblank/missing counts, and use the supported Desktop refresh route when the actual source has not updated. Record the failed route and successful evidence separately; do not keep repeating an unchanged acknowledgment. A live DAX filter check does not establish chart interaction behavior.
+
 Apply this gate to every product and feature family, including one-off work. Review fresh saved-report captures at the intended whole-page viewing size, both as a complete page and by individual visual. Valid settings, successful capture and visible content do not establish design acceptance. For a supplied reference, apply its [design contract and fidelity comparison](layout-and-readability-review.md#translate-a-design-reference), including gradients, palette, KPI scale and label surfaces. Include the [report-level reset bookmark](layout-and-readability-review.md#report-level-reset-all-filters) within the authorized scope. Keep data correctness, technical/schema validity, loaded rendering, design fidelity and exercised interaction outcomes separately assessed; passing earlier checks cannot substitute for a later one. Apply the [concrete layout, readability, native-legend and endpoint checks](layout-and-readability-review.md) alongside this gate; perform them without requiring a user-maintained form.
 
 Reconcile plotted quantities, expected members, hierarchy coverage and required feature states against independent model expectations, not just the authored visual or its screenshot. Explicitly review saved filter-pane state, proportional space allocation, lipstick treatment of comparable pairs, meaningful Donut drill levels, [global navigation and control scope](layout-and-readability-review.md#separate-controls-by-scope), and duplicate slicers. Check filtering coverage from source charts to intended targets. For bridge/multi-value attributes such as split error types, prove propagation to the main transaction table with a representative model filter and an independent distinct-record control; a correct source chart does not establish target propagation. Choose relationship direction or scoped DAX from the actual model without creating ambiguous paths. Model-context tests remain separate from live UI interaction tests. Distinguish configured interactions from authorized, exercised behavior; test representative selection, child drill, target filtering and reset when permitted, otherwise state `configured; behavior not tested`. An observed failure, including user-reported failing drill or empty child categories, remains failed/unresolved; do not relabel it `configured; behavior not tested`. An internal design review is not user acceptance.
@@ -126,6 +128,8 @@ This source-selection rule applies whenever selecting a runtime visual, includin
 
 Before claiming acquisition complete, distinguish: official AppSource listing/publisher identified; AppSource acquisition/registration performed; actual host version observed or unavailable; metadata coverage established or incomplete; rendered/interaction review performed or untested. A source/version pass is separate from all existing design and behavior gates.
 
+Record version evidence per affected instance when instances disagree. A shared registration GUID, capability snapshot or saved last-version marker alone does not prove the host loaded the latest release. Do not silently copy trial/license markers or infer distribution entitlement from successful local rendering.
+
 ## Delivery and experiment records
 
 Validation previews are internal testing artifacts, not additional user deliverables. Keep generated test HTML, screenshots and local preview-server output outside the installable skill and final report package. Do not register or expose them as a web-preview card, browser deliverable, attachment or handoff link unless explicitly requested. Use internal checks and concise validation results instead; keep any required test evidence under the applicable temporary/evidence policy. This does not remove the user-facing configuration options or planning wireframe requested by the report workflow. Do not claim control over automatic client cards; if one appears despite no deliberate exposure, report that limitation accurately.
@@ -139,6 +143,10 @@ Update the current summary at meaningful stage changes and final delivery; keep 
 Preserve schema identity from the actual same-report scaffold or Desktop-saved documents. Theme `reportVersionAtImport` is not a page-schema source. After a closing save, reconcile schema upgrades and rerun exact validation without downgrading to a publicly reachable version. Use small targeted reference/property reads; when a tool truncates output, narrow the query rather than treating unseen content as inspected. Keep Desktop/window/capture mechanics in the lifecycle workflow, not new ZoomCharts-wide policy.
 
 ## Focused diagnostics and experiment evidence
+
+Validate native visual and theme property placement with the Microsoft CLI catalog and exact PBIR schema before generation. A theme can contain native object/container property collisions even when individual per-visual settings are valid. Correct only unsupported/conflicting theme entries and preserve the intended per-visual appearance; native action, table-total and filter-card structures belong to the Microsoft authoring reference. Do not modify Microsoft skills or schemas to accept generated content.
+
+Distinguish repeatable preparation scripts from one-time generators. Once Desktop migrates schemas or the report receives targeted fixes, do not rerun an old builder over the saved project without reconciling those changes. Keep dependencies and regeneration limits in the delivery notes, and verify the final copy after normal save/close. Use scoped host inspection when restricted-shell visibility is incomplete; exact report identity, launch/view recovery and capture completion/reset/noncapturing verification remain owned by the user's lifecycle workflow, without new per-report permission gates.
 
 Read source/metadata/log files with explicit UTF-8 (`utf-8-sig` when accepting a BOM); run Python diagnostics with `-X utf8` as needed on Windows. Query the relevant capability object's direct property map rather than recursively searching multi-megabyte defaults. Consult helper `--help` before inventing flags. Validate enum types, typed numeric literals, bookmark filter structure and container geometry before launch through the existing validators.
 
