@@ -26,7 +26,7 @@ class ReportPlanTests(unittest.TestCase):
         self.assertEqual([f['preview'] for f in features], ['map-size', 'map-reach', 'map-pie'])
         self.assertTrue(all(f['missing'] == ['coordinates'] for f in features))
         self.assertIn('natural-earth-vector', result)
-        self.assertIn('Requires geocoding', result)
+        self.assertIn('AI can obtain and validate missing coordinates', result)
 
     def test_empty_panels_and_unlabeled_marks_are_rejected(self):
         for mutate in [lambda p: p.update(data=[]), lambda p: p['data'][0].update(label=''),
@@ -49,6 +49,32 @@ class ReportPlanTests(unittest.TestCase):
         self.assertNotIn('__REPORT_PLAN_DATA__', result)
         self.assertIn('id="zc-report-plan"', result)
         self.assertNotIn('zc-feature-gallery', result)
+
+    def test_controls_reserve_space_and_category_map_requires_matching_key(self):
+        plan=copy.deepcopy(self.plan)
+        plan['controls'][0]['y']=plan['pages'][0]['panels'][0]['y']
+        with self.assertRaisesRegex(ValueError,'overlaps'):renderer.validate(plan)
+        panel=self.plan['pages'][1]['panels'][0];panel['configuration']='category-colors'
+        with self.assertRaisesRegex(ValueError,'legend'):renderer.validate(self.plan)
+        panel['legend']=[{'label':'Basic','color':'#0072B2','shape':'square'}]
+        renderer.validate(self.plan)
+        panel['legend'][0]['image']='javascript:alert(1)'
+        with self.assertRaisesRegex(ValueError,'HTTPS'):renderer.validate(self.plan)
+        panel['legend'][0]={'label':'Service','image':'https://example.org/service.png'}
+        renderer.validate(self.plan)
+
+    def test_scatter_bounds_cannot_silently_drop_points(self):
+        panel=next(p for page in self.plan['pages'] for p in page['panels'] if p['kind']=='scatter')
+        panel['y_axis']={'title':'Rating','min':4,'max':5}
+        with self.assertRaisesRegex(ValueError,'exclude'):renderer.validate(self.plan)
+
+    def test_only_internal_navigation_is_rendered_and_reset_has_an_icon(self):
+        result=renderer.render(self.plan)
+        self.assertNotIn('<nav aria-label="Preview pages">',result)
+        self.assertIn("'data-page-index':i",result)
+        self.assertIn("'data-reset-icon':'true'",result)
+        self.assertIn("if(plan.pages.length>1)",result)
+        self.assertIn("'text-anchor','end'",result)
 
     def test_legacy_combined_input_never_appends_or_embeds_cards(self):
         self.plan.update(self.options)

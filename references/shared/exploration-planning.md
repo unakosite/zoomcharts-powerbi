@@ -6,7 +6,7 @@ Raw workbook/data entry is sufficient for conceptual planning. Do not create a m
 
 ## First-proposal fast path
 
-Before inspection, note the request/start timestamp when experiment timing is requested. Inspect schema, grain, a bounded sample, essential cardinalities and only small aggregates that distinguish plausible configurations. Stop when you can offer useful alternatives; do not reconcile every source table or profile every column by habit. For workbooks, use the bundled dependency loader, read each sheet header once and stream its rows once when a count/aggregate is needed. Unset worksheet dimensions do not establish an empty sheet. Reuse the inspection results in the later wireframe and build.
+Before inspection, note the request/start timestamp when experiment timing is requested. Inspect schema, grain, a bounded sample, essential cardinalities and only small aggregates that distinguish plausible configurations. Stop when you can offer useful alternatives; do not reconcile every source table or profile every column by habit. For workbooks, use the bundled dependency loader, read each sheet header once and stream its rows once when a count/aggregate is needed. Unset worksheet dimensions do not establish an empty sheet. Persist a compact task-owned inspection JSON containing verified schema/grain, counts, relevant aggregates, units and caveats; reuse it in the later wireframe and build rather than relying on conversation memory or rereading the workbook.
 
 Read this reference and [feature-card guidance](feature-cards.md), then only the relevant selected-product sections needed to verify a proposed difference. Use targeted searches and bounded reads instead of loading broad design catalogs, full capabilities/default datasets or unrelated recipes. Consult the required Microsoft planning/design guidance at its actual handoff; defer build-only references, Desktop/CLI/model-host discovery, geocoding and exhaustive reconciliation until needed. Resolve uncertainty early only when it changes feasibility or business meaning; name deferred checks without claiming them passed.
 
@@ -15,6 +15,10 @@ Use the existing renderers and separate example inputs below. Do not create a be
 For experiments record separate timestamps for request/start, inspection complete, options delivered, user selection received and wireframe delivered (or an explicit skipped/not-measured value). Separate agent preparation/rendering time from waiting for the user. Record actual avoidable work; do not reconstruct missing start times or promise a universal speed limit.
 
 ## Configuration choices before layout
+
+Lead with two or three sentences describing the report idea, analytical story and emphasized charts. Then connect the configuration choice to this dataset: for example, “I suggest emphasizing geographic reach and changes in demand, using a Map and Timeline. The map could show demand at each center or its recorded service reach. Which approach would you prefer?” Adapt the wording to the user; do not open with an unexplained option gallery or list every supporting chart. This introduction supplies context, not another approval step.
+
+Check proposed features against the selected product's actual roles/controls before promising them: axis bounds, category legends, breadcrumb availability, filter propagation and bookmark scope. Explain prerequisites or uncertainty rather than inventing settings. Source ratings on a 1–5 scale do not prove the visual can lock that axis range.
 
 Show options only where multiple viable configurations differ in analysis or exploration and user input would help. Usually two or three coherent approaches are enough; this is not a quota. Examples include stacked versus clustered contributions or map nodes versus factual reach versus density-justified cluster composition. Do not offer every chart, every supported feature or a product inventory. Omit a chart with one sensible treatment and any decision already made: make it silently, without a card or explanatory justification. The user can request changes after seeing it in the wireframe.
 
@@ -106,3 +110,9 @@ Use shared correction and authorized lifecycle workflows. Check relevant states:
 - Check requested delivery context: Desktop, service, mobile and static exports are distinct. Static delivery needs context for interactive-only cues.
 
 Run only relevant authorized checks. Report configured, model-tested, rendered and interaction-tested outcomes separately. Missing UI permission does not authorize simulated passes. Handoff should explain a useful report journey, not implementation internals.
+
+## Configuration fidelity before approval and delivery
+
+Apply meaningful-choice discovery to every proposed chart, not just geography: inspect available splits/identities, comparisons, hierarchies, temporal treatments and other useful supported mechanisms. Offer distinct alternatives where user direction helps; do not force a catalog quota or duplicate settled choices. Confirm exact-product support for each defining feature before promising it, including bounds/scales, derived fills, icon formats and geographic reach. Mark unresolved dependencies during planning.
+
+Keep a compact selection-to-delivery mapping in the existing plan/brief using the [proposal contract](proposal-contract.md). Carry explicit choices into each relevant sketch and real visual; do not regenerate layout from an earlier inferred choice. Before showing the wireframe and before handoff, check selected content, navigation hierarchy, bar proportions, gradients and time treatment. If readability requires losing a selected contour/label/feature, improve space, framing and supported styling first, then explicitly resolve the material change. Configuration, rendered appearance and authorized interaction acceptance remain separate.

@@ -38,7 +38,7 @@ def bindings(visual):
     state=body.get('query',{}).get('queryState',{})
     return body,{role:len(entry.get('projections',[])) for role,entry in state.items()}
 
-def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto'):
+def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None):
     if profile not in ('standard','stacked'):raise ValueError('Profile must be standard or stacked.')
     if legend not in ('auto','show','hide'):raise ValueError('Legend must be auto, show or hide.')
     body,counts=bindings(visual)
@@ -46,6 +46,15 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
     if kind and kind.removesuffix('_OrgStore')!=preset['visualType']:
         raise ValueError('Target visual identity differs from the Filter preset; do not apply it to Pin or another product.')
     result=copy.deepcopy(preset);objects=result['objects']
+    # A stable point ID is grain, not an instruction to assign a new hue per ID.
+    # Preserve explicit group/rule/manual color treatments on existing visuals.
+    if preset.get('name')=='scatter-standard':
+        incoming=body.get('objects',{})
+        encoded=any(counts.get(role,0) for role in ('legend','nodeSettingsCategory','nodeColor'))
+        manual=any(re.search(r'(?:colorMode|fillColor|dynamicFillColor)\d*$',key)
+                   for entry in incoming.get('nodes',[]) for key in entry.get('properties',{}))
+        if not encoded and not manual:
+            put(objects,'nodes',colorMode='fixed')
     policy=preset.get('legendPolicy',{})
     series=[role for role in policy.get('comparableSeriesRoles',[]) if counts.get(role,0)]
     categorical=any(counts.get(role,0) for role in policy.get('autoShowRoles',[]))
@@ -131,7 +140,47 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
                 put(objects,f'series{index}',valueLabelsEnabled=enabled)
     elif label_series!='auto':
         raise ValueError('Explicit label-series selection requires a supported bound multi-series product.')
+    if series_treatment not in ('auto','preserve','area','line','columns'):
+        raise ValueError('Unknown series treatment.')
+    single = len(series)==1 and not categorical and profile=='standard'
+    eligible = preset['name'] in ('timeline-standard','timeseries-standard','line-standard')
+    treatment = None
+    if eligible and single:
+        n=int(series[0].removeprefix('Values'))
+        incoming=body.get('objects',{})
+        explicit=setting(incoming,f'series{n}','type') or setting(incoming,'seriesDefault',f'type{n}') or setting(incoming,'seriesDefault','type')
+        if series_treatment=='preserve':
+            treatment=explicit or setting(objects,f'series{n}','type') or setting(objects,'seriesDefault','type')
+        elif series_treatment=='auto':
+            treatment=explicit if explicit in ('columns','referenceLine','area') else 'area'
+        else:treatment=series_treatment
+        if 'seriesDefault' in objects:
+            put(objects,'seriesDefault',type=treatment,**{f'type{n}':treatment,f'customize{n}':True,f'useDefaults{n}':False})
+        put(objects,f'series{n}',type=treatment)
+        if treatment=='area':
+            # Column gradients have their own opaque profile. Area retains its
+            # lighter fill and must not inherit the column endpoint adjustment.
+            put(objects,'fillSettings',gradient='derived',opacity=0,gradientMode='vertical',
+                gradientStep=0,baseColorLightnessAdjustment=50,
+                baseColorHueAdjustment=50,baseColorSaturationAdjustment=50)
+            put(objects,f'series{n}',lineWidth=2,fillColorOpacity=35)
+            if 'seriesDefault' in objects:
+                put(objects,'seriesDefault',lineWidth=2,fillColorOpacity=35,**{f'lineWidth{n}':2,f'fillColorOpacity{n}':35})
+            if series_color:
+                if not re.fullmatch(r'#[0-9A-Fa-f]{6}',series_color):raise ValueError('Series color must be #RRGGBB.')
+                for prop in ('lineColor','fillColor'):
+                    objects[f'series{n}'][0]['properties'][prop]={'solid':{'color':literal(series_color)}}
+    elif series_treatment not in ('auto','preserve') or series_color:
+        raise ValueError('Explicit single-series styling needs one un-split Line, Timeline or TimeSeries measure.')
+    if series_color and treatment!='area':raise ValueError('series-color requires an area treatment.')
+    if preset.get('name') in ('combo-standard','combo-bar-standard','timeline-standard','timeseries-standard'):
+        for role in series:
+            n=int(role.removeprefix('Values'))
+            # A direct slot created by treatment resolution must not fall back
+            # to the manufacturer's square corners when inheritance is disabled.
+            put(objects,f'series{n}',cornerRadius=8)
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
+        'seriesTreatment':treatment,'seriesColor':series_color,
         'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,
         'limits':'Resolved configuration only; validate schema/model and review the rendered report. Existing overrides and generated series still need reconciliation.'}
     return result

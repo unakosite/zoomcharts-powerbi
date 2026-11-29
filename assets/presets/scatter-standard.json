@@ -176,7 +176,8 @@
     "toolbar": "No common show/location container is declared. Keep zoom/fit/reset and drill-up available where meaningful; verify actual controls and plot clearance.",
     "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
     "points": "Resolve point grain, numeric aggregations, label data and density. Adapt visible-size clamps and group overrides without inventing a data-size role. Image nodes require recognizable icons and no underlying fill/outline.",
-    "nodeTypography": "Use the encoded product-specific label size with responsive page scaling. Node magnitude must not make smaller members unreadable or larger members dominate the typography; review suppression, label overlap and point density."
+    "nodeTypography": "Use the encoded product-specific label size with responsive page scaling. Node magnitude must not make smaller members unreadable or larger members dominate the typography; review suppression, label overlap and point density.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

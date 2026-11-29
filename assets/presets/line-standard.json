@@ -132,6 +132,19 @@
           }
         }
       }
+    ],
+    "fillSettings": [
+      {
+        "properties": {
+          "gradient": {
+            "expr": {
+              "Literal": {
+                "Value": "'derived'"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "adaptation": {
@@ -140,7 +153,8 @@
     "coverage": "Review required marks, values and labels at each requested state. Preserve meaningful small-label suppression unless all labels are required.",
     "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
     "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
-    "series": "For requested stacks resolve the stacked profile, which supplies label/totals styling and bound-series stack assignments. Preserve ordinary automatic widths and base label placement otherwise. Requested mixed or percentage stacks require deliberate overrides and review."
+    "series": "For requested stacks resolve the stacked profile, which supplies label/totals styling and bound-series stack assignments. Preserve ordinary automatic widths and base label placement otherwise. Requested mixed or percentage stacks require deliberate overrides and review.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

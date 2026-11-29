@@ -1,6 +1,7 @@
 """Static query identity checks; do not claim model or rendered verification."""
 import copy
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -13,6 +14,16 @@ spec.loader.exec_module(validator)
 
 
 class QueryIdentityTests(unittest.TestCase):
+    def test_timeline_starting_template_exposes_calendar_date_filter_identity(self):
+        template=json.loads((ROOT/'assets/examples/timeline/binding-template.json').read_text(encoding='utf-8'))
+        state=template['query']['queryState']
+        self.assertEqual([p['field']['Column']['Property'] for p in state['Category']['projections']],['Year','Quarter','Month','Day'])
+        projection=state['DateValue']['projections'][0]
+        self.assertEqual(projection['field']['Aggregation']['Function'],3)
+        self.assertEqual(projection['field']['Aggregation']['Expression']['Column']['Property'],'Date')
+        self.assertEqual(projection['nativeQueryRef'],'Earliest Date')
+        self.assertNotEqual(projection['nativeQueryRef'],'Date')
+
     def setUp(self):
         self.field = {'Column': {'Expression': {'SourceRef': {'Entity': 'Calendar'}}, 'Property': 'Date'}}
         self.aggregate = {'Aggregation': {'Expression': copy.deepcopy(self.field), 'Function': 3}}

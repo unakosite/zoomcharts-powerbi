@@ -147,7 +147,7 @@
           "gradient": {
             "expr": {
               "Literal": {
-                "Value": "'solid'"
+                "Value": "'derived'"
               }
             }
           },
@@ -371,7 +371,8 @@
     "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
     "slices": "Review radius, Others cutoff, label precision and grouping against the brief and rendered coverage. Change encoded settings only under the application policy; preserve small slices and required hierarchy coverage.",
     "center": "Empty unless center KPI/targets are requested; use the Donut feature and KPI references.",
-    "labelBackgrounds": "Off unless requested; dynamic slice-derived color at 40% opacity is an authored starting choice, not manufacturer behavior."
+    "labelBackgrounds": "Off unless requested; dynamic slice-derived color at 40% opacity is an authored starting choice, not manufacturer behavior.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

@@ -81,8 +81,17 @@ def validate_intent(preset,cap,source):
         if slug not in ('donut','pie'):require('toolbar','logScale',False)
     if slug in ('timeline','timeseries'):
         require('toolbar','displayPeriod',True);require('toolbar','displayUnit',True)
+    if slug in ('combo','combo-bar','timeline','timeseries','waterfall'):
+        label='Horizontal' if slug=='combo-bar' else 'Vertical'
+        direction=next(e['value'] for e in cap['objects']['fillSettings']['gradientMode']['type']['enumeration'] if e['displayName']==label)
+        for prop,value in [('gradient','derived'),('gradientMode',direction),('opacity',100),('gradientStep',30),
+                           ('baseColorLightnessAdjustment',49),('baseColorHueAdjustment',52),('baseColorSaturationAdjustment',50)]:
+            require('fillSettings',prop,value)
+        for group in objects:
+            if group.startswith('series') and 'cornerRadius' in cap['objects'].get(group,{}) and not any(t in group.lower() for t in ('label','total')):
+                require(group,'cornerRadius',8)
     if slug in ('donut','pie'):
-        require('fillSettings','gradient','solid')
+        require('fillSettings','gradient','derived')
         require('labels','show',True)
         require('labels','placementMode','wrap')
         require('labels','connectorType','strictAngled')
@@ -133,6 +142,9 @@ def validate_intent(preset,cap,source):
             findings.append({'level':'error','path':'legendPolicy.comparableSeriesRoles','message':'Legend series detection misses plotted measures or counts a nonplotted role such as Sequence.'})
         if bool(policy.get('explicitDecisionRequired'))!=(slug=='network'):
             findings.append({'level':'error','path':'legendPolicy.explicitDecisionRequired','message':'Network needs an explicit legend decision; do not infer encoding from node count.'})
+    for group,prop in [('fillSettings','gradient'),('nodes','pieFillMode')]:
+        enums=cap['objects'].get(group,{}).get(prop,{}).get('type',{}).get('enumeration',[])
+        if any(e['value']=='derived' for e in enums):require(group,prop,'derived')
     if slug=='timeseries':
         for index in range(1,26):
             require(f'series{index}','type','line')

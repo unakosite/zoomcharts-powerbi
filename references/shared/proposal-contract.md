@@ -1,0 +1,60 @@
+# Proposal inputs and selected-feature fidelity
+
+Use the existing task-owned plan/brief, not a second approval document. Keep actual selections and their defining features from options through wireframe and build. The latest explicit user choice/correction is authoritative. Selection does not replace Microsoft's build approval.
+
+## Compact mapping
+
+Give relevant panels stable `id` values. `selected_configurations` entries carry `id`, `choice`, `panel_ids` and `required_features`. A panel's `configuration` and `features` describe the actual sketch treatment, not a wish list. For example:
+
+```json
+{
+  "selected_configurations": [{
+    "id": "location-treatment",
+    "choice": "Nodes with source distance contours",
+    "panel_ids": ["locations"],
+    "required_features": ["reach"],
+    "runtime_checks": [{
+      "visual_id": "REPLACE_WITH_REAL_VISUAL_ID",
+      "roles": ["latitude", "longitude", "nodeReachRadius"],
+      "settings": [
+        {"object": "shapeLayer1", "property": "show", "literal": "true"},
+        {"object": "shapeLayer1", "property": "layerType", "literal": "'nodeReach'"}
+      ]
+    }]
+  }]
+}
+```
+
+The example illustrates the mapping structure, not universal role/layer names. Resolve the actual product's field contract, real visual ID, enabled reach layer, distance unit and expected literal values. Check these alongside independent business totals. Before build, omit `runtime_checks`; after build, missing checks remain explicitly unverified. Never declare a feature present solely to satisfy this helper. If the user selected icons, a comparison treatment or a hierarchy, track that feature just as deliberately.
+
+## Structured sketches
+
+Map panels accept `preview_data` with `unit`, `scope`, optional `category_labels` and three representative `locations` (`name`, `value`) matching the bundled sourced geography. They remain illustrative. Other geography needs sourced projected geometry, never fabricated paths or renamed unrelated cities. Reach uses `configuration: "reach"`; categories can use `category-colors` or `category-icons`, with identities explained. The bundled contours are 80 km; do not relabel them as another distance.
+
+Table panels can use aligned columns and rows directly:
+
+```json
+{"kind":"table","columns":["Center","Requests","Rating /5"],
+ "rows":[["Example A",120,4.1],["Example B",95,3.9]]}
+```
+
+Include ordinary panel geometry/title/product/unit fields. Time sketches default to area unless `treatment: "line"` or `"columns"` expresses the approved alternative. Keep values and units representative and explicit. Bar panels wider than 40% of the page need a short `width_reason` based on content or simultaneous comparison.
+
+The template's navigation **inside the canvas** switches pages by pointer or keyboard; there is no duplicate navigation above it. A single-page report has no page-switch controls. Top navigation precedes the title and filters; `navigation.placement: "side"` uses a separate rail. Reset includes its icon at the top-right on the top navigation row (or content header with a side rail), not the slicer row. The preview Reset is illustrative; its report action must be authored and tested as a bookmark. Set `reset:false` only for explicit omission/preservation scope.
+
+Optional `controls` at plan or page level contain `{ "label":"Period", "value":"All", "x":32, "y":132, "w":240, "h":64 }`. They depict slicers; reserve their space and keep panels below them. Panels may include `subtitle`; its height is reserved before plotting. Do not imply preview slicers filter data.
+
+Scatter panels accept `x_axis` and `y_axis`, each with `title`, `min`, `max`; bounds must include source points. These are sketch scales, not proof of equivalent runtime controls. Point labels default to accessible hover titles to avoid collisions; `show_point_labels:true` requests visible labels when legible. Bar value labels reserve a right-aligned column inside the panel.
+
+For category-styled Map sketches, provide `legend` items with `label`, RGB `color` for color/shape encodings, optional `shape` (`circle`, `square`, `triangle`) or `image` (HTTPS or raster data URL). Image-only entries need no invented color. The bundled three representative locations use these symbols in order, cycling if needed; use the same explicit mapping for the sketch marks and legend. This is illustrative geography, not a source join. Images replace swatches. For the actual report follow [Map legend generation](../visuals/map.md#generated-category-legend), using real category identities and observed formatting.
+
+## Review checks
+
+```text
+python <skill>/scripts/review-design.py --plan <task-owned-plan.json>
+python <skill>/scripts/review-design.py --plan <task-owned-plan.json> --report <report.Report>
+```
+
+Errors identify missing selected panels/features and mismatched configured roles/settings. Warnings flag wide bars, possible title-above-navigation and missing runtime fidelity evidence. Geometry detection is a heuristic: review actual native/custom navigation and titles visually, preserve justified exceptions, and do not automatically move visuals. The helper never edits a report or claims rendered/interaction acceptance.
+
+Before wireframe delivery and final handoff, inspect the whole page for navigation hierarchy, selected content, bar allocation, derived fills and single-series area treatment. Explicitly resolve missing selected features or material departures from the brief. Apply all normal schema, source/model, saved-render and authorized-interaction checks separately.

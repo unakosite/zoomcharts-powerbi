@@ -149,7 +149,8 @@
     "toolbar": "Graph/history Back is disabled in this starting profile; enable it if exploration requires it. Network has no declared reset key; do not copy Graph reset or categorical controls.",
     "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
     "graph": "Resolve this product’s distinct topology/hierarchy roles, layout, node/link labels and density. Verify labels and links remain interpretable during authorized expansion; no universal force-layout parameters are imposed.",
-    "nodeTypography": "Use the encoded product-specific label size with responsive page scaling. Node magnitude must not make smaller members unreadable or larger members dominate the typography; review suppression, label overlap and point density."
+    "nodeTypography": "Use the encoded product-specific label size with responsive page scaling. Node magnitude must not make smaller members unreadable or larger members dominate the typography; review suppression, label overlap and point density.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

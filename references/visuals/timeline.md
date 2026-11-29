@@ -52,7 +52,13 @@ Date Hierarchy maps to Grouping role `Category` (up to nine fields); Date Value 
 
 Required initial bindings: `Category` AND `DateValue` AND at least one Series role (`ValuesN`, N = 1–25).
 
-Resolve DateValue as a date-returning aggregate or measure appropriate to the actual model and host contract; a datetime type alone does not establish a valid raw-column binding. An explicit Min aggregation of a calendar date column is a validated starting configuration when it expresses the intended date grain. Match field/queryRef/display names and verify one minimal Timeline with real data before cloning it. Do not assume Min suits every calendar, date measure or host version.
+When target cross-filtering is required, start with an explicit Min aggregation of the calendar date column when it expresses the intended grain, rather than a custom date-returning measure. A measure can return correct dates and chart values without exposing a usable date-column filter identity in the host. This is an observed configuration distinction, not a universal prohibition on date measures. Match field/queryRef/display names and verify one minimal Timeline with real data before cloning it. Do not assume Min suits every calendar or host version. A PBIR DateValue starting projection is:
+
+```json
+{"field":{"Aggregation":{"Expression":{"Column":{"Expression":{"SourceRef":{"Entity":"Calendar"}},"Property":"Date"}},"Function":3}},"queryRef":"Min(Calendar.Date)","nativeQueryRef":"Earliest Date","displayName":"Earliest Date"}
+```
+
+Replace model names with real fields. Date Hierarchy still uses documented numeric calendar components. With authorized interaction tests, drill to a known day, select it and compare a native target table total to independent DAX for that date; then reset and verify Month/range/sorting. Use As Filter=On and a plausible Filter Trigger alone do not establish propagation. Compare daily results to actual source dates, including working-day/sparse-date behavior, rather than dividing a month total by calendar days.
 
 [Minimal binding template](../../assets/examples/timeline/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
 
@@ -73,3 +79,7 @@ Review the actual opening unit and range separately from enabled units, report-r
 If the saved opening unit differs from the requested unit, inspect the effective initial-unit controls, documented `advanced.unitSizePolicy` options and Remember Last Saved Unit setting together. Use supported native controls to establish the intended unit, then verify it after authorized normal save/close/reopen. Do not prescribe one combination as a universal fix or populate internal saved-state/cache properties. Verify enabled-unit navigation, zoom-out and reset separately; correct annual totals do not establish the requested opening state or working Month-to-Year interaction.
 
 Apply the shared typography and mark-proportion rules at the intended page scale. A full-width four-year column view can produce oversized columns even with correct totals; tune supported widths/initial framing or revise the panel allocation and chart treatment. Do not retain that layout merely to demonstrate Year availability. Compare axes and labels with neighboring charts and the page’s KPIs/navigation after every size correction; a larger or smaller Timeline font is not a standalone acceptance target. Select column widths separately for dense monthly single-series views and sparse yearly comparisons. Inspect both extremes before accepting an override; narrowing a four-year comparison must not leave a dense risk chart with unnecessarily thin columns. Preserve the identity of the selected supported comparison treatment for paired values while reviewing the whole-page composition.
+
+## Single-series treatment consistency
+
+Apply the shared single-series area default when no explicit alternative treatment was chosen. Reconcile `seriesDefault.type`, bound `typeN`/inheritance switches and direct `seriesN.type`; a direct line/area setting can lose to a conflicting normalized default. Resolve through the conditional preset helper, then review the intended opening unit, six-month or other source-derived marks, boundary color and derived area fill after save/reopen. Never hard-code this experiment's months or zoom settings as universal defaults.

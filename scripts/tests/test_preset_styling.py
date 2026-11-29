@@ -24,6 +24,72 @@ def intent(data,slug):return checks.validate_intent(data,read(f'references/capab
 def schema(data,slug):return checks.validate_preset(data,read(f'references/capabilities/{slug}.json'))
 
 class StylingTests(unittest.TestCase):
+    def test_column_bar_profile_uses_product_ui_direction_and_effective_radius(self):
+        for slug in ('combo','combo-bar','timeline','timeseries','waterfall'):
+            data=preset(slug);cap=read(f'references/capabilities/{slug}.json');o=data['objects']
+            ui=next(e['displayName'] for e in cap['objects']['fillSettings']['gradientMode']['type']['enumeration'] if e['value']==setting(o,'fillSettings','gradientMode'))
+            self.assertEqual(ui,'Horizontal' if slug=='combo-bar' else 'Vertical')
+            for prop,value in [('opacity',100),('gradientStep',30),('baseColorLightnessAdjustment',49),('baseColorHueAdjustment',52),('baseColorSaturationAdjustment',50)]:
+                self.assertEqual(setting(o,'fillSettings',prop),value)
+            self.assertEqual(setting(o,'seriesDefault' if 'seriesDefault' in o else 'series1','cornerRadius'),8)
+            self.assertEqual(schema(data,slug),[])
+            put(o,'fillSettings',opacity=0)
+            self.assertTrue(any('opacity' in f['path'] for f in intent(data,slug)))
+
+    def test_area_fill_is_separate_from_opaque_column_endpoints(self):
+        for slug in ('timeline','timeseries'):
+            area=resolve_preset(preset(slug),visual(slug))['objects']
+            columns=resolve_preset(preset(slug),visual(slug),series_treatment='columns')['objects']
+            self.assertEqual(setting(area,'fillSettings','opacity'),0)
+            self.assertEqual(setting(area,'fillSettings','baseColorHueAdjustment'),50)
+            self.assertEqual(setting(columns,'fillSettings','opacity'),100)
+            self.assertEqual(setting(columns,'series1','cornerRadius'),8)
+
+    def test_scatter_id_grain_defaults_uniform_but_group_and_manual_colors_survive(self):
+        source=visual('scatter');data=preset('scatter')
+        self.assertEqual(setting(resolve_preset(data,source)['objects'],'nodes','colorMode'),'fixed')
+        for role in ('legend','nodeSettingsCategory','nodeColor'):
+            grouped=copy.deepcopy(source);grouped['query']['queryState'][role]=copy.deepcopy(next(iter(source['query']['queryState'].values())))
+            self.assertIsNone(setting(resolve_preset(data,grouped)['objects'],'nodes','colorMode'))
+        source['objects']={};put(source['objects'],'nodes',colorMode='dynamic')
+        result=resolve_preset(data,source)
+        self.assertIsNone(setting(result['objects'],'nodes','colorMode'))
+        self.assertEqual(setting(source['objects'],'nodes','colorMode'),'dynamic')
+
+    def test_single_series_area_matches_direct_and_normalized_type_and_color(self):
+        for slug in ('timeline','timeseries','line'):
+            with self.subTest(slug=slug):
+                data=preset(slug);source=visual(slug);before=copy.deepcopy((data,source))
+                resolved=resolve_preset(data,source,series_color='#167F7A');objects=resolved['objects']
+                self.assertEqual(setting(objects,'series1','type'),'area')
+                self.assertEqual(setting(objects,'fillSettings','gradient'),'derived')
+                self.assertEqual(objects['series1'][0]['properties']['lineColor'],objects['series1'][0]['properties']['fillColor'])
+                if slug!='timeseries':
+                    self.assertEqual(setting(objects,'seriesDefault','type1'),'area')
+                    self.assertEqual(setting(objects,'seriesDefault','type'),'area')
+                self.assertEqual(schema(resolved,slug),[])
+                self.assertEqual((data,source),before)
+
+    def test_area_default_preserves_columns_split_and_multiple_series(self):
+        source=visual('timeline');source['objects']={};put(source['objects'],'series1',type='columns')
+        self.assertEqual(resolve_preset(preset('timeline'),source)['resolution']['seriesTreatment'],'columns')
+        source=visual('timeline')
+        source['query']['queryState']['Values25']=copy.deepcopy(source['query']['queryState']['Values1'])
+        self.assertIsNone(resolve_preset(preset('timeline'),source,label_series='all')['resolution']['seriesTreatment'])
+        del source['query']['queryState']['Values25']
+        source['query']['queryState']['Legend']=copy.deepcopy(source['query']['queryState']['Category'])
+        self.assertIsNone(resolve_preset(preset('timeline'),source)['resolution']['seriesTreatment'])
+        preserved=resolve_preset(preset('timeline'),visual('timeline'),series_treatment='preserve')
+        self.assertEqual(preserved['resolution']['seriesTreatment'],'columns')
+
+    def test_supported_gradients_and_unsupported_products_are_not_conflated(self):
+        for slug in ('combo','combo-bar','donut','pie','line','timeline','timeseries','network','waterfall'):
+            self.assertEqual(setting(preset(slug)['objects'],'fillSettings','gradient'),'derived')
+        for slug in ('map','shape-map'):
+            self.assertEqual(setting(preset(slug)['objects'],'nodes','pieFillMode'),'derived')
+        for slug in ('scatter','bubble','graph'):
+            self.assertNotIn('fillSettings',preset(slug)['objects'])
+
     def test_named_slice_legend_resolution_respects_labels_and_explicit_choices(self):
         for slug in ('donut','pie'):
             with self.subTest(slug=slug):

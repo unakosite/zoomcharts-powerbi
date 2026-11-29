@@ -21,25 +21,26 @@
           "map-size": {
             "title": "Individual shop locations",
             "benefit": "Compare activity while keeping individual shops easy to select.",
-            "exploration": "Select a shop \u2192 related demand and detail.",
-            "readiness_note": "Requires geocoding before binding actual locations.",
             "recommended": true,
-            "tradeoff": "Recommended starting point for separated shops; inspect overlap at the real page size."
+            "tradeoff": "Recommended starting point for separated shops; inspect overlap at the real page size.",
+            "enrichment_note": "AI can obtain and validate missing coordinates from addresses, with permission where needed."
           },
           "map-reach": {
             "title": "Locations with factual reach",
             "benefit": "Compare documented service distances around each shop.",
-            "exploration": "Select shop \u2192 inspect radius and linked detail.",
-            "readiness_note": "Needs validated coordinates; preserve source distance units.",
-            "tradeoff": "Distance contours may overlap; they do not establish drive time or guaranteed service coverage."
+            "tradeoff": "Distance contours may overlap; they do not establish drive time or guaranteed service coverage.",
+            "enrichment_note": "AI can obtain and validate missing coordinates from addresses, with permission where needed."
           },
           "map-pie": {
             "title": "Cluster composition",
             "benefit": "Show category contributions when dense shop locations need clustering.",
-            "exploration": "Zoom into a cluster \u2192 select an individual shop.",
-            "readiness_note": "Requires coordinates and additive category contributions; use only if actual overlap warrants clustering.",
-            "tradeoff": "Clustering hides individual locations at the opening view; density must justify it."
+            "tradeoff": "Clustering hides individual locations at the opening view; density must justify it.",
+            "enrichment_note": "AI can obtain and validate missing coordinates from addresses, with permission where needed."
           }
+        },
+        "preview_data": {
+          "unit": "requests",
+          "scope": "Baltic illustrative subset; full report geography may differ."
         }
       }
     }

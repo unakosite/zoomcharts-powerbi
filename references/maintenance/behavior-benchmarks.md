@@ -51,3 +51,25 @@ python -B <skill>/scripts/render-feature-cards.py --visual map --mode gallery --
 ```
 
 At 320px and normal width inspect labels, wrapping and no horizontal overflow; exercise every feature/basic action and shortlist/deselect, saved state and incompatible state. Include both light/dark appearances and reduced motion. Validate generated JavaScript, numeric consistency and sourced map framing. Retain failures and distinguish unavailable host-specific state/API checks from actual passes.
+
+## Configuration fidelity and design-default regressions
+
+- Offer useful choices for a categorical comparison, a time chart and a map from suitable fields; omit options for an already selected treatment. Ensure icon/color map examples do not become a map-only discovery rule.
+- Choose source-distance contours. Preserve them in the wireframe and report binding/layer checks; missing contours must fail fidelity even when schemas pass. Readability corrections must not silently delete required labels.
+- Place horizontal navigation before titles/filters, or use a vertical side rail. Flag title-above-top-navigation and an unjustified >40%-page-width horizontal bar.
+- Render compact option cards at 320/736/1024 pixels. Mock the conversational API: Choose submits one option ID/title/question; unavailable/rejected calls must not claim success, and render/resize must never submit.
+- Validate derived fills only on declaring products. Resolve one time/line series as area with matching boundary/fill color; preserve explicit columns, categorical splits and mixed/multi-series intent. Confirm schema correctness, then review dense/light/dark render examples when authoring runtime reports.
+- Resume geographic enrichment including a successful street fallback; preserve unknown precision. Validate a source-derived calendar with both date and ISO-Z text inputs and verify pending queries cannot silently supersede the saved correction.
+
+These are maintenance checks, not extra mandatory live-report sessions for every task. Automated mocks/static tests cannot establish real host message delivery, visual rendering, licensing or report interaction behavior.
+
+## Planning-to-build regression cases
+
+- Introduce the report story and emphasized charts before options; configuration selection and build approval remain separate. Do not promise an axis/legend/control capability without checking its product contract.
+- Use only in-canvas navigation to switch a two-page wireframe by pointer and keyboard; single-page plans have no switches. Reset has its icon in the top-right navigation row, apart from slicers. Render controls/subtitles without panel overlap, and reserve room for full bar value labels and Scatter axes.
+- For a category-styled Map, render the generated legend and matching category colors/shapes/images; reject an omitted legend. Check light/dark contrast and dense labels. Keep the native-legend rule on other products. A raster403 and a working built-in country layer are separate observations, not automatic substitution approval.
+- Resolve columns/bars in all five requested families: radius8px, derived gradient100/30/49/52/50 in opacity/start/lightness/hue/saturation order. Resolve direction by the actual UI enum label; Combo Bar's reversed spelling must not invert horizontal bars. Area remains lighter. Reconcile bound slots and existing overrides.
+- Test Scatter with stable IDs only (uniform fill), then with a meaningful group, color role or manual treatment (preserve it). Check native legend and marks in a real authorized host separately.
+- Validate Timeline's explicit Min(calendar date) projection and distinct query identity; in an authorized report, select a known day and verify target totals against date-filtered DAX. Correct date measures/axis values alone do not prove filtering. Sparse/working-day counts are compared to actual dates.
+- Build a Reset fragment from an intended baseline with descending query sorts and explicit projections. Preserve structural filters. Exercise selections/drill/time state, then check totals plus ranks and saved/reopened behavior; never synthesize internal zoom caches.
+- Regenerating a preview must not duplicate experiment events or change selection times. Final current status resolves/retracts earlier hypotheses and agrees with validation evidence. Reuse minimal source profiles and geocoding fallback caches; keep occupancy/precision and AppSource/source-version distinctions explicit.

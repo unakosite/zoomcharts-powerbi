@@ -40,7 +40,7 @@ def select_features(visual, context=None, mode='planning', limit=None):
     overrides = context.get('configurations', {})
     if not isinstance(overrides, dict) or set(overrides) - valid_ids:
         raise ValueError('configurations must map this product\'s feature IDs to contextual text')
-    text_fields = {'title', 'description', 'benefit', 'exploration', 'readiness_note', 'tradeoff'}
+    text_fields = {'title', 'description', 'benefit', 'exploration', 'readiness_note', 'tradeoff', 'enrichment_note'}
     for feature_id, values in overrides.items():
         if not isinstance(values, dict) or set(values) - (text_fields | {'recommended'}):
             raise ValueError('Unsupported contextual configuration fields')
@@ -71,10 +71,53 @@ def select_features(visual, context=None, mode='planning', limit=None):
     return candidates[:count]
 
 
+def preview_context(context):
+    """Small representative inputs, never inferred business facts or arbitrary HTML."""
+    preview = context.get('preview_data', {})
+    if not isinstance(preview, dict) or set(preview) - {'unit', 'scope', 'locations', 'radius_km', 'category_labels', 'rows'}:
+        raise ValueError('Unsupported preview_data fields')
+    for key in ('unit', 'scope'):
+        if key in preview and (not isinstance(preview[key], str) or not preview[key].strip()):
+            raise ValueError(f'preview_data.{key} must be non-empty text')
+    if 'radius_km' in preview:
+        # Bundled projected contours represent exactly this distance.
+        if preview['radius_km'] != 80:
+            raise ValueError('Bundled contours represent 80 km; supply verified projected geometry for other distances')
+    if 'locations' in preview:
+        rows = preview['locations']
+        if not isinstance(rows, list) or len(rows) != 3:
+            raise ValueError('Bundled geography needs three representative locations in its existing order')
+        expected=json.loads((ASSETS/'baltic-map.json').read_text(encoding='utf-8'))['cities']
+        for row, city in zip(rows,expected):
+            if not isinstance(row, dict) or set(row) != {'name', 'value'} or not isinstance(row['name'], str) or not row['name'].strip():
+                raise ValueError('Preview locations need name and value')
+            if row['name']!=city['name']:
+                raise ValueError('Bundled projected locations must keep their actual city names')
+            import math
+            if isinstance(row['value'], bool) or not isinstance(row['value'], (int, float)) or not math.isfinite(row['value']) or row['value'] < 0:
+                raise ValueError('Preview values must be finite and nonnegative')
+    if 'category_labels' in preview:
+        labels = preview['category_labels']
+        if not isinstance(labels, list) or len(labels) != 3 or any(not isinstance(x, str) or not x.strip() for x in labels):
+            raise ValueError('Provide three illustrative category labels')
+    if 'rows' in preview:
+        import math
+        rows=preview['rows']
+        if not isinstance(rows,list) or not 2<=len(rows)<=4:
+            raise ValueError('Provide 2-4 representative labeled rows')
+        for row in rows:
+            if not isinstance(row,dict) or set(row)!={'label','value'} or not isinstance(row['label'],str) or not row['label'].strip():
+                raise ValueError('Representative rows need label and value')
+            if isinstance(row['value'],bool) or not isinstance(row['value'],(int,float)) or not math.isfinite(row['value']) or row['value']<0:
+                raise ValueError('Representative values must be finite and nonnegative')
+    return preview
+
+
 def render(visual, context=None, mode='planning', limit=None):
     context = {} if context is None else context
     features = select_features(visual, context, mode, limit)
-    data = {'visual': visual, 'question': context.get('question', ''), 'features': features}
+    data = {'visual': visual, 'question': context.get('question', ''), 'features': features,
+            'preview_data': preview_context(context)}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
     # Untrusted question text remains data; never allow script-element termination.

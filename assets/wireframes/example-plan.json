@@ -1,14 +1,256 @@
 {
-  "width": 1920, "height": 1080,
+  "width": 1920,
+  "height": 1080,
   "data_note": "Fictional shop data for template demonstration.",
   "pages": [
-    {"name": "Demand & service mix", "panels": [
-      {"x":32,"y":96,"w":1120,"h":440,"title":"Requests by month","short_title":"Demand","kind":"time","product":"Timeline Filter","unit":"requests · Jan–Jun, illustrative","data":[{"label":"Jan","value":90},{"label":"Feb","value":110},{"label":"Mar","value":100},{"label":"Apr","value":130},{"label":"May","value":150},{"label":"Jun","value":160}]},
-      {"x":1184,"y":96,"w":704,"h":440,"title":"Service mix","kind":"donut","product":"Donut Filter","unit":"share of requests","data":[{"label":"Support","value":60},{"label":"Setup","value":25},{"label":"Repair","value":15}]},
-      {"x":32,"y":568,"w":1856,"h":480,"title":"Country → shop ranking","short_title":"Ranking","kind":"bar","product":"Combo Bar Filter","unit":"requests · drill country → shop","data":[{"label":"Latvia","value":145},{"label":"Lithuania","value":120},{"label":"Estonia","value":95}]}]},
-    {"name":"Locations & capacity","panels":[
-      {"x":32,"y":96,"w":1120,"h":952,"title":"Locations with distance contours","short_title":"Map & reach","kind":"map","product":"Map Filter","unit":"km · requires validated shop coordinates","illustrative":true,"configuration":"reach","description":"Sourced Baltic sketch illustrates the treatment while actual coordinates are prepared."},
-      {"x":1184,"y":96,"w":704,"h":440,"title":"Workload vs rating","short_title":"Workload","kind":"scatter","product":"Scatter Filter","unit":"X: requests/employee · Y: rating /5","data":[{"label":"A","x":30,"value":3.5},{"label":"B","x":50,"value":4.2},{"label":"C","x":70,"value":3.8}]},
-      {"x":1184,"y":568,"w":704,"h":480,"title":"Selected shop detail","short_title":"Details","kind":"table","product":"Native table","unit":"requests · illustrative selection","data":[{"label":"Shop A","value":60},{"label":"Shop B","value":50},{"label":"Shop C","value":35}]}]}
+    {
+      "name": "Demand & service mix",
+      "panels": [
+        {
+          "x": 32,
+          "y": 224,
+          "w": 1120,
+          "h": 349,
+          "title": "Requests by month",
+          "short_title": "Demand",
+          "kind": "time",
+          "product": "Timeline Filter",
+          "unit": "requests · Jan–Jun, illustrative",
+          "data": [
+            {
+              "label": "Jan",
+              "value": 90
+            },
+            {
+              "label": "Feb",
+              "value": 110
+            },
+            {
+              "label": "Mar",
+              "value": 100
+            },
+            {
+              "label": "Apr",
+              "value": 130
+            },
+            {
+              "label": "May",
+              "value": 150
+            },
+            {
+              "label": "Jun",
+              "value": 160
+            }
+          ]
+        },
+        {
+          "x": 1184,
+          "y": 224,
+          "w": 704,
+          "h": 349,
+          "title": "Service mix",
+          "kind": "donut",
+          "product": "Donut Filter",
+          "unit": "share of requests",
+          "data": [
+            {
+              "label": "Support",
+              "value": 60
+            },
+            {
+              "label": "Setup",
+              "value": 25
+            },
+            {
+              "label": "Repair",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "x": 32,
+          "y": 662,
+          "w": 736,
+          "h": 386,
+          "title": "Country → shop ranking",
+          "short_title": "Ranking",
+          "kind": "bar",
+          "product": "Combo Bar Filter",
+          "unit": "requests · drill country → shop",
+          "data": [
+            {
+              "label": "Latvia",
+              "value": 145
+            },
+            {
+              "label": "Lithuania",
+              "value": 120
+            },
+            {
+              "label": "Estonia",
+              "value": 95
+            }
+          ]
+        },
+        {
+          "x": 800,
+          "y": 662,
+          "w": 1088,
+          "h": 386,
+          "title": "Center detail",
+          "short_title": "Details",
+          "kind": "table",
+          "product": "Native table",
+          "unit": "requests · illustrative selection",
+          "data": [
+            {
+              "label": "Shop A",
+              "value": 60
+            },
+            {
+              "label": "Shop B",
+              "value": 50
+            },
+            {
+              "label": "Shop C",
+              "value": 35
+            }
+          ],
+          "columns": [
+            "Center",
+            "Requests",
+            "Rating /5"
+          ],
+          "rows": [
+            [
+              "Example A",
+              120,
+              4.1
+            ],
+            [
+              "Example B",
+              95,
+              3.9
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Locations & capacity",
+      "panels": [
+        {
+          "x": 32,
+          "y": 224,
+          "w": 1120,
+          "h": 824,
+          "title": "Locations with distance contours",
+          "short_title": "Map & reach",
+          "kind": "map",
+          "product": "Map Filter",
+          "unit": "km · requires validated shop coordinates",
+          "illustrative": true,
+          "configuration": "reach",
+          "description": "Sourced Baltic sketch illustrates the treatment while actual coordinates are prepared.",
+          "id": "locations"
+        },
+        {
+          "x": 1184,
+          "y": 224,
+          "w": 704,
+          "h": 349,
+          "title": "Workload vs rating",
+          "short_title": "Workload",
+          "kind": "scatter",
+          "product": "Scatter Filter",
+          "unit": "X: requests/employee · Y: rating /5",
+          "data": [
+            {
+              "label": "A",
+              "x": 30,
+              "value": 3.5
+            },
+            {
+              "label": "B",
+              "x": 50,
+              "value": 4.2
+            },
+            {
+              "label": "C",
+              "x": 70,
+              "value": 3.8
+            }
+          ],
+          "x_axis": {
+            "title": "Requests per employee",
+            "min": 0,
+            "max": 80
+          },
+          "y_axis": {
+            "title": "Rating /5",
+            "min": 1,
+            "max": 5
+          }
+        },
+        {
+          "x": 1184,
+          "y": 662,
+          "w": 704,
+          "h": 386,
+          "title": "Selected shop detail",
+          "short_title": "Details",
+          "kind": "table",
+          "product": "Native table",
+          "unit": "requests · illustrative selection",
+          "data": [
+            {
+              "label": "Shop A",
+              "value": 60
+            },
+            {
+              "label": "Shop B",
+              "value": 50
+            },
+            {
+              "label": "Shop C",
+              "value": 35
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "selected_configurations": [
+    {
+      "id": "location-treatment",
+      "choice": "Locations with source distance contours",
+      "panel_ids": [
+        "locations"
+      ],
+      "required_features": [
+        "reach"
+      ]
+    }
+  ],
+  "navigation": {
+    "placement": "top"
+  },
+  "controls": [
+    {
+      "label": "Period",
+      "value": "All",
+      "x": 32,
+      "y": 132,
+      "w": 240,
+      "h": 64
+    },
+    {
+      "label": "Country",
+      "value": "All",
+      "x": 296,
+      "y": 132,
+      "w": 240,
+      "h": 64
+    }
   ]
 }

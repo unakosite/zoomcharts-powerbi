@@ -61,6 +61,13 @@
                 "Value": "'outside'"
               }
             }
+          },
+          "pieFillMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'derived'"
+              }
+            }
           }
         }
       }
@@ -673,7 +680,8 @@
     "toolbar": "Geographic controls differ from categorical controls; there is no declared common outside-placement key. Verify plot/label clearance.",
     "geography": "Resolve coordinates, quantities, aggregation and actual shape layers. Auto focus is a starting behavior, not proof of complete extents: review settled markers and outside labels after layout at every target panel size. If edges clip, reduce the supported maximum auto-focus zoom or use a deliberate verified framing override for the report; do not author saved internal state. Keep no-data shapes neutral and distinguish them from valid low/zero values. For country-level reporting enable an available built-in world shape layer, subtle fills/boundaries, country selection/filter targets and country-name shape tooltips. Resolve aggregation and test these separately from node behavior when authorized.",
     "images": "For requested images override ordinary-node outlines/fill through this product’s declared controls. Retain outside numerical values unless an image-only exception is intentional.",
-    "outlines": "Ordinary nodes default to no outline. Add a subtle palette-coordinated outline only when separation requires it; avoid strong black/dark outlines by default."
+    "outlines": "Ordinary nodes default to no outline. Add a subtle palette-coordinated outline only when separation requires it; avoid strong black/dark outlines by default.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

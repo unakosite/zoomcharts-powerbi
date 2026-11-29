@@ -4,6 +4,7 @@ import argparse
 import importlib.util
 import json
 import math
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,11 +39,25 @@ def validate(plan, stage='wireframe'):
             raise ValueError('Canvas dimensions must be positive finite numbers')
     if not isinstance(plan.get('pages'), list) or not plan['pages']:
         raise ValueError('Plan needs pages')
+    for choice in plan.get('selected_configurations', []):
+        if not isinstance(choice, dict) or not choice.get('id') or not choice.get('choice') or not choice.get('panel_ids') or not choice.get('required_features'):
+            raise ValueError('Selected configurations need id, choice, panel_ids and required_features')
     for page in plan['pages']:
         if not isinstance(page, dict) or not isinstance(page.get('name'), str) or not page['name'].strip():
             raise ValueError('Every page needs a name')
         if not isinstance(page.get('panels'), list) or not page['panels']:
             raise ValueError('Every page needs populated panels')
+        controls=page.get('controls',plan.get('controls',[]))
+        if not isinstance(controls,list):raise ValueError('Controls must be a list')
+        for control in controls:
+            if not isinstance(control,dict) or not control.get('label') or not all(number(control.get(k)) for k in ('x','y','w','h')):
+                raise ValueError('Controls need a label and finite x/y/w/h geometry')
+            if min(control['x'],control['y'])<0 or min(control['w'],control['h'])<=0 or control['x']+control['w']>plan['width'] or control['y']+control['h']>plan['height']:
+                raise ValueError('Control outside canvas')
+        for i,a in enumerate(controls):
+            for b in controls[:i]:
+                if a['x']<b['x']+b['w'] and a['x']+a['w']>b['x'] and a['y']<b['y']+b['h'] and a['y']+a['h']>b['y']:
+                    raise ValueError('Overlapping controls')
         prior = []
         for panel in page['panels']:
             if not isinstance(panel, dict):
@@ -63,11 +78,32 @@ def validate(plan, stage='wireframe'):
                 if x < a+c and x+w > a and y < b+d and y+h > b:
                     raise ValueError('Overlapping panels')
             prior.append((x, y, w, h))
+            if any(x<c['x']+c['w'] and x+w>c['x'] and y<c['y']+c['h'] and y+h>c['y'] for c in controls):
+                raise ValueError('Control overlaps chart panel')
+            if panel.get('legend'):
+                if panel['kind']!='map' or not isinstance(panel['legend'],list):raise ValueError('Generated legends belong to Map panels')
+                for item in panel['legend']:
+                    if not isinstance(item,dict) or not item.get('label') or (not item.get('image') and not re.fullmatch(r'#[0-9a-fA-F]{6}',item.get('color',''))) or item.get('shape','circle') not in ('circle','square','triangle'):
+                        raise ValueError('Map legend needs labels, RGB colors and supported symbols')
+                    if item.get('image') and not re.match(r'^(https://|data:image/(png|jpeg|webp);base64,)',item['image']):
+                        raise ValueError('Map legend images need HTTPS or a raster data URL')
             if panel['kind'] == 'map':
                 if panel.get('illustrative') is not True:
                     raise ValueError('Bundled map sketch must be explicitly illustrative')
-                if panel.get('configuration') not in ('nodes', 'reach', 'composition'):
-                    raise ValueError('Map sketch needs nodes, reach or composition configuration')
+                if panel.get('configuration') not in ('nodes', 'reach', 'composition', 'category-colors', 'category-icons'):
+                    raise ValueError('Map sketch needs a supported configuration')
+                if (panel['configuration'] in ('category-colors','category-icons','composition') or set(panel.get('features',[])) & {'category-colors','category-icons'}) and not panel.get('legend'):
+                    raise ValueError('Category-styled Map needs a generated legend matching its symbols')
+                if 'preview_data' in panel:
+                    cards.preview_context({'preview_data': panel['preview_data']})
+            elif panel['kind']=='table' and 'columns' in panel:
+                columns, rows = panel['columns'], panel.get('rows')
+                if not isinstance(columns,list) or not columns or any(not isinstance(c,str) or not c.strip() for c in columns):
+                    raise ValueError('Table needs column labels')
+                if not isinstance(rows,list) or not rows or any(not isinstance(row,list) or len(row)!=len(columns) for row in rows):
+                    raise ValueError('Table rows must match columns')
+                if any(not isinstance(v,str) and not number(v) for row in rows for v in row):
+                    raise ValueError('Table cells must be text or finite numbers')
             else:
                 rows = panel.get('data')
                 if not isinstance(rows, list) or not rows:
@@ -79,6 +115,13 @@ def validate(plan, stage='wireframe'):
                         raise ValueError('Sketch values must be finite and nonnegative')
                     if panel['kind'] == 'scatter' and not number(row.get('x')):
                         raise ValueError('Scatter rows need finite x values')
+                if panel['kind']=='scatter':
+                    for axis,key in [('x_axis','x'),('y_axis','value')]:
+                        bounds=panel.get(axis,{})
+                        if bounds and (not isinstance(bounds,dict) or not bounds.get('title') or not all(number(bounds.get(k)) for k in ('min','max')) or bounds['min']>=bounds['max']):
+                            raise ValueError('Scatter axes need title and increasing finite min/max')
+                        if bounds and any(not bounds['min']<=row[key]<=bounds['max'] for row in rows):
+                            raise ValueError('Scatter bounds exclude source points')
                 if panel['kind'] == 'donut' and sum(r['value'] for r in rows) <= 0:
                     raise ValueError('Donut needs a positive whole')
     return plan

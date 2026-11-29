@@ -24,6 +24,10 @@ Use `nodes.minVisibleSize`/`maxVisibleSize` and supported zoom controls for appa
 
 ## Independent axis formatting
 
+Treat point IDs as grain, not automatically as color categories. Without a meaningful group/rule color encoding, start with a uniform marker fill (`nodes.colorMode='fixed'`) using the report's chosen neutral/measure color. The resolver applies this only when no group/color role or explicit manual node color treatment exists. Preserve intentional categorical/rule styling and explain it through this product's native legend. Check group-suffixed overrides and rendered points rather than assuming an unbound Legend means automatic colors are harmless.
+
+Before promising fixed axis bounds, inspect the actual product/version's supported controls. A source rating scale of 1–5 does not establish a fixed 1–5 plotted axis, and auto-zoom can include padding outside that range. Keep source scale, displayed range and verified capability distinct; never invent min/max properties or synthetic points to force the appearance.
+
 When X and Y need individual formatting, enable `valueAxis.configureAxesSeparately=true` before configuring the separate axes through their declared property groups. The shared-axis defaults can otherwise prevent the intended percent formatting from taking effect. Keep scores numeric, establish whether their scale is 0–1 or 0–100, and avoid double scaling. Confirm both rendered axes, units, threshold values and tooltips; saved format strings alone are insufficient evidence.
 
 Semantic point colors need the native legend even without a Legend binding. Use supported group/class settings with meaningful names and matching colors, or report the exact limitation. Do not leave unexplained colors or manufacture a static key.

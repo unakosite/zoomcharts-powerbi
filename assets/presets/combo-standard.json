@@ -116,6 +116,188 @@
                 "Value": "true"
               }
             }
+          },
+          "cornerRadius": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius1": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius2": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius3": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius4": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius5": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius6": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius7": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius8": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius9": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius10": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius11": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius12": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius13": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius14": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius15": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius16": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius17": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius18": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius19": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius20": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius21": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius22": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius23": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius24": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
+          },
+          "cornerRadius25": {
+            "expr": {
+              "Literal": {
+                "Value": "8L"
+              }
+            }
           }
         }
       }
@@ -152,6 +334,61 @@
           }
         }
       }
+    ],
+    "fillSettings": [
+      {
+        "properties": {
+          "gradient": {
+            "expr": {
+              "Literal": {
+                "Value": "'derived'"
+              }
+            }
+          },
+          "gradientMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'vertical'"
+              }
+            }
+          },
+          "opacity": {
+            "expr": {
+              "Literal": {
+                "Value": "100L"
+              }
+            }
+          },
+          "gradientStep": {
+            "expr": {
+              "Literal": {
+                "Value": "30L"
+              }
+            }
+          },
+          "baseColorLightnessAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "49L"
+              }
+            }
+          },
+          "baseColorHueAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "52L"
+              }
+            }
+          },
+          "baseColorSaturationAdjustment": {
+            "expr": {
+              "Literal": {
+                "Value": "50L"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "adaptation": {
@@ -161,7 +398,9 @@
     "features": "Requested dark mode, images, stacking, thresholds and custom tooltips need their own declared properties, dependencies and review.",
     "legend": "Resolve visibility with resolve-preset.py from bindings; use an explicit show/hide decision for encodings not inferable from fields. Inline/left formatting alone does not enable a legend. Review markers and space.",
     "series": "For requested stacks resolve the stacked profile, which supplies label/totals styling and bound-series stack assignments. Preserve ordinary automatic widths and base label placement otherwise. Requested mixed or percentage stacks require deliberate overrides and review.",
-    "stackContrast": "Inside stack labels default to white without a box. Reconcile their contrast with the actual series palette; use per-series label colors where light fills require dark text. Preserve bold outside totals."
+    "stackContrast": "Inside stack labels default to white without a box. Reconcile their contrast with the actual series palette; use per-series label colors where light fills require dark text. Preserve bold outside totals.",
+    "gradients": "Default supported derived-gradient fills; preserve semantic/category colors and explicit treatments. No invented setting for products without this option. Verify contrast and effective fill.",
+    "columnBars": "Columns/bars: radius8px; derived gradient, outer opacity100, start30, lightness49, hue52, saturation50. Direction follows the product UI: vertical columns, horizontal bars. Line/area treatment is separate; reconcile effective series overrides."
   },
   "applicationPolicy": "Resolve the preset from the actual bindings with resolve-preset.py, selecting stacked only when requested and making any required legend decision. Merge only the resolved objects into new matching Filter visuals. Change individual settings only for explicit requirements, intentional existing styling or demonstrated design issues; preserve unrelated defaults and recheck regressions.",
   "typographyPolicy": {

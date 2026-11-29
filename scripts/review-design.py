@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Review plan fidelity and report geometry; warnings never prove rendered usability."""
+import argparse
+import json
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def review(plan=None, report=None):
+    findings=[]
+    def emit(level,code,message):findings.append(dict(level=level,code=code,message=message))
+    panels={}
+    if plan:
+        for page in plan['pages']:
+            for p in page['panels']:
+                if p.get('id') in panels:emit('error','DUPLICATE_PANEL_ID',str(p['id']))
+                if p.get('id'):panels[p['id']]=p
+                if p['kind']=='bar' and p['w']/plan['width']>.4 and not p.get('width_reason'):
+                    emit('warning','WIDE_BAR',f"{p['title']}: exceeds 40% of page width; narrow it or record a content-based reason.")
+        for choice in plan.get('selected_configurations',[]):
+            for panel_id in choice['panel_ids']:
+                p=panels.get(panel_id)
+                if p is None:
+                    emit('error','MISSING_SELECTED_PANEL',f"{choice['choice']}: {panel_id}");continue
+                features=set(p.get('features',[]))
+                if p.get('configuration'):features.add(p['configuration'])
+                missing=set(choice['required_features'])-features
+                if missing:emit('error','SELECTION_NOT_IN_WIREFRAME',f"{choice['choice']}: missing {sorted(missing)}")
+    visuals={}
+    if report:
+        page_paths=list((Path(report)/'definition/pages').glob('*/page.json'))
+        if not page_paths:raise ValueError('Report needs definition/pages/*/page.json; no review performed')
+        for page_path in page_paths:
+            page=read(page_path);rows=[]
+            for path in (page_path.parent/'visuals').glob('*/visual.json'):
+                v=read(path);visuals[v['name']]=v;rows.append(v)
+                if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
+                    emit('warning','WIDE_REPORT_BAR',f"{v['name']}: exceeds 40% of {page.get('displayName',page['name'])}; review the brief's exception reason.")
+            nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']
+            for v in rows:
+                body=v.get('visual',{})
+                if body.get('visualType')!='actionButton':continue
+                texts=[entry.get('properties',{}).get('text',{}).get('expr',{}).get('Literal',{}).get('Value','') for entry in body.get('objects',{}).get('text',[])]
+                if not any('reset' in t.lower() for t in texts):continue
+                pos=v['position']
+                top_nav=[n for n in nav if n['position']['width']>=n['position']['height']]
+                header_y=min((n['position']['y'] for n in top_nav),default=0)
+                if pos['x']+pos['width']<page['width']*.85 or pos['y']>header_y+max(pos['height'],page['height']*.04):
+                    emit('warning','RESET_NOT_IN_HEADER',f"{v['name']}: place Reset at the top-right on the navigation row, apart from slicers, or verify the explicit layout exception.")
+                icons=body.get('objects',{}).get('icon',[])
+                def literal(entry,key):return entry.get('properties',{}).get(key,{}).get('expr',{}).get('Literal',{}).get('Value')
+                visible=any(literal(e,'show')=='true' for e in icons)
+                graphic=any(literal(e,'shapeType') not in (None,"'blank'") or e.get('properties',{}).get('image') for e in icons)
+                if not (visible and graphic):
+                    emit('warning','RESET_ICON_UNVERIFIED',f"{v['name']}: verify a visible reset icon alongside the label; separately drawn icons need visual review.")
+            titles=[v for v in rows if v.get('visual',{}).get('visualType')=='textbox' and v['position']['y']<page['height']*.2]
+            for n in nav:
+                pos=n['position']
+                if pos['width']>=pos['height']:
+                    for t in titles:
+                        if t['position']['y']+t['position']['height']<=pos['y']:
+                            emit('warning','TITLE_ABOVE_NAVIGATION',f"{page.get('displayName',page['name'])}: title/text above horizontal navigation; visually confirm global navigation is topmost.")
+        for choice in (plan or {}).get('selected_configurations',[]):
+            checks=choice.get('runtime_checks',[])
+            if not checks:emit('warning','RUNTIME_FIDELITY_UNVERIFIED',f"{choice['choice']}: add real visual IDs and supported role/property checks after build.")
+            for check in checks:
+                v=visuals.get(check['visual_id'],{}).get('visual',{})
+                if not v:emit('error','MISSING_SELECTED_VISUAL',check['visual_id']);continue
+                for role in check.get('roles',[]):
+                    if not v.get('query',{}).get('queryState',{}).get(role,{}).get('projections'):
+                        emit('error','MISSING_SELECTED_ROLE',f"{choice['choice']}: {role}")
+                for setting in check.get('settings',[]):
+                    entries=v.get('objects',{}).get(setting['object'],[])
+                    values=[e.get('properties',{}).get(setting['property'],{}).get('expr',{}).get('Literal',{}).get('Value') for e in entries if not e.get('selector')]
+                    if setting['literal'] not in values:
+                        emit('error','SELECTED_SETTING_MISMATCH',f"{choice['choice']}: {setting['object']}.{setting['property']}")
+    return dict(errors=sum(f['level']=='error' for f in findings),warnings=sum(f['level']=='warning' for f in findings),findings=findings,
+                limits='Declared plan and PBIR checks only. Inspect saved renders and exercise only authorized interactions; model, schema, visual versions and licenses have separate checks.')
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);a=p.parse_args()
+    if not a.plan and not a.report:p.error('Provide --plan and/or --report')
+    try:
+        result=review(read(a.plan) if a.plan else None,a.report);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+    except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
+
+
+if __name__=='__main__':raise SystemExit(main())

@@ -9,13 +9,56 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "ExampleModel"
+                    "Entity": "ExampleCalendar"
                   }
                 },
-                "Property": "Category"
+                "Property": "Year"
               }
             },
-            "queryRef": "ExampleModel.Category"
+            "queryRef": "ExampleCalendar.Year",
+            "nativeQueryRef": "Year"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Quarter"
+              }
+            },
+            "queryRef": "ExampleCalendar.Quarter",
+            "nativeQueryRef": "Quarter"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Month"
+              }
+            },
+            "queryRef": "ExampleCalendar.Month",
+            "nativeQueryRef": "Month"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleCalendar"
+                  }
+                },
+                "Property": "Day"
+              }
+            },
+            "queryRef": "ExampleCalendar.Day",
+            "nativeQueryRef": "Day"
           }
         ]
       },
@@ -23,16 +66,23 @@
         "projections": [
           {
             "field": {
-              "Measure": {
+              "Aggregation": {
                 "Expression": {
-                  "SourceRef": {
-                    "Entity": "ExampleModel"
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "ExampleCalendar"
+                      }
+                    },
+                    "Property": "Date"
                   }
                 },
-                "Property": "ExampleDateValue"
+                "Function": 3
               }
             },
-            "queryRef": "ExampleModel.ExampleDateValue"
+            "queryRef": "Min(ExampleCalendar.Date)",
+            "nativeQueryRef": "Earliest Date",
+            "displayName": "Earliest Date"
           }
         ]
       },

@@ -92,6 +92,16 @@ Required initial bindings: `latitude` AND `longitude`.
 
 [Minimal binding template](../../assets/examples/map/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
 
+## Generated category legend
+
+Map has no built-in legend in this product contract. When category-based colors, shapes or images are used, **generate an explanatory legend** in both wireframe and finished report. This is the approved Map-specific exception to native-legend preference, not permission to replace other products' native legends.
+
+Build the legend from the same stable category-to-format mapping used for the actual nodes: category label and exact color, shape or image (and meaningful independent outline encoding). Native text/shape/image elements or a suitable native table may provide the report legend; it is explanatory, not an interactive chart filter unless explicitly implemented. Preserve image aspect and readable symbols; don't invent a color swatch for an image-only category. Explain missing/other categories where used. Keep all-category legends or filtered legends deliberately consistent with the active state, and check source mapping, rendered nodes and legend after save/reopen and relevant filters. Omit it when no category encoding is present. Allocate real layout space rather than overlaying marks.
+
+For labels, inspect `nodes.labelLocation`, `nodes.valueLocation` and the applicable inside/outside label cards together. Fixed font mode enables deliberate label sizing; explicitly verify foreground/background contrast, opacity and padding. An inherited white font can disappear on a light basemap. Short display labels must retain stable underlying identity and full names in tooltips/detail. Review dense regions at overview and local zoom, separately counting expected nodes, nonempty labels and readable labels. Do not adopt a universal font/marker size or remove required labels to clear overlap; unresolved occlusion remains a limitation.
+
+For a raster 403/policy error, distinguish provider refusal from failed node data or country geometry. Verify terms, attribution and any required API key from current provider documentation; browser success does not prove Power BI compatibility. Supported `baseLayer.type='none'` with an enabled built-in country layer can serve a country-level overview when consistent with the brief, but loses street detail. Disclose that tradeoff and obtain agreement for material design changes; do not silently acquire another provider account or key. Test reach, labels and filtering independently of tile availability.
+
 ## Acceptance
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.

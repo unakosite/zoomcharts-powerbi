@@ -13,6 +13,21 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_contextual_preview_preserves_geometry_identity_and_rejects_false_distance(self):
+        geo=json.loads((cards.ASSETS/'baltic-map.json').read_text(encoding='utf-8'))
+        rows=[{'name':city['name'],'value':120} for city in geo['cities']]
+        result=cards.render('map',{'features':['map-size'],'preview_data':{'unit':'requests','scope':'Baltic illustrative subset','locations':rows}})
+        self.assertIn('requests',result)
+        rows[0]['name']='Unrelated city'
+        with self.assertRaises(ValueError):cards.render('map',{'preview_data':{'locations':rows}})
+        with self.assertRaises(ValueError):cards.render('map',{'preview_data':{'radius_km':15}})
+
+    def test_type_identity_options_need_real_categories_and_images(self):
+        features=cards.select_features('map',{'available_data':['coordinates','location_id','categories'],
+            'features':['map-category-colors','map-category-icons']})
+        self.assertEqual(features[0]['readiness'],'ready')
+        self.assertEqual(features[1]['missing'],['images'])
+
     def test_all_fourteen_filter_products_have_cataloged_coverage(self):
         products = {p for f in cards.catalog() for p in f['products']}
         self.assertEqual(products, {'donut', 'pie', 'combo', 'combo-bar', 'line', 'scatter',

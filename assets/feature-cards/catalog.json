@@ -596,6 +596,55 @@
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
       ]
+    },
+    {
+      "id": "map-category-colors",
+      "products": [
+        "map"
+      ],
+      "group": "Identity",
+      "title": "Color locations by type",
+      "description": "Give each location type a stable node color.",
+      "benefit": "Recognize the geographic distribution of each type.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "categories"
+      ],
+      "tags": [
+        "geography",
+        "identity"
+      ],
+      "tradeoff": "Keep a native legend and stable category colors across pages.",
+      "preview": "map-types",
+      "sources": [
+        "references/visuals/map.md"
+      ]
+    },
+    {
+      "id": "map-category-icons",
+      "products": [
+        "map"
+      ],
+      "group": "Identity",
+      "title": "Identify location types with icons",
+      "description": "Use a recognizable icon for each location type.",
+      "benefit": "Find types quickly without reading every location label.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "categories",
+        "images"
+      ],
+      "tags": [
+        "geography",
+        "identity"
+      ],
+      "tradeoff": "AI can prepare a small icon mapping; retain readable sizes, fallback images and exact product image-format support.",
+      "preview": "map-icons",
+      "sources": [
+        "references/visuals/map.md"
+      ]
     }
   ]
 }
