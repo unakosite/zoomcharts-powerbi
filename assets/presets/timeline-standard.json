@@ -467,6 +467,13 @@
                     "Value": "true"
                   }
                 }
+              },
+              "cornerRadius": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
               }
             }
           }
@@ -545,6 +552,26 @@
                     "Value": "'normal'"
                   }
                 }
+              },
+              "columnStackRadius": {
+                "expr": {
+                  "Literal": {
+                    "Value": "8L"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "series1": [
+          {
+            "properties": {
+              "cornerRadius": {
+                "expr": {
+                  "Literal": {
+                    "Value": "0L"
+                  }
+                }
               }
             }
           }
@@ -559,7 +586,8 @@
           "stack{n}": "s1",
           "valueLabelsEnabled{n}": true,
           "totalValueLabelsEnabled{n}": true,
-          "includeInStackedValue{n}": true
+          "includeInStackedValue{n}": true,
+          "cornerRadius{n}": 0
         },
         "seriesValueLabelsDefault": {
           "useDefaults{n}": false
@@ -568,7 +596,7 @@
           "useDefaults{n}": false
         }
       },
-      "notes": "Additive stack styling. Center column/bar segment labels; Line retains line-value placement. Keep ordinary base labels unchanged when no stack is requested. Verify inherited/generated series, small-label suppression and one total per stack in the report."
+      "notes": "Additive stack styling. Center column/bar segment labels; Line retains line-value placement. Keep ordinary base labels unchanged when no stack is requested. Verify inherited/generated series, small-label suppression and one total per stack in the report. Outer stack radius 8px; series radius zero keeps segment joins flush. Verify negative and single-segment states in the host."
     }
   },
   "legendPolicy": {

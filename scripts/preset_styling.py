@@ -186,13 +186,14 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
         raise ValueError('Explicit single-series styling needs one un-split Line, Timeline or TimeSeries measure.')
     if series_color and treatment!='area':raise ValueError('series-color requires an area treatment.')
     if preset.get('name') in ('combo-standard','combo-bar-standard','timeline-standard','timeseries-standard'):
+        radius=0 if profile=='stacked' else 8
         for role in series:
             n=int(role.removeprefix('Values'))
             # A direct slot created by treatment resolution must not fall back
             # to the manufacturer's square corners when inheritance is disabled.
-            put(objects,f'series{n}',cornerRadius=8)
+            put(objects,f'series{n}',cornerRadius=radius)
             if 'seriesDefault' in objects:
-                put(objects,'seriesDefault',**{f'cornerRadius{n}':8})
+                put(objects,'seriesDefault',**{f'cornerRadius{n}':radius})
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
         'seriesTreatment':treatment,'seriesColor':series_color,
         'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,

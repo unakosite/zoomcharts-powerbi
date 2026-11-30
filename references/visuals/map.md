@@ -18,7 +18,7 @@ Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) wit
 
 ## Geographic configuration
 
-During planning, offer meaningful category colors and, when useful, category-specific images/icons. Prepare stable mappings and a missing-image fallback through [proactive enrichment](../shared/data-preparation.md#proactive-visualization-enrichment). Use the exact product's image contract: this Map describes URLs, whereas Shape Map describes Base64. Do not promise a Base64 Map binding without runtime evidence of support.
+During planning, when a meaningful category split remains unresolved, offer category colors and category-specific images/icons among the relevant alternatives, preserving explicit selections/skips/delegation. Prepare stable mappings and a missing-image fallback through [proactive enrichment](../shared/data-preparation.md#proactive-visualization-enrichment); missing images are a preparation condition. Use the exact product's image contract: this Map describes URLs, whereas Shape Map describes Base64. Preparation or preview data URLs do not establish a supported Base64 Map binding; verify runtime support before promising it.
 
 Give geography, dense nodes and labels enough panel space. Frame all required nodes, boundaries and reach extents while preserving surrounding context; no fixed zoom or marker size is prescribed. `baseLayer.initialZoom` is an integer in the bundled schema. Geographic zoom is distinct from categorical drilling.
 

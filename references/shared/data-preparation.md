@@ -83,3 +83,9 @@ If a utility table name is reserved on the selected modeling path, choose a supp
 ## Reusable source profile
 
 Persist the first bounded profile with selected-focus aggregates and relevant entity reference attributes, not only portfolio totals. Reuse it for options, wireframes, implementation and reconciliation. Retain entity/reference counts and missing metadata independently of fact participation; unknown attributes stay unknown. Source dates that describe contract boundaries do not establish a monthly spending series. Image preparation should record category mapping, placeholder status, source and runtime encoding checks without changing business facts.
+
+## Preload reconciliation for reference-led sales reports
+
+Keep source facts, planning illustrations and design-example figures distinct. Before build, establish valid key rows (excluding explanatory/note-only rows), actual coverage dates, target grain and active denominators. Overlapping annual target tables are alternative views, not additive facts. Test actual/target context under the intended category/period selections; missing targets are not zero. Verify profit and return definitions against source measures, including shipping or returns where applicable; do not reconstruct them from plausible-looking unit prices/costs without evidence.
+
+Transaction currency codes alone do not establish comparable reporting amounts or authorize FX conversion. Verify units or label supplied reporting units explicitly. Source-supported demo targets remain labelled demo targets. Reconcile requested monthly values independently, including the first/last month, empty future calendar periods and the chosen numeric tolerance. Do not force screenshot KPI percentages or denominators onto source data. Retain original negative values and separate business favorability from mathematical sign.

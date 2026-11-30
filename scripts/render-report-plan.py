@@ -54,12 +54,17 @@ def validate(plan, stage='wireframe'):
             raise ValueError('Canvas dimensions must be positive finite numbers')
     if not isinstance(plan.get('pages'), list) or not plan['pages']:
         raise ValueError('Plan needs pages')
+    for key in ('footer_note', 'data_note'):
+        if key in plan and not isinstance(plan[key], str):
+            raise ValueError('Footer information must be text')
     for choice in plan.get('selected_configurations', []):
         if not isinstance(choice, dict) or not choice.get('id') or not choice.get('choice') or not choice.get('panel_ids') or not choice.get('required_features'):
             raise ValueError('Selected configurations need id, choice, panel_ids and required_features')
     for page in plan['pages']:
         if not isinstance(page, dict) or not isinstance(page.get('name'), str) or not page['name'].strip():
             raise ValueError('Every page needs a name')
+        if 'footer_note' in page and not isinstance(page['footer_note'], str):
+            raise ValueError('Footer information must be text')
         if not isinstance(page.get('panels'), list) or not page['panels']:
             raise ValueError('Every page needs populated panels')
         controls=page.get('controls',plan.get('controls',[]))
@@ -77,6 +82,15 @@ def validate(plan, stage='wireframe'):
         for panel in page['panels']:
             if not isinstance(panel, dict):
                 raise ValueError('Panel must be an object')
+            for key in ('info', 'subtitle'):
+                if key in panel and not isinstance(panel[key], str):
+                    raise ValueError('Panel explanatory info must be text')
+            if panel.get('treatment') == 'overlap':
+                comparison = panel.get('comparison', {})
+                if panel.get('kind') != 'time' or not isinstance(comparison, dict) or not all(isinstance(comparison.get(k), str) and comparison[k].strip() for k in ('label', 'actual_label')):
+                    raise ValueError('Overlap needs a time panel and comparison label/actual_label')
+                if not panel.get('data') or any(not isinstance(d, dict) or not number(d.get('reference_value')) or d['reference_value'] < 0 for d in panel['data']):
+                    raise ValueError('Overlap needs finite nonnegative reference_value for every row')
             if 'number_format' in panel:
                 validate_format(panel['number_format'])
             for axis in ('x_axis', 'y_axis'):

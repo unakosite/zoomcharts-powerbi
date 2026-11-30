@@ -4,9 +4,15 @@ Read for every planning, build or design-review task. This is the authoritative 
 
 ## Separate planning decisions
 
+A reference image settles styling only unless the user explicitly asks for the same content, charts, functionality or setup. Extract palette/surfaces, typography, mark treatment, KPI detail and control composition separately from page questions, measures, chart families and configurations. Never record `reference supplied` as the reason to skip meaningful choices. Existing charts in a redesign and explicitly supplied functional choices retain their intentional scope. Use the [reference fidelity recipes](reference-fidelity.md) before reference-led planning/build/review.
+
 ### Skill-compliant wireframes and user overrides
 
-Apply all applicable sizing, spacing, layout, formatting and other skill rules before presenting the initial wireframe. Approval alone does not turn an agent-created deviation into a user override. If the user deliberately requests a change to the suggested wireframe, that change takes precedence over the corresponding skill rule during implementation; record its affected scope in the existing brief. Preserve all unaffected rules. Correct an accidental planning deviation within the authorized task rather than copying it into the report or treating approval as a waiver. If that correction materially changes the user's intended design, resolve that specific conflict with the user.
+Present the full planning wireframe in grayscale, including marks, surfaces, controls, legends and any images. Use neutral shades, labels and geometry to communicate layout, chart structure, hierarchy and exploration; final palette assignment belongs to report creation. Keep semantic intent (for example adverse status or stable category identity) in the brief without treating illustrative colors as approved RGB values. Feature option cards may demonstrate a color-based mechanism when that is the decision; they do not lock the report palette. Preserve explicit user-supplied brand/color requirements and deliberate exceptions.
+
+Apply applicable sizing, spacing and layout rules before presenting the initial wireframe. During report creation assign and adjust colors using the exact product's supported settings, then check all applicable color rules in saved renders: meaning across pages, category/series identity, shade rank, gradients, contrast and legend agreement. Repeat relevant checks after palette changes and in authorized filtered/drilled states. Do not copy unsuitable sketch colors or declare color acceptance from the wireframe, a DAX hex result or schema validation alone.
+
+Approval alone does not turn an agent-created deviation into a user override. A deliberate user change takes precedence over the affected skill rule; record that scope in the existing brief and preserve unaffected rules. Correct accidental deviations within authorization. Resolve a specific material conflict with the user's intended design when necessary.
 
 Every time a meaningful configuration decision needs the user's input, present illustrated option cards, including later follow-up decisions. Split independent decisions into separate steps:
 
@@ -17,6 +23,10 @@ Every time a meaningful configuration decision needs the user's input, present i
 Do not combine these decision types in one gallery/turn. Preserve settled choices; show cards only for the next unresolved decision. No response or one card selection does not answer other decisions. Do not replay a settled decision or invent a layout choice when only one treatment is useful. Explicit skips, supplied selections and delegated design authority still apply. The full wireframe follows the necessary decisions in a separate reply; Microsoft's locked-spec approval still precedes build.
 
 Use `decision_stage: "setup" | "interactions" | "layout"` in a card context. Planning renderers reject mixed stages; a requested broad capability gallery remains a separate discovery mode. For Graph, full/focus cards are interactions, category identity cards are setup, and dynamic/radial/hierarchy cards are layout illustrations. A layout card does not change settled focus scope, image treatment or data eligibility. Verify hierarchy suitability before recommending a hierarchy arrangement.
+
+### Necessary explanations and their placement
+
+Keep extra explanations in accessible info buttons or a consistent footer at the bottom of the report. Before adding one, ask whether it changes interpretation or enables a decision. Do not scatter free-floating comments between KPIs, filters and charts, or routinely add instructional subtitles to every visual. Omit redundant period notes when start/end dates are already visible in the date slicer. Essential chart titles, units, axis/category/value labels, native legends, controls and breadcrumbs stay with the visual; these are not extra commentary. Prefer native drill/selection cues; put additional instructions in an info control when needed. Material caveats such as an unallocated forecast or an excluded denominator belong in an info button/footer, stated once at the appropriate scope. Do not hide essential identification or rely on pointer hover alone for necessary information. Preserve explicit user exceptions.
 
 ## Paired visuals and Graph planning
 

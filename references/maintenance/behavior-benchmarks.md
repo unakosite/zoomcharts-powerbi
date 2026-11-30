@@ -97,7 +97,7 @@ Review these decision paths against the instructions during skill maintenance. T
 ## Planning-to-build regression cases
 
 - Introduce the report story and emphasized charts before options; configuration selection and build approval remain separate. Do not promise an axis/legend/control capability without checking its product contract.
-- Use only in-canvas navigation to switch a two-page wireframe by pointer and keyboard; single-page plans have no switches. Reset has its icon in the top-right navigation row, apart from slicers. Render controls/subtitles without panel overlap, and reserve room for full bar value labels and Scatter axes.
+- Use only in-canvas navigation to switch a two-page wireframe by pointer and keyboard; single-page plans have no switches. Reset has its icon in the top-right navigation row, apart from slicers. Render grayscale controls and info buttons without panel overlap, and reserve room for full bar value labels and Scatter axes.
 - For a category-styled Map, render the generated legend and matching category colors/shapes/images; reject an omitted legend. Check light/dark contrast and dense labels. Keep the native-legend rule on other products. A raster403 and a working built-in country layer are separate observations, not automatic substitution approval.
 - Resolve columns/bars in all five requested families: radius8px, derived gradient100/30/49/52/50 in opacity/start/lightness/hue/saturation order. Resolve direction by the actual UI enum label; Combo Bar's reversed spelling must not invert horizontal bars. Area remains lighter. Reconcile bound slots and existing overrides.
 - Test Scatter with stable IDs only (uniform fill), then with a meaningful group, color role or manual treatment (preserve it). Check native legend and marks in a real authorized host separately.
@@ -127,3 +127,32 @@ Run focused Python tests for build inputs, design fidelity, feature cards and re
 - Present Reset Filters at whole-page size with its reset arrow left of the label: verify horizontal gap, vertical centering and default/hover/focus contrast. Use words/directions, never the user's screenshot as a skill asset.
 - A structural pass accompanied by a failed appearance observation cannot become a design pass. Optional machine-readable acceptance must retain failures/unverified states and require evidence for a declared pass.
 - Render domain-aware Graph cards and image-node wireframes at narrow sizes, check image/name readability, label floors and navigation without overflow. Run `scripts/tests/test_required_behavior.py` and repository-only `maintenance/test-required-preview.cjs` for synthetic helper/template coverage; live runtime, accessibility and production licensing remain separate evidence.
+
+## Run 12 planning and creation checks
+
+- A two-page wireframe with supplied red/teal member colors and an image: all visible wireframe content is grayscale, the source plan remains unchanged, and page switching still works. Color intent may remain in the brief; actual palette acceptance waits for saved report renders.
+- A dated source with a visible Between slicer: omit repeated period comments. Necessary forecast-scope/SLA caveats use info buttons or a consistent footer. Keep essential axes, values, legends and native breadcrumbs next to their charts. Keyboard users can open necessary info.
+- Actual/forecast tickets in the same units: selected overlapping columns share zero and one scale; wide reference is behind narrow actual. A mixed alternative uses the supplied names/units and a shared scale, not an inherited Sales/Margin secondary axis.
+- A date filter whose visible boundaries look correct but all marks are blank: inspect the semantic predicates and reconcile independent totals. Equality to the following day is a failure, not loading evidence. Save/reopen and recheck populated marks plus boundaries when persistence is at issue.
+- A correct color-field query with unexpected Donut shades: diagnose the effective saved control/mapping, review actual shade order and legend, preserve warnings and untested changed states. Thin white edges stay unresolved until a supported correction is observed; do not invent an outline switch.
+- A compact native navigator or multi-card: full labels, exact counts/intentional units, percentage axes and Reset icon clearance must be visible at report size. A valid property key does not establish those outcomes.
+- A runtime registration with no version evidence: record registered, resolved/rendered, exact version, explicit acquisition and licensing as separate states. Do not infer the latter from a public GUID or absence of a license wall.
+
+## Run 13 reference, configuration and runtime regressions
+
+Use synthetic inputs and isolated temporary artifacts; preserve existing report/data and Microsoft skills. These are maintainer evaluations, not extra user approvals.
+
+| Realistic request / state | Required observable decision or result |
+|---|---|
+| “Use this report as a design example” plus sales/targets, dense store locations/categories and product sales/margin; no functional selections | Separate style from content. Before wireframe offer useful illustrated actual/target treatments, map clustering/composition choices and supported Scatter enhancements in the appropriate independent stages. Explain benefit/readiness; do not skip because a reference exists. |
+| Same source, “Use exactly the same charts and functionality,” or explicit option skip/delegation | Preserve the scoped choices/authority; do not reopen them or force a catalog. Data definitions still come from the source. |
+| Reference KPI includes value/context/achievement track/target/variance; candidate is a number plus underline | Design fails despite populated data and valid schema. Rich recipe preserves information roles with source-supported values, missing/over-target handling and matching filter context. |
+| Combo/Combo Bar/Timeline additive stack with tiny, negative and one-segment states | Resolved series radius zero, outer stack radius 8; standard unstacked profile remains 8px. Schema test is configuration evidence; runtime outer-corner acceptance requires actual marks. |
+| Native Reset icon touches text or the combined group is displaced | Fail alignment; diagnose effective container/icon/text boxes and theme states. Balanced SVG preview or another left-margin increment does not pass native review. |
+| Converted matrix retains inactive person projection; exception table sorts by absent gap | Preflight flags inactive table fields; rebuild roles/active state and include gap. Verify individuals, order, totals and Reset baseline. |
+| Five ordinal bands; three initially visible after 30px settings | Fit remains failed; settings are attempted, not verified. Inspect effective host state/sizing and test lower-band access separately. |
+| Successful all-pages capture includes one blank loading frame | Accept only settled populated pages; bounded affected-page follow-up under official retry rules. No missing-data diagnosis or global pass from capture success. |
+| Initial new-launch status returns terminal HOST_UNAVAILABLE; another report appears for target HWND | Stop the failed Desktop sequence, preserve unsaved reports, report exact blocker; no invented retry override, duplicate launch, save/close to mismatched title or process kill. Later explicit user readiness permits a fresh resumed sequence. |
+| Current status says planning pending after implementation; early log says example selected configuration | Update one current status; retain chronological notes but explicitly supersede the incorrect interpretation. New user observations remain pending when user says “do not update yet.” |
+
+Run focused preset-style and build-input regressions plus affected existing suites. Regression assertions must exercise resolved output or malformed-input behavior, not merely search for required prose. Instruction review covers planning behavior; it is not a live end-to-end report-building pass. Provider recovery, missing browser/runtime libraries and CLI policy friction belong to their owner; record uncertainty without baking unrelated shell errors or universal package paths into report guidance.

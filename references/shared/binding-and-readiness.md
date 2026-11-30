@@ -4,6 +4,10 @@ Before binding, use [data-preparation recipes](data-preparation.md) for grain, t
 
 ## Establish a minimal valid query
 
+Before first host load run `check-build-inputs.py --model-metadata <compact-metadata.json> --report <report.Report>` for model-name collisions and known input mistakes. Inspect generated M identifiers: percent-bearing columns require quoted identifiers such as `[#"Discount %"]`. Use Microsoft's model validation for actual M/DAX semantics; this helper is not an M parser.
+
+When converting a matrix to a native table, rebuild roles/projections and reconcile every active flag, hierarchy setting, measure and sort field against native metadata. Changing `visualType` alone can retain a collapsed/team-only result. Exception tables should open at useful individual detail, include the gap measure used for sorting, and retain stable identity/context for duplicate display names. Reconcile visible order and totals, then after Reset where authorized.
+
 Resolve the exact product, variant, role mapping and package metadata. Start with required roles and real model fields; verify one minimal instance before repeating it across pages. Keep `field`, `queryRef` and `nativeQueryRef` at their declared locations. Different expressions need distinct native query names; repeated use of the same expression across roles need not create a second identity. A field label, an aggregate and a field-parameter projection are different concepts.
 
 Use the [point-chart identity checks](point-chart-review.md#entity-identity-and-aggregation-diagnosis) for Bubble/Scatter and the [Timeline contract](../visuals/timeline.md#package-verified-binding-contract) for temporal axes. Check Open/Close or other date relationships deliberately. Whole-record financial or effort totals grouped by an opening date describe cohorts; snapshot measures need an explicit snapshot date and filter policy. Do not infer event-period revenue, effort or backlog semantics from a date binding.

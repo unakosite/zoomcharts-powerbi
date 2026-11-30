@@ -13,6 +13,16 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_contextual_comparisons_validate_series_and_matching_finite_values(self):
+        preview = {'rows': [{'label': 'Jan', 'value': 24}, {'label': 'Feb', 'value': 19}],
+                   'series_labels': ['Actual tickets', 'Forecast tickets'], 'unit': 'tickets',
+                   'reference_values': [30, 28], 'secondary_values': [30, 28], 'secondary_axis': 'shared'}
+        self.assertEqual(cards.preview_context({'preview_data': preview}), preview)
+        for key, bad in [('reference_values', [30]), ('secondary_values', [True, 4]),
+                         ('secondary_axis', 'automatic'), ('series_labels', ['Actual'])]:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                cards.preview_context({'preview_data': dict(preview, **{key: bad})})
+
     def test_category_map_options_survive_limit_and_missing_images(self):
         context = {'available_data':['categories','coordinates','location_id','size'],
                    'features':['map-size']}

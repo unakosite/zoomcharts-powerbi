@@ -46,9 +46,22 @@ def check(model=None, report=None):
                     walk(child, f'{path}[{index}]', source)
         for source in (folder / 'bookmarks').glob('*.bookmark.json'):
             walk(json.loads(source.read_text(encoding='utf-8-sig')), '$', source)
+        for source in (folder / 'pages').glob('*/visuals/*/visual.json'):
+            visual = json.loads(source.read_text(encoding='utf-8-sig')).get('visual', {})
+            if visual.get('visualType') != 'tableEx':
+                continue
+            state = visual.get('query', {}).get('queryState', {})
+            inactive = [p.get('queryRef', '<unnamed>')
+                        for p in state.get('Values', {}).get('projections', [])
+                        if p.get('active') is False]
+            if inactive:
+                findings.append({'code': 'TABLE_INACTIVE_PROJECTIONS', 'level': 'warning',
+                                 'file': str(source), 'fields': inactive,
+                                 'message': 'Check intended table fields after matrix conversion; inactive projections may suppress detail. No automatic mutation.'})
     if model is None and report is None:
         raise ValueError('Provide model metadata and/or a report')
-    return {'errors': len(findings), 'findings': findings,
+    return {'errors': sum(f.get('level', 'error') == 'error' for f in findings),
+            'warnings': sum(f.get('level') == 'warning' for f in findings), 'findings': findings,
             'limits': 'Input checks only; Microsoft model, PBIR and theme validation remain required.'}
 
 

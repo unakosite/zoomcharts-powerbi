@@ -19,6 +19,27 @@ inputs = load('check-build-inputs')
 
 
 class BuildInputsTests(unittest.TestCase):
+    def test_matrix_conversion_inactive_person_is_reported_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            report=Path(temp)
+            folder=report/'definition/pages/a/visuals/people'
+            folder.mkdir(parents=True)
+            path=folder/'visual.json'
+            body={'visual':{'visualType':'tableEx','query':{'queryState':{'Values':{'projections':[
+                {'queryRef':'People.Team','active':True},
+                {'queryRef':'People.Person','active':False},
+                {'queryRef':'Sales.Gap'}]}}}}}
+            path.write_text(json.dumps(body))
+            before=path.read_bytes()
+            result=inputs.check(report=report)
+            self.assertEqual(result['errors'],0)
+            self.assertEqual(result['warnings'],1)
+            self.assertEqual(result['findings'][0]['fields'],['People.Person'])
+            self.assertEqual(path.read_bytes(),before)
+            body['visual']['query']['queryState']['Values']['projections'][1]['active']=True
+            path.write_text(json.dumps(body))
+            self.assertEqual(inputs.check(report=report)['warnings'],0)
+
     def test_capture_destinations_and_scope_without_side_effects(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

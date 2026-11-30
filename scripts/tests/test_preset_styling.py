@@ -24,6 +24,26 @@ def intent(data,slug):return checks.validate_intent(data,read(f'references/capab
 def schema(data,slug):return checks.validate_preset(data,read(f'references/capabilities/{slug}.json'))
 
 class StylingTests(unittest.TestCase):
+    def test_stacked_corners_are_outer_only_for_categories_and_multiple_measures(self):
+        for slug in ('combo','combo-bar','timeline'):
+            for split in ('category','measures'):
+                source=visual(slug)
+                role='Legend' if split=='category' else 'Values2'
+                source['query']['queryState'][role]=copy.deepcopy(source['query']['queryState']['Values1'])
+                before=copy.deepcopy(source)
+                resolved=resolve_preset(preset(slug),source,profile='stacked')
+                o=resolved['objects']
+                self.assertEqual(setting(o,'stacks','columnStackRadius'),8)
+                self.assertEqual(setting(o,'seriesDefault','cornerRadius'),0)
+                for bound in resolved['resolution']['boundComparableSeries']:
+                    n=bound.removeprefix('Values')
+                    self.assertEqual(setting(o,'series'+n,'cornerRadius'),0)
+                    self.assertEqual(setting(o,'seriesDefault','cornerRadius'+n),0)
+                self.assertEqual(schema(resolved,slug),[])
+                self.assertEqual(source,before)
+                plain=resolve_preset(preset(slug),visual(slug))['objects']
+                self.assertEqual(setting(plain,'series1','cornerRadius'),8)
+
     def test_bound_radius_survives_normalized_slot_precedence(self):
         for slug in ('combo','combo-bar','timeline'):
             source=visual(slug)

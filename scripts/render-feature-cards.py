@@ -136,9 +136,9 @@ def select_features(visual, context=None, mode='planning', limit=None):
 def preview_context(context):
     """Small representative inputs, never inferred business facts or arbitrary HTML."""
     preview = context.get('preview_data', {})
-    if not isinstance(preview, dict) or set(preview) - {'unit', 'scope', 'locations', 'radius_km', 'category_labels', 'rows', 'graph_group_labels', 'graph_node_labels', 'graph_images'}:
+    if not isinstance(preview, dict) or set(preview) - {'unit', 'scope', 'locations', 'radius_km', 'category_labels', 'rows', 'graph_group_labels', 'graph_node_labels', 'graph_images', 'series_labels', 'reference_values', 'secondary_values', 'secondary_unit', 'secondary_axis'}:
         raise ValueError('Unsupported preview_data fields')
-    for key, count in [('graph_group_labels', 2), ('graph_node_labels', 6), ('graph_images', 2)]:
+    for key, count in [('series_labels', 2), ('graph_group_labels', 2), ('graph_node_labels', 6), ('graph_images', 2)]:
         if key not in preview:
             continue
         values = preview[key]
@@ -149,7 +149,7 @@ def preview_context(context):
             for value in values:
                 if not re.fullmatch(r'data:image/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}', value):
                     raise ValueError('Graph preview images must be embedded raster data URLs')
-    for key in ('unit', 'scope'):
+    for key in ('unit', 'scope', 'secondary_unit'):
         if key in preview and (not isinstance(preview[key], str) or not preview[key].strip()):
             raise ValueError(f'preview_data.{key} must be non-empty text')
     if 'radius_km' in preview:
@@ -183,6 +183,15 @@ def preview_context(context):
                 raise ValueError('Representative rows need label and value')
             if isinstance(row['value'],bool) or not isinstance(row['value'],(int,float)) or not math.isfinite(row['value']) or row['value']<0:
                 raise ValueError('Representative values must be finite and nonnegative')
+    if preview.get('secondary_axis', 'secondary') not in ('shared', 'secondary'):
+        raise ValueError('secondary_axis must be shared or secondary')
+    for key in ('reference_values', 'secondary_values'):
+        if key not in preview:
+            continue
+        import math
+        values = preview[key]
+        if not isinstance(values, list) or len(values) != len(preview.get('rows', [0]*4)) or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or x < 0 for x in values):
+            raise ValueError(f'{key} must match row count with finite nonnegative values')
     return preview
 
 

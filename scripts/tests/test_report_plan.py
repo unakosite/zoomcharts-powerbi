@@ -14,6 +14,21 @@ spec.loader.exec_module(renderer)
 
 
 class ReportPlanTests(unittest.TestCase):
+    def test_overlap_rejects_missing_or_invalid_reference_without_mutating_input(self):
+        plan = json.loads((ROOT / 'assets/wireframes/example-plan.json').read_text(encoding='utf-8'))
+        panel = next(p for page in plan['pages'] for p in page['panels'] if p['kind'] == 'time')
+        panel.update(treatment='overlap', comparison={'actual_label': 'Requests', 'label': 'Baseline'})
+        with self.assertRaisesRegex(ValueError, 'reference_value'):
+            renderer.validate(plan)
+        for row in panel['data']:
+            row['reference_value'] = row['value'] * 1.5
+        before = copy.deepcopy(plan)
+        renderer.render(plan)
+        self.assertEqual(plan, before)
+        panel['data'][0]['reference_value'] = float('nan')
+        with self.assertRaisesRegex(ValueError, 'reference_value'):
+            renderer.validate(plan)
+
     def setUp(self):
         self.plan = json.loads((ROOT / 'assets/wireframes/example-plan.json').read_text(encoding='utf-8'))
         self.options = json.loads((ROOT / 'assets/wireframes/example-options.json').read_text(encoding='utf-8'))

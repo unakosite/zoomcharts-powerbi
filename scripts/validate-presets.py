@@ -159,6 +159,10 @@ def validate_intent(preset,cap,source):
         require('seriesTotalValueLabelsDefault','fontStyleBold',True,stack,'conditionalProfiles.stacked.objects')
         require('seriesTotalValueLabelsDefault','valueLabelPosition','outsideTop',stack,'conditionalProfiles.stacked.objects')
         require('stacks','mode','normal',stack,'conditionalProfiles.stacked.objects')
+        if slug in ('combo','combo-bar','timeline'):
+            require('stacks','columnStackRadius',8,stack,'conditionalProfiles.stacked.objects')
+            require('seriesDefault','cornerRadius',0,stack,'conditionalProfiles.stacked.objects')
+            require('series1','cornerRadius',0,stack,'conditionalProfiles.stacked.objects')
     for prefix,scope in [('objects',objects),*[(f'conditionalProfiles.{name}.objects',profile['objects']) for name,profile in preset.get('conditionalProfiles',{}).items()]]:
         for group in scope:
             if group.startswith(('seriesValueLabels','seriesTotalValueLabels')) and setting(scope,group,'backgroundColorOpacity')==0:
@@ -185,8 +189,15 @@ def validate_scenarios(root,preset,cap):
             if actual!=expected_legend:
                 findings.append({'level':'error','path':name+':legend','message':f'Expected legend visibility {expected_legend!r}; got {actual!r}.'})
             if profile=='stacked':
+                if slug in ('combo','combo-bar','timeline'):
+                    if setting(resolved['objects'],'stacks','columnStackRadius')!=8:
+                        findings.append({'level':'error','path':name+':stacks.columnStackRadius','message':'Round outer stack corners, not internal joins.'})
                 for role in resolved['resolution']['boundComparableSeries']:
                     index=role.removeprefix('Values')
+                    if slug in ('combo','combo-bar','timeline'):
+                        for group,prop in [('series'+index,'cornerRadius'),('seriesDefault','cornerRadius'+index)]:
+                            if setting(resolved['objects'],group,prop)!=0:
+                                findings.append({'level':'error','path':name+':'+group+'.'+prop,'message':'Stack segment radius must remain zero after resolution.'})
                     for prop,value in [('display','stacked'),('stack','s1'),('valueLabelsEnabled',True),('totalValueLabelsEnabled',True),('includeInStackedValue',True)]:
                         if setting(resolved['objects'],'seriesDefault',prop+index)!=value:
                             findings.append({'level':'error','path':name+':'+prop+index,'message':'Bound stack series does not inherit the required resolved styling.'})
