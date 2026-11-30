@@ -29,6 +29,21 @@ class ReportPlanTests(unittest.TestCase):
         self.assertIn('natural-earth-vector', result)
         self.assertIn('AI can obtain and validate missing coordinates', result)
 
+    def test_organizational_cards_keep_roles_counts_and_valid_identity(self):
+        plan=json.loads((ROOT/'assets/wireframes/example-organizational-plan.json').read_text())
+        self.assertIs(renderer.validate(plan),plan)
+        graph=next(p for p in plan['pages'][0]['panels'] if p['kind']=='graph')
+        for change in [{'node_type':'unsupported'},{'nodes':[dict(graph['nodes'][0],child_count=True)]},
+                       {'nodes':[dict(graph['nodes'][0],role=42)]}]:
+            candidate=copy.deepcopy(plan)
+            next(p for p in candidate['pages'][0]['panels'] if p['kind']=='graph').update(change)
+            with self.subTest(change=change),self.assertRaises(ValueError):renderer.validate(candidate)
+        donut=next(p for p in plan['pages'][0]['panels'] if p['kind']=='donut')
+        donut['category_identification']='both'
+        with self.assertRaisesRegex(ValueError,'category_identification'):renderer.validate(plan)
+        donut['category_identification']='legend';donut['data'][0]['color']='javascript:invalid'
+        with self.assertRaisesRegex(ValueError,'color'):renderer.validate(plan)
+
     def test_explicit_precision_and_invalid_formats(self):
         panel=self.plan['pages'][0]['panels'][0]
         panel['number_format']={'decimals':2,'prefix':'€','scale':1000,'suffix':'K'}

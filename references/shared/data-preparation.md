@@ -4,6 +4,8 @@ Use before binding or when diagnosing totals, missing entities or filter propaga
 
 ## Route by data shape
 
+Retain a compact reusable profile: row/entity/assignment counts, eligible populations, categories/ranges, duplicate identities, missing endpoints and large-payload presence/decoding summaries. Suppress raw Base64, binary and long text from samples. For organizational relationships, preserve person and assignment identities separately, resolve multi-role managers against supporting source attributes, and keep absent manager records explicitly context-only. Validate cycles, self-links and endpoint identities, not just counts. Exclude vacancies/structural units from employee score denominators unless the measure definition says otherwise; preserve genuine scores above 100% and do not invent time fields or classifications.
+
 | Family | Prepare and verify |
 |---|---|
 | Donut / Pie | Category levels, eligible numeric measure and meaningful whole; Others reconciliation and supported numeric domain. Donut reference/KPI inputs use their own recipe. |

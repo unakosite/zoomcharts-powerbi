@@ -29,6 +29,10 @@ The example illustrates the mapping structure, not universal role/layer names. R
 
 ## Structured sketches
 
+The initial sketch follows the [wireframe precedence rule](required-behavior.md#skill-compliant-wireframes-and-user-overrides). Record deliberate user overrides with their affected panel/rule in the existing brief; do not invent an override from ordinary approval. For organizational Graph sketches use `kind:"graph", node_type:"card"`, stable node IDs, name in `label`, optional `role` and embedded raster `image`, normalized `x`/`y`, and explicit `links`. Badges derive distinct direct children in the illustrative links; optional nonnegative `child_count` depicts a source-supported full count when the sketch is only a subset. These are illustrations, not runtime badges or interaction tests. See [the fictional organizational example](../../assets/wireframes/example-organizational-plan.json).
+
+Donut sketches accept `category_identification:"legend"` for an identifying top-inline legend with values/percentages beside slices and no repeated category names there. `"slices"` retains slice-led identification; use `label_layout:"outside"` where appropriate. Data rows may specify an RGB `color` to carry semantic mapping into both marks and legend. These sketch options do not establish actual runtime selectors. Plan suitable container proportions before rendering; inspect ring, legend and label balance rather than stretching panels to fit a template.
+
 Map panels accept `preview_data` with `unit`, `scope`, optional `category_labels` and three representative `locations` (`name`, `value`) matching the bundled sourced geography. They remain illustrative. Other geography needs sourced projected geometry, never fabricated paths or renamed unrelated cities. Reach uses `configuration: "reach"`; categories can use `category-colors` or `category-icons`, with identities explained. The bundled contours are 80 km; do not relabel them as another distance.
 
 Table panels can use aligned columns and rows directly:

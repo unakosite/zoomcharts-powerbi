@@ -11,6 +11,8 @@ Use the installed Microsoft Power BI report authoring workflow for requirements,
 
 Read [required planning and presentation behavior](references/shared/required-behavior.md) before planning, building or reviewing. It governs staged option cards, exclusive Donut category identification, Reset Filters placement and evidence-based acceptance. Read only the additional references needed for the current operation.
 
+Apply skill sizing, spacing, layout and formatting rules in the initial wireframe. Approval alone does not waive an agent-created deviation; deliberate user changes override the corresponding rules during implementation. See the [wireframe precedence rule](references/shared/required-behavior.md#skill-compliant-wireframes-and-user-overrides). Review compact KPI groups, suitably proportioned Donut containers, balanced Reset icon/text groups and visibly populated native legend markers as design outcomes, separately from technical validity.
+
 ## Choose the task
 
 | Request | Read and do |

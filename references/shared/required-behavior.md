@@ -4,6 +4,10 @@ Read for every planning, build or design-review task. This is the authoritative 
 
 ## Separate planning decisions
 
+### Skill-compliant wireframes and user overrides
+
+Apply all applicable sizing, spacing, layout, formatting and other skill rules before presenting the initial wireframe. Approval alone does not turn an agent-created deviation into a user override. If the user deliberately requests a change to the suggested wireframe, that change takes precedence over the corresponding skill rule during implementation; record its affected scope in the existing brief. Preserve all unaffected rules. Correct an accidental planning deviation within the authorized task rather than copying it into the report or treating approval as a waiver. If that correction materially changes the user's intended design, resolve that specific conflict with the user.
+
 Every time a meaningful configuration decision needs the user's input, present illustrated option cards, including later follow-up decisions. Split independent decisions into separate steps:
 
 1. **Setup:** chart structure, category identity, colors/shapes/images and labels.
@@ -24,11 +28,15 @@ Use **one** category identification treatment: names on slices, or an identifyin
 
 The shown-legend profile starts at the top with automatic width/height; use the bottom when the actual layout needs it, and inspect wrapping. The preset resolver implements the alternatives, including explicit `--legend show` and `--legend hide`. The shown-legend conditional profile also disables category names, so it is safe when merged independently. Reconcile incoming global, inside/outside and member-selector overrides after merging; they can restore duplication. The report validator rejects explicit duplication and explicit non-inline legends; unresolved inherited settings need saved-render review. A configuration value of `inline` does not prove the intended visible arrangement. Check the actual root, child and filtered states for duplicate names, label suppression and readable placement. Apply the same identifying-name alternatives to Pie's matching preset without copying unsupported Donut properties.
 
+Plan the container, title, legend, ring and outside labels together. A wide, shallow box that squeezes the legend and leaves a tiny ring between large empty side margins fails composition review. Increasing a radius setting alone is not acceptance. Recompose the panel/layout with enough usable height and label clearance; assess the whole arrangement at normal viewing size. Preserve the requested visual family and obtain the existing required agreement for a substitution.
+
 ## Reset Filters arrangement
 
 For a new report, place **Reset Filters** at the top-right on the navigation row, separate from slicers. Use a reset-arrow icon **to the left** of the text, followed by a clearly visible gap. Icon and label form one horizontal row, vertically centered within the button; use balanced outer padding around that group. Keep the icon smaller than the text area's height and prevent either element touching or overlapping the other. Preserve an explicitly requested or intentional existing label.
 
 Describe this arrangement with words and directions. Do not embed the user's example image in skill assets or instructions. Use only native supported placement/margin/alignment properties verified through Microsoft's authoring metadata; do not treat example pixel values as a universal solution. Check the saved default, hover, selected and keyboard-focus states where authorized. Theme/state inheritance can undo a correct default. A valid icon key, bounding box or screenshot does not establish visible icon-to-text clearance.
+
+Center the combined icon, gap and label group, then compare its visible left and right outer clearance. Centering only the text or removing clipping can still leave an unbalanced button. Resolve container padding explicitly alongside icon/text margins so generic theme padding does not shrink the content area. Use content-driven supported settings, not a universal zero-padding or pixel recipe.
 
 Report-data Reset restores its defined slicers, parameters, chart selections and baseline sorting; Graph-local Reset owns its zoom/pan/expansion scope. Define and test each separately.
 

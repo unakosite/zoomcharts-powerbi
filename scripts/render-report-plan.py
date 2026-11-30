@@ -126,6 +126,8 @@ def validate(plan, stage='wireframe'):
                 if 'preview_data' in panel:
                     cards.preview_context({'preview_data': panel['preview_data']})
             elif panel['kind']=='graph':
+                if panel.get('node_type', 'symbol') not in ('symbol', 'card'):
+                    raise ValueError('Graph sketch node_type must be symbol or card')
                 nodes, links = panel.get('nodes'), panel.get('links')
                 if panel.get('illustrative') is not True or not isinstance(nodes, list) or not nodes or not isinstance(links, list):
                     raise ValueError('Graph sketch needs illustrative:true, labelled nodes and explicit links')
@@ -134,6 +136,10 @@ def validate(plan, stage='wireframe'):
                     if not isinstance(node, dict) or not isinstance(node.get('id'), str) or not node['id'] or node['id'] in ids:
                         raise ValueError('Graph sketch needs unique stable node IDs')
                     ids.add(node['id'])
+                    if 'role' in node and (not isinstance(node['role'], str) or not node['role'].strip()):
+                        raise ValueError('Graph Card role must be nonempty text')
+                    if 'child_count' in node and (type(node['child_count']) is not int or node['child_count'] < 0):
+                        raise ValueError('Graph Card child_count must be a nonnegative integer')
                     if not isinstance(node.get('label'), str) or not node['label'].strip() or not all(number(node.get(k)) and 0 <= node[k] <= 1 for k in ('x', 'y')):
                         raise ValueError('Graph nodes need readable labels and normalized x/y positions')
                     if node.get('shape', 'circle') not in ('circle', 'square', 'triangle'):
@@ -155,6 +161,8 @@ def validate(plan, stage='wireframe'):
                     raise ValueError('Table cells must be text or finite numbers')
             else:
                 rows = panel.get('data')
+                if panel['kind'] == 'donut' and panel.get('category_identification', 'slices') not in ('slices', 'legend'):
+                    raise ValueError('Donut category_identification must be slices or legend')
                 if not isinstance(rows, list) or not rows:
                     raise ValueError('Chart panels need labeled data, not empty placeholders')
                 for row in rows:
@@ -164,6 +172,8 @@ def validate(plan, stage='wireframe'):
                         raise ValueError('Sketch values must be finite and nonnegative')
                     if 'number_format' in row:
                         validate_format(row['number_format'])
+                    if 'color' in row and (not isinstance(row['color'], str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', row['color'])):
+                        raise ValueError('Sketch member color needs RGB hex')
                     if panel['kind'] == 'scatter' and not number(row.get('x')):
                         raise ValueError('Scatter rows need finite x values')
                 if panel['kind']=='scatter':
