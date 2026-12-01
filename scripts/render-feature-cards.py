@@ -117,7 +117,7 @@ def select_features(visual, context=None, mode='planning', limit=None):
     elif mode == 'planning':
         candidates.sort(key=lambda f: -f['score'])
     else:
-        candidates.sort(key=lambda f: (f['group'], f['title']))
+        candidates.sort(key=lambda f: (f.get('gallery_order',100), f['group'], f['title']))
     count = limit if limit is not None else (len(candidates) if requested or mode == 'gallery' else 4)
     if not 1 <= count <= 30:
         raise ValueError('limit must be between 1 and 30')
@@ -202,7 +202,7 @@ def render(visual, context=None, mode='planning', limit=None):
     if any(f['preview'] == 'conditional' for f in features) and 'rows' in preview and 'reference_values' not in preview:
         raise ValueError('Conditional previews with supplied rows need matching reference_values; do not infer targets')
     data = {'visual': visual, 'question': context.get('question', ''), 'features': features,
-            'decision_stage': decision_stage(visual, context, mode),
+            'decision_stage': decision_stage(visual, context, mode), 'mode': mode,
             'report_idea': context.get('report_idea', ''), 'preview_data': preview}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
@@ -213,7 +213,10 @@ def render(visual, context=None, mode='planning', limit=None):
     # Untrusted question text remains data; never allow script-element termination.
     payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ASSETS / 'gallery.html').read_text(encoding='utf-8')
-    return template.replace('__FEATURE_CARD_DATA__', payload)
+    sketches = (ASSETS / 'extended-sketches.js').read_text(encoding='utf-8')
+    round_sketches = (ASSETS / 'round-sketches.js').read_text(encoding='utf-8')
+    style = (ASSETS / 'gallery.css').read_text(encoding='utf-8')
+    return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__FEATURE_CARD_STYLE__', style)
 
 
 def main():

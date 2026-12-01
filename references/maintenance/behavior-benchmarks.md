@@ -163,3 +163,14 @@ Use synthetic inputs and isolated temporary artifacts; preserve existing report/
 | Current status says planning pending after implementation; early log says example selected configuration | Update one current status; retain chronological notes but explicitly supersede the incorrect interpretation. New user observations remain pending when user says “do not update yet.” |
 
 Run focused preset-style and build-input regressions plus affected existing suites. Regression assertions must exercise resolved output or malformed-input behavior, not merely search for required prose. Instruction review covers planning behavior; it is not a live end-to-end report-building pass. Provider recovery, missing browser/runtime libraries and CLI policy friction belong to their owner; record uncertainty without baking unrelated shell errors or universal package paths into report guidance.
+
+## Run 15 and feature-discovery regression scenarios
+
+- Approved Donut card design: seven cards, no generic filtering option; bold center value/label fit; radial arcs belong to Drill down; rounded backgrounds contain category names only; reference indicators are bold without backgrounds; real category icons are on slices; Half Donut has no KPI; 3D uses only a very slight illustrative tilt/shadow. Test the drill demo through root → child → root and across resize. Other families share typography, spacing and concise card structure while retaining their actual mechanisms and data semantics.
+
+- Planning asks for useful chart options: illustrate one meaningful unresolved decision, wait for its answer, preserve settled choices. A user separately asks “what else can Donut do?” without data: show a broader illustrated gallery including KPI, backgrounds, icons and comparison indicators; unknown prerequisites stay unknown, no mandatory choice or report mutation.
+- Breadcrumbs plus an inherited top legend beside a bottom-legend bar: flag the collision and page inconsistency. Use bottom legends with breadcrumbs and retain Donut values/percentages without duplicated category names.
+- A subtle default Reset becomes saturated blue on hover with faint text: fail interaction-state readability even when the default render and schema pass. Reference slicers differ from generic preset controls: apply the actual reference first.
+- Reset after product/category drill must restore root hierarchy, context and descending bar / ascending table sorts. Use the existing bookmark helper and independently inspect states.
+- Extend planning sketches with horizontal overlap and rich KPI context/progress; verify common scale, zero baseline, numeric/reference consistency and long-label clearance at narrow and normal widths.
+- For all cataloged features, render the defining treatment, verify exact-product support/prerequisites, and keep pie-on-Map nodes distinct from unverified Donut hole support. Galleries never establish Power BI runtime acceptance.

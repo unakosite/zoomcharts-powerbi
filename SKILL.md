@@ -11,7 +11,9 @@ Use the installed Microsoft Power BI report authoring workflow for requirements,
 
 Read [required planning and presentation behavior](references/shared/required-behavior.md) before planning, building or reviewing. It governs staged option cards, exclusive Donut category identification, Reset Filters placement and evidence-based acceptance. Read only the additional references needed for the current operation.
 
-Ask one configuration decision per turn, even when several charts have unresolved choices in the same stage. Wait for that answer before offering the next decision; multiple cards may compare alternatives for that one question.
+Show illustrated functionality/configuration cards in **two scenarios**: proactively during report planning for meaningful unresolved choices, and whenever the user asks what can be done with a chart or what else ZoomCharts can offer. The latter is an independent feature-discovery gallery, available without a report plan or dataset. Read the [feature-discovery menu](references/shared/feature-discovery-menu.md) and [card workflow](references/shared/feature-cards.md) for the requested products. A text-only inventory does not replace illustrated cards when the supported presentation surface is available.
+
+During planning, ask one configuration decision per turn, even when several charts have unresolved choices in the same stage. Wait for that answer before offering the next decision; multiple cards may compare alternatives for that one question. An explicitly requested capability gallery may span features and decision types; it need not force a selection and does not authorize report changes.
 
 A design reference supplies styling, not analytical content or functional selections, unless the user explicitly requests those too. Apply the [reference fidelity and supporting-control recipes](references/shared/reference-fidelity.md) for reference-led work, rich KPI cards and native Reset composition. Proactively illustrate useful, data-supported configuration choices before layout; a supplied screenshot alone does not settle them.
 

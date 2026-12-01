@@ -13,6 +13,30 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_discovery_gallery_is_independent_and_preserves_no_data_readiness(self):
+        features=cards.select_features('donut',mode='gallery')
+        self.assertTrue({'donut-kpi','slice-label-backgrounds','slice-icons','slice-change'}.issubset({f['id'] for f in features}))
+        self.assertTrue(all(f['readiness']=='unknown' for f in features))
+        html=cards.render('donut',mode='gallery')
+        self.assertNotIn('__FEATURE_CARD_SKETCHES__',html)
+        self.assertIn('"mode": "gallery"',html)
+        self.assertNotIn('donut-kpi',{f['id'] for f in cards.select_features('pie',mode='gallery')})
+
+    def test_approved_donut_menu_and_default_filtering(self):
+        features=cards.select_features('donut',mode='gallery')
+        self.assertEqual([f['id'] for f in features],['donut-kpi','category-drill','slice-change','slice-label-backgrounds','slice-icons','donut-half','donut-3d'])
+        self.assertNotIn('chart-filter',{f['id'] for f in cards.catalog()})
+        html=cards.render('donut',mode='gallery')
+        for token in ('__ROUND_FEATURE_SKETCHES__','__FEATURE_CARD_STYLE__'):
+            self.assertNotIn(token,html)
+        self.assertNotIn('donut-half',{f['id'] for f in cards.select_features('pie',mode='gallery')})
+
+    def test_comparison_readiness_includes_reference_and_product_grain(self):
+        result=cards.select_features('timeline',{'features':['reference-series'],'available_data':['categories','actual','date']},mode='gallery')
+        self.assertEqual(result[0]['missing'],['target'])
+        images=cards.select_features('pie',{'features':['slice-icons'],'available_data':['categories','actual']},mode='gallery')
+        self.assertEqual(images[0]['missing'],['images'])
+
     def test_conditional_custom_rows_require_real_reference_values(self):
         context = {'preview_data': {'rows': [
             {'label': 'Below', 'value': 30}, {'label': 'Above', 'value': 120}]}}
@@ -90,7 +114,7 @@ class FeatureCardsTests(unittest.TestCase):
                                                    'features': ['actual-target']})
         self.assertEqual(result[0]['missing'], ['date'])
         result = cards.select_features('graph', {'available_data': ['filter_path', 'actual'],
-                                                'features': ['chart-filter']})
+                                                'features': ['graph-focus']})
         self.assertEqual(result[0]['missing'], ['edges', 'entity_id'])
 
     def test_explicit_order_is_preserved_and_foreign_feature_rejected(self):

@@ -88,3 +88,9 @@ In the existing brief record style requirements separately from functional selec
 Maintain one authoritative current status (human-readable and machine-readable when used) alongside chronological history. Update phase, approval, delivered project, latest verified outcomes and exact remaining limitations after meaningful work. Supersede stale planning/pending diagnoses explicitly rather than deleting provenance. Record observation, hypothesis, attempted setting and measured result separately; failed attempts do not become recommended defaults. Distinguish fresh saved evidence from a warm unsaved view. Retain original warnings and timestamps/wait separation; do not reconstruct missing timing.
 
 When recording run 13 or summarizing it later, supersede the earlier “reference supplies treatments; options skipped” interpretation: styling alone did not settle chart configuration. Include later user observations about missing KPI detail, internal stack rounding and Reset imbalance. Do not modify an existing report or historical experiment log merely because this skill is updated; those artifacts need their own task authorization.
+
+## Horizontal comparisons and rich KPI sketch inputs
+
+`kind:"bar", treatment:"overlap"` accepts the same comparison labels and per-row `reference_value` as time overlaps. It uses a common maximum and zero baseline, with the wider reference behind narrower actual bars. Reserve category/value label widths before allocating marks.
+
+A single-value KPI panel accepts optional `context` and `comparison_text`, plus either `sparkline` (at least two finite numbers) or `progress` (a finite fraction 0–1). Retain true attainment in comparison text if the track is clamped, including over-target states. Units and all illustrative text must agree with the source or be explicitly illustrative. These are grayscale planning cues, not native Power BI bindings or live runtime proof.

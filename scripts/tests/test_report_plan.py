@@ -14,6 +14,18 @@ spec.loader.exec_module(renderer)
 
 
 class ReportPlanTests(unittest.TestCase):
+    def test_horizontal_overlap_and_rich_kpi_inputs(self):
+        plan=json.loads((ROOT/'assets/wireframes/example-plan.json').read_text(encoding='utf-8'))
+        panels=[p for page in plan['pages'] for p in page['panels']]
+        bar=next(p for p in panels if p['kind']=='bar');bar.update(treatment='overlap',comparison={'actual_label':'Actual','label':'Target'})
+        for row in bar['data']:row['reference_value']=row['value']*1.2
+        kpi=next(p for p in panels if p is not bar);kpi.update(kind='kpi',data=[{'label':'Sales','value':95}],context='Source units',comparison_text='95% of target',progress=.95)
+        before=copy.deepcopy(plan);renderer.render(plan);self.assertEqual(plan,before)
+        kpi['progress']=1.2
+        with self.assertRaisesRegex(ValueError,'progress'):renderer.validate(plan)
+        kpi.pop('progress');kpi['sparkline']=[1,float('nan')]
+        with self.assertRaisesRegex(ValueError,'sparkline'):renderer.validate(plan)
+
     def test_overlap_rejects_missing_or_invalid_reference_without_mutating_input(self):
         plan = json.loads((ROOT / 'assets/wireframes/example-plan.json').read_text(encoding='utf-8'))
         panel = next(p for page in plan['pages'] for p in page['panels'] if p['kind'] == 'time')

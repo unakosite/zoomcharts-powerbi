@@ -194,6 +194,14 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             put(objects,f'series{n}',cornerRadius=radius)
             if 'seriesDefault' in objects:
                 put(objects,'seriesDefault',**{f'cornerRadius{n}':radius})
+    # Breadcrumb navigation owns the top band; incoming opt-in must survive preset application.
+    breadcrumb = setting(body.get('objects',{}),'breadcrumb','show')
+    if breadcrumb is None:
+        breadcrumb = setting(objects,'breadcrumb','show')
+    if breadcrumb is True and 'breadcrumb' in objects:
+        put(objects,'breadcrumb',show=True)
+        if setting(objects,'legend','show') is True:
+            put(objects,'legend',position='bottom')
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
         'seriesTreatment':treatment,'seriesColor':series_color,
         'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,

@@ -56,3 +56,7 @@ RETURN IF(Eligible > 0, DIVIDE(Qualifying, Eligible), BLANK())
 ```
 
 With one eligible person below target, the result is 0%, with context such as “0 of 1”; with no eligible people, the share remains undefined. Format that no-target state intentionally rather than claiming 0% performance. Keep identity on stable keys, not names, and adjust eligibility to the source policy instead of assuming every report excludes nonpositive targets. Validate baseline, one under-target member, equality at target, all qualifying, and no eligible targets through the semantic-model workflow. A rendered zero and its supporting count must agree; a static DAX example is not a live calculation test.
+
+## Later formatting can regress a working composite
+
+In run 15, sparklines and a progress track disappeared after a container-formatting batch. Removing the newly added container `general` entry and returning padding to an unscoped zero entry, while retaining visual-level `responsive=false` / `responsiveLegacy=false`, restored them. Several settings changed together; the individual causal property is not isolated. Diagnose the affected visual's saved objects, selectors and theme instead of globally stripping container accessibility settings. Recheck every quantitative sub-element after shared formatting changes and in filtered/no-target/over-target states.

@@ -35,3 +35,9 @@ Use a reset-arrow icon left of **Reset Filters**, with one explicit visible gap.
 Implement and inspect one native button before repeating it. If the icon and text are independently centered, or one appears crowded/displaced, diagnose the actual content boxes and effective properties. Avoid successive arbitrary left-margin increments; they can move text while leaving the icon unchanged. If the selected native mode cannot provide the intended composition, use another supported native arrangement preserving one coherent action and accessible label, then verify it. No universal pixel recipe is claimed.
 
 Acceptance requires a visible icon-to-text gap and approximately balanced left/right clearance around the combined group, with no clipping, overlap, tiny icon or white container gutters. Check the final saved render; default, hover and keyboard focus require their own authorized observations. A repeated user-observed alignment defect remains failed even if schema checks pass. Define/test bookmark filter scope, page behavior and baseline sorting separately from appearance.
+
+## Slicers and interactive button states
+
+Extract slicer backgrounds, borders, labels, typography, control type, dimensions and spacing from the supplied reference/directions before applying generic defaults. Compare them explicitly in saved renders. For buttons, keep hover changes subtle; resolve text/icon/fill together for every applicable state, including theme/default overrides. A normal-state pass is not a hover pass.
+
+A supported fallback for a crowded native Reset is a full-width text action plus a separately positioned icon action using the same bookmark, coordinated background/geometry, accessible label and navigation order. Validate coherent behavior and all applicable states; do not prescribe this composition or pixel values for every button.

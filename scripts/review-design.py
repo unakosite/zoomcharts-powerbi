@@ -53,6 +53,24 @@ def control_clearance(rows, page, gap, emit):
                  'Inspect visible labels, dropdowns and slider handles against Reset and KPI surfaces at whole-page scale; geometry is not rendered acceptance.')
 
 
+def legend_coordination(rows, emit):
+    """Explicit settings only; inherited/runtime positions still need rendered review."""
+    def value(objects, group, prop):
+        raw=next((e.get('properties',{}).get(prop,{}).get('expr',{}).get('Literal',{}).get('Value')
+                  for e in objects.get(group,[]) if prop in e.get('properties',{})),None)
+        return raw.strip("'") if isinstance(raw,str) else raw
+    positions={}
+    for v in rows:
+        body=v.get('visual',{});objects=body.get('objects',{})
+        if not body.get('visualType','').startswith('ZoomCharts') or value(objects,'legend','show')!='true':continue
+        position=value(objects,'legend','position')
+        if value(objects,'breadcrumb','show')=='true' and position!='bottom':
+            emit('warning','BREADCRUMB_LEGEND_POSITION',f"{v['name']}: breadcrumbs require a bottom legend; inspect explicit/inherited placement.")
+        if position:positions.setdefault(position,[]).append(v['name'])
+    if len(positions)>1:
+        emit('warning','PAGE_LEGEND_INCONSISTENT',f'Legend positions differ on this page: {positions}; coordinate placement or record the user exception.')
+
+
 def review(plan=None, report=None, acceptance=None, control_gap=None):
     if control_gap is not None and (isinstance(control_gap, bool) or not isinstance(control_gap, (int, float)) or not math.isfinite(control_gap) or control_gap < 0):
         raise ValueError('control_gap must be a finite nonnegative number in report canvas units')
@@ -127,6 +145,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None):
                 if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
                     emit('warning','WIDE_REPORT_BAR',f"{v['name']}: exceeds 40% of {page.get('displayName',page['name'])}; review the brief's exception reason.")
             control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
+            legend_coordination(rows, emit)
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']
             for v in rows:
                 body=v.get('visual',{})

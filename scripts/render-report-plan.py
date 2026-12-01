@@ -89,10 +89,20 @@ def validate(plan, stage='wireframe'):
                     raise ValueError('Panel explanatory info must be text')
             if panel.get('treatment') == 'overlap':
                 comparison = panel.get('comparison', {})
-                if panel.get('kind') != 'time' or not isinstance(comparison, dict) or not all(isinstance(comparison.get(k), str) and comparison[k].strip() for k in ('label', 'actual_label')):
-                    raise ValueError('Overlap needs a time panel and comparison label/actual_label')
+                if panel.get('kind') not in ('time','bar') or not isinstance(comparison, dict) or not all(isinstance(comparison.get(k), str) and comparison[k].strip() for k in ('label', 'actual_label')):
+                    raise ValueError('Overlap needs a time or bar panel and comparison label/actual_label')
                 if not panel.get('data') or any(not isinstance(d, dict) or not number(d.get('reference_value')) or d['reference_value'] < 0 for d in panel['data']):
                     raise ValueError('Overlap needs finite nonnegative reference_value for every row')
+            if panel.get('kind')=='kpi':
+                for key in ('context','comparison_text'):
+                    if key in panel and (not isinstance(panel[key],str) or not panel[key].strip()):
+                        raise ValueError('KPI context/comparison_text must be nonempty text')
+                if 'progress' in panel and (not number(panel['progress']) or not 0<=panel['progress']<=1):
+                    raise ValueError('KPI progress must be a finite fraction from 0 to 1; retain true attainment in comparison text')
+                if 'sparkline' in panel and (not isinstance(panel['sparkline'],list) or len(panel['sparkline'])<2 or not all(number(v) for v in panel['sparkline'])):
+                    raise ValueError('KPI sparkline needs at least two finite numbers')
+                if 'progress' in panel and 'sparkline' in panel:
+                    raise ValueError('Use one compact KPI cue: progress or sparkline')
             if 'number_format' in panel:
                 validate_format(panel['number_format'])
             for axis in ('x_axis', 'y_axis'):

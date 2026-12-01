@@ -1,60 +1,61 @@
 # ZoomCharts Power BI skill
 
-This repository is the maintained source for the ZoomCharts Power BI skill.
-The skill entry point is `SKILL.md`; supporting files are in `agents/`,
-`assets/`, `references/`, and `scripts/`.
+An AI workflow for planning, building and reviewing interactive Power BI reports with ZoomCharts visuals. It adds ZoomCharts configuration guidance, planning illustrations, product metadata and validation helpers to Microsoft's Power BI authoring workflows.
 
-## Baseline
+Use it to choose charts for a business question, plan exploration and drill paths, prepare supporting data, configure visuals in PBIR/PBIP projects and review the resulting report. New visuals default to Filter variants; Pin variants are used when explicitly requested.
 
-Tag `baseline-2026-11-26` preserves the installed skill captured on 26 November
-2026. `BASELINE.json` records the original skill file paths, sizes and SHA-256
-hashes. Generated Python caches were excluded. The import starts a new Git
-history; earlier experiment folders are not part of this baseline.
+## Get started
 
-## Development
+1. Check [prerequisites](PREREQUISITES.md). The Microsoft Power BI authoring skills and their tools are installed separately.
+2. Follow [installation instructions](INSTALL.md) for Codex.
+3. Ask the assistant to use `zoomcharts-powerbi` for your report task.
 
-1. Make future source changes in this repository.
-2. Use a branch for experiments; review the diff and run relevant validation.
-3. Leave changes uncommitted for the user to review in GitHub Desktop. Commit,
-   push, tag or publish only when explicitly requested by the user.
-4. Keep the maintained source tested and baseline tags unchanged.
-5. Install tested skill files into the local skill directory after preserving
-   any unrelated local changes. Repository changes do not update the installed
-   skill automatically. Exclude `.git`, repository documentation and
-   `BASELINE.json` when installing.
+Example prompt:
 
-Keep the official Microsoft Power BI authoring plugin separate and unmodified.
-Do not commit credentials, report data, experiment outputs or generated caches.
-
-## Restore
-
-To inspect or retrieve the baseline without changing current work:
-
-```powershell
-git worktree add --detach ../zoomcharts-powerbi-baseline baseline-2026-11-26
+```text
+Use $zoomcharts-powerbi with Microsoft's Power BI authoring workflows to
+plan a sales report from my local data. Explain the useful chart choices,
+then show a wireframe. Wait for my approval before building the report.
+Keep the work local; do not publish it.
 ```
 
-The new worktree contains the captured source. To roll back a pushed improvement
-on the development branch, use `git revert <commit>` and push the new commit.
-Reinstall the selected tested skill version when an installed rollback is needed.
+For an existing project:
 
-## Maintainer investigations
-
-Run the standard skill validator on both the repository and installed copy with:
-
-```powershell
-& ./maintenance/validate-skill.ps1
+```text
+Use $zoomcharts-powerbi to review my existing PBIP project. Check chart
+bindings, readability, drill paths and reset behavior. Explain proposed
+changes before editing, and distinguish checks you ran from checks that
+need a working Power BI host.
 ```
 
-The helper uses Python on PATH, UTF-8 mode and the existing PyYAML dependencies
-in the sibling `../.skill-validation-deps` folder. It reports the actual Python
-and PyYAML paths, restores the previous process `PYTHONPATH` after running, and
-does not install packages or change either skill copy. Override
-`-PythonExecutable`, `-ValidationDependencies` or `-SkillPath` when needed.
-Keep this maintenance helper and the dependency folder out of the installed
-skill; only skill content is synced.
+## Compatibility and scope
 
-Unverified explanations and proposed reproductions are kept in
-[maintenance/unverified-findings.md](maintenance/unverified-findings.md). This
-repository-only directory is excluded from the installed skill. Validated
-findings belong in the relevant visual guide or troubleshooting procedure.
+The current workflow was developed in a Windows Codex environment with Microsoft's Power BI authoring tooling. A clean-machine installation and other AI hosts have not yet been certified by this project.
+
+The files use an agent-skill structure: `SKILL.md` plus supporting resources. Another AI host may be able to read that structure, but needs equivalent filesystem, execution, model and preview capabilities to complete the workflow. Copying instructions into a chat does not provide those tools. See [platform requirements](PREREQUISITES.md#platforms-and-other-ai-applications).
+
+Installing this skill does not install Power BI Desktop, Microsoft authoring tools, visual binaries or commercial licenses. It also does not grant data access, permission to publish, or permission to operate Desktop.
+
+## Repository contents
+
+| Path | Purpose |
+| --- | --- |
+| `SKILL.md` | Entry point and workflow routing |
+| `agents/` | Host presentation metadata |
+| `assets/` | Planning illustrations, presets and examples |
+| `references/` | Visual guides, capability metadata and supporting guidance |
+| `scripts/` | Lookup, planning and validation helpers |
+
+Keep the complete skill structure when installing. Repository maintenance records and generated outputs are not installed skill content.
+
+## Dependencies and licensing
+
+Microsoft's Power BI authoring workflows remain separate and unmodified. Start with the [official Microsoft repository](https://github.com/microsoft/skills-for-fabric) and the [prerequisite guide](PREREQUISITES.md).
+
+ZoomCharts visuals and Microsoft products have their own licensing and access requirements. Sharing these skill files does not transfer commercial entitlements. Consult [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for current terms.
+
+Reuse terms for this skill and notices for bundled third-party material must be confirmed by the maintainer before public release; this draft makes no open-source license claim.
+
+## Maintainer notes
+
+See [MAINTAINERS.md](MAINTAINERS.md) for the preserved baseline, development, restore and investigation notes.

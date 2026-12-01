@@ -1,0 +1,103 @@
+# Install the ZoomCharts Power BI skill
+
+Read [PREREQUISITES.md](PREREQUISITES.md) first. These steps install guidance and helper files. Microsoft tools, account connections and Power BI Desktop require separate setup.
+
+## Option 1: Ask Codex to install from GitHub
+
+Once the repository is available, replace `OWNER/REPOSITORY` with its real GitHub location and give Codex this prompt:
+
+```text
+Use $skill-installer to install the skill named zoomcharts-powerbi from
+https://github.com/OWNER/REPOSITORY.
+SKILL.md is at the repository root. Preserve the name zoomcharts-powerbi.
+Include agents, assets, references and scripts with it.
+Do not overwrite an existing installation or install other dependencies
+without explaining the required changes.
+```
+
+For a reproducible installation, supply a specific reviewed Git ref when asking the installer. Private repositories require the recipient's own GitHub access. Never put access tokens in prompts or repository URLs.
+
+The built-in installer chooses its configured user skill directory; its default may be `~/.codex/skills`. Do not also make a second manual installation with the same skill name. Review the reported installation path.
+
+The installer installs the ZoomCharts skill, not the Microsoft toolchain. Verify prerequisites separately.
+
+## Option 2: Install a downloaded copy manually
+
+Download the repository using GitHub's **Code > Download ZIP**, or use a maintainer-provided skill ZIP. Extract it locally. Find the directory containing `SKILL.md` and the four supporting directories; a GitHub download commonly adds a branch name to the outer directory.
+
+Choose one scope:
+
+| Scope | Destination |
+| --- | --- |
+| Codex user, Windows | `%USERPROFILE%\.agents\skills\zoomcharts-powerbi\` |
+| Codex user, macOS/Linux | `~/.agents/skills/zoomcharts-powerbi/` |
+| One project | `<project>/.agents/skills/zoomcharts-powerbi/` |
+
+The macOS/Linux locations describe skill discovery, not Power BI Desktop support.
+
+The following Windows PowerShell example copies only skill content to user scope. Change the source path to the actual extracted folder. It refuses to overwrite an existing destination and checks the common legacy user location for duplicates:
+
+```powershell
+$skillSource = (Resolve-Path -LiteralPath 'C:\Downloads\REPOSITORY-main').Path
+$skillTarget = Join-Path $env:USERPROFILE '.agents\skills\zoomcharts-powerbi'
+$legacyTarget = Join-Path $env:USERPROFILE '.codex\skills\zoomcharts-powerbi'
+$skillParts = @('SKILL.md', 'agents', 'assets', 'references', 'scripts')
+
+foreach ($part in $skillParts) {
+    if (-not (Test-Path -LiteralPath (Join-Path $skillSource $part))) {
+        throw "Missing skill content: $part. Select the folder containing SKILL.md."
+    }
+}
+if ((Test-Path -LiteralPath $skillTarget) -or (Test-Path -LiteralPath $legacyTarget)) {
+    throw 'An installation already exists. Review it before replacing or duplicating it.'
+}
+New-Item -ItemType Directory -Path $skillTarget -ErrorAction Stop | Out-Null
+foreach ($part in $skillParts) {
+    Copy-Item -LiteralPath (Join-Path $skillSource $part) -Destination $skillTarget -Recurse -ErrorAction Stop
+}
+Write-Output "Installed skill files to $skillTarget"
+```
+
+For project scope, copy those same five items to the project destination instead. Keep maintainer files, `.git`, caches and generated outputs out of the installation. Use a reviewed download with generated caches excluded from the skill directories.
+
+## Verify the installation
+
+1. Confirm the destination contains `SKILL.md` directly, rather than another nested repository folder.
+2. In Codex CLI or the IDE extension, find the skill using `/skills` or a `$` mention. Restart Codex if discovery has not refreshed. Other Codex surfaces may present a skill selector differently.
+3. Ask: `Use $zoomcharts-powerbi. Check which prerequisites are available for local PBIP authoring. Report missing tools; do not install, edit reports or publish anything.`
+4. Confirm the assistant can locate both this skill and Microsoft's report and semantic-model workflows. A visible skill name alone does not prove the external tools work.
+
+Optional helper check, from the installed skill directory:
+
+```powershell
+python --version
+python -B ./scripts/lookup-defaults.py --visual donut --search font --limit 3
+```
+
+The lookup should exit successfully and return matching local metadata. It tests Python and bundled resources; it does not test Desktop, authentication or report interactions. If your Python launcher is `py`, use `py -3` in place of `python`.
+
+For authoring, also check `node --version` and `powerbi-report-author --version` after installing the separate prerequisites.
+
+## Troubleshooting
+
+| Symptom | Check |
+| --- | --- |
+| Skill missing | Correct discovery directory, direct `SKILL.md` placement and valid metadata; restart the host |
+| Two entries for the same skill | User/project scopes and older `.codex/skills` installs; preserve local edits before resolving duplicates |
+| Missing reference or asset | Reinstall the complete reviewed skill folder; copying only `SKILL.md` is insufficient |
+| Microsoft workflow unavailable | Install Microsoft's separate Power BI authoring skills and configure their tools |
+| CLI not found | Install the Microsoft CLI through its official instructions and ensure its command directory is on PATH |
+| Model query/edit unavailable | Configure the semantic-model tool and connect to the intended model |
+| Preview or interactions unavailable | Verify the selected host, Desktop/service setup and explicit task permissions; report unverified behavior accurately |
+| Exact PBIR schema unavailable | Follow the skill's `references/shared/schema-recovery.md`; keep schema versions unchanged |
+
+## Updating or removing a local installation
+
+There is no updater bundled with this skill. For a future update, record the installed version/ref, preserve local changes and replace only reviewed skill content after comparison. The installer may refuse an existing destination; do not delete it blindly to bypass that check.
+
+To remove it, use the host's supported disable/remove mechanism, or remove only the confirmed `zoomcharts-powerbi` skill directory after preserving any edits. This does not uninstall Power BI or the Microsoft tools.
+
+## Sources
+
+- [OpenAI skill discovery, invocation and distribution](https://learn.chatgpt.com/docs/build-skills)
+- [Codex built-in skill installer](https://github.com/openai/skills/blob/main/skills/.system/skill-installer/SKILL.md)

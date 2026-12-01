@@ -71,8 +71,8 @@
         "timeseries"
       ],
       "group": "Comparisons",
-      "title": "See actual against target",
-      "description": "Compare a narrower actual mark with a wider reference mark on a shared zero baseline.",
+      "title": "Compare actuals with wide target bars",
+      "description": "Overlay narrow actual bars/columns on wider targets (lipstick treatment), using one common zero baseline.",
       "benefit": "Spot missed targets while retaining business scale.",
       "needs": [
         "categories",
@@ -93,7 +93,9 @@
       "id": "series-colors",
       "products": [
         "combo",
-        "combo-bar"
+        "combo-bar",
+        "line",
+        "timeline"
       ],
       "group": "Context",
       "title": "Let exceptions stand out",
@@ -110,7 +112,9 @@
       "tradeoff": "Define ties, blanks and filter scope; keep a non-color cue.",
       "preview": "conditional",
       "sources": [
-        "references/recipes/combo-family/series-design.md"
+        "references/recipes/combo-family/series-design.md",
+        "references/visuals/line.md",
+        "references/visuals/timeline.md"
       ],
       "decision_stage": "setup"
     },
@@ -118,7 +122,9 @@
       "id": "threshold",
       "products": [
         "combo",
-        "combo-bar"
+        "combo-bar",
+        "line",
+        "timeline"
       ],
       "group": "Context",
       "title": "Put a benchmark in view",
@@ -136,7 +142,9 @@
       "tradeoff": "A common threshold differs from a category-specific target.",
       "preview": "threshold",
       "sources": [
-        "references/recipes/combo-family/series-design.md"
+        "references/recipes/combo-family/series-design.md",
+        "references/visuals/line.md",
+        "references/visuals/timeline.md"
       ],
       "decision_stage": "setup"
     },
@@ -206,9 +214,9 @@
         "pie"
       ],
       "group": "Exploration",
-      "title": "Follow a category into detail",
+      "title": "Drill down",
       "description": "Move from a meaningful parent category to its children.",
-      "benefit": "Investigate a result without duplicating every breakdown on the page.",
+      "benefit": "Explore a category’s subcategories and return to the overview.",
       "needs": [
         "hierarchy",
         "actual"
@@ -222,41 +230,8 @@
         "references/shared/binding-and-readiness.md",
         "references/shared/preferred-defaults.md"
       ],
-      "decision_stage": "interactions"
-    },
-    {
-      "id": "chart-filter",
-      "products": [
-        "donut",
-        "pie",
-        "combo",
-        "combo-bar",
-        "line",
-        "scatter",
-        "bubble",
-        "waterfall",
-        "graph",
-        "network",
-        "timeline",
-        "timeseries"
-      ],
-      "group": "Exploration",
-      "title": "Use the chart as a filter",
-      "description": "Select a mark to filter intentionally enabled companion views.",
-      "benefit": "Explore a question directly from the data instead of a bank of slicers.",
-      "needs": [
-        "filter_path",
-        "actual"
-      ],
-      "tags": [
-        "exploration"
-      ],
-      "tradeoff": "Verify model propagation, selection feedback and the report Reset baseline.",
-      "preview": "filter",
-      "sources": [
-        "references/shared/authoring.md"
-      ],
-      "decision_stage": "interactions"
+      "decision_stage": "interactions",
+      "gallery_order": 20
     },
     {
       "id": "donut-kpi",
@@ -264,9 +239,9 @@
         "donut"
       ],
       "group": "Comparisons",
-      "title": "Add an informative center KPI",
+      "title": "KPI in the center",
       "description": "Use the Donut center for a numeric KPI with an appropriate reference comparison.",
-      "benefit": "Connect composition with performance context.",
+      "benefit": "Keep the main value prominent, with its label comfortably inside the Donut.",
       "needs": [
         "categories",
         "actual",
@@ -281,7 +256,8 @@
       "sources": [
         "references/recipes/donut/kpi-targets.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "gallery_order": 10
     },
     {
       "id": "graph-focus",
@@ -599,8 +575,8 @@
         "shape-map"
       ],
       "group": "Exploration",
-      "title": "Use geographic areas as filters",
-      "description": "Select supported country shapes to filter related report views.",
+      "title": "Selectable geographic shapes",
+      "description": "Enable supported country-shape boundaries and selection in addition to point nodes.",
       "benefit": "Investigate a market directly from its geography.",
       "needs": [
         "coordinates",
@@ -849,6 +825,741 @@
         "references/shared/relationship-report-safeguards.md"
       ],
       "decision_stage": "layout"
+    },
+    {
+      "id": "slice-label-backgrounds",
+      "products": [
+        "donut",
+        "pie"
+      ],
+      "group": "Style",
+      "title": "Label backgrounds",
+      "description": "Use supported label backgrounds without hiding required values and percentages.",
+      "benefit": "Apply a rounded background to category names; keep values and percentages outside it.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "slice-backgrounds",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/visuals/pie.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 40
+    },
+    {
+      "id": "slice-icons",
+      "products": [
+        "donut",
+        "pie"
+      ],
+      "group": "Style",
+      "title": "Icons on the slices",
+      "description": "Use prepared slice/category images or logos instead of category text where appropriate.",
+      "benefit": "Use category icons or logos directly on the slices, with values beside the chart.",
+      "needs": [
+        "categories",
+        "actual",
+        "images"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Retain accessible category identity, image fallbacks, values and percentages; verify sliceImage encoding.",
+      "preview": "slice-icons",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/visuals/pie.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 50
+    },
+    {
+      "id": "slice-change",
+      "products": [
+        "donut",
+        "pie"
+      ],
+      "group": "Functionality",
+      "title": "Reference indicators in labels",
+      "description": "Show change values/indicators against a target, benchmark or prior result.",
+      "benefit": "Show each category’s change against a target, benchmark or previous result.",
+      "needs": [
+        "categories",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Define reference context and favorable direction; missing reference is not zero.",
+      "preview": "slice-change",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/visuals/pie.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 30
+    },
+    {
+      "id": "multiple-series",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline",
+        "line"
+      ],
+      "group": "Functionality",
+      "title": "Compare multiple series together",
+      "description": "Put related measures or category series in one chart.",
+      "benefit": "Compare patterns without repeating panels.",
+      "needs": [
+        "categories",
+        "actual",
+        "series"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "multi-series",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/visuals/combo-bar.md",
+        "references/visuals/timeline.md",
+        "references/visuals/line.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "cluster-comparison",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline"
+      ],
+      "group": "Functionality",
+      "title": "Compare components side by side",
+      "description": "Use supported clusters for series or subcategory comparisons.",
+      "benefit": "Compare individual components within each category or period.",
+      "needs": [
+        "categories",
+        "actual",
+        "composition"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "clustered",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/visuals/combo-bar.md",
+        "references/visuals/timeline.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "reference-series",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline"
+      ],
+      "group": "Functionality",
+      "title": "Compare actuals with a reference line",
+      "description": "Show actual marks with a comparable reference series.",
+      "benefit": "Track progress against a changing target.",
+      "needs": [
+        "categories",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "reference-series",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/visuals/combo-bar.md",
+        "references/visuals/timeline.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "lollipop-reference",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline"
+      ],
+      "group": "Functionality",
+      "title": "Compare actuals with reference markers",
+      "description": "Use supported line/marker sizing to show a lollipop-style actual/reference treatment.",
+      "benefit": "Make point-to-reference differences visible.",
+      "needs": [
+        "categories",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Resolve line/marker controls for this product and orientation; preserve the common scale.",
+      "preview": "lollipop",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/visuals/combo-bar.md",
+        "references/visuals/timeline.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "category-emphasis",
+      "products": [
+        "combo",
+        "combo-bar"
+      ],
+      "group": "Style",
+      "title": "Emphasize selected categories",
+      "description": "Assign a specific color to one or a few meaningful categories.",
+      "benefit": "Direct attention while retaining the full comparison.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "category-emphasis",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/visuals/combo-bar.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "line-patterns",
+      "products": [
+        "line"
+      ],
+      "group": "Style",
+      "title": "Distinguish series by line style",
+      "description": "Compare solid, dotted and dashed supported line patterns.",
+      "benefit": "Add a series cue beyond color.",
+      "needs": [
+        "categories",
+        "actual",
+        "series"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "line-patterns",
+      "sources": [
+        "references/visuals/line.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "point-thresholds",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Functionality",
+      "title": "Position points against thresholds",
+      "description": "Add meaningful X/Y reference thresholds.",
+      "benefit": "Find entities above or below decision boundaries.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "points-thresholds",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/visuals/bubble.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "point-regions",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Functionality",
+      "title": "Shade decision regions",
+      "description": "Shade a supported reference area of the plot.",
+      "benefit": "Locate entities inside or outside a meaningful area.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "points-regions",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/visuals/bubble.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "point-regression",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Functionality",
+      "title": "Show the relationship trend",
+      "description": "Use a supported regression line across eligible points.",
+      "benefit": "Understand association between the plotted measures.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "points-regression",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/visuals/bubble.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "point-images",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Style",
+      "title": "Recognize points through images",
+      "description": "Use supported image nodes with prepared assets.",
+      "benefit": "Distinguish entities or groups visually.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "images"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "points-images",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/visuals/bubble.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "point-categories",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Style",
+      "title": "Distinguish point groups",
+      "description": "Use stable category-based point styling.",
+      "benefit": "Compare the positions of meaningful groups.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "categories"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "points-categories",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/visuals/bubble.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "graph-multiple-links",
+      "products": [
+        "graph"
+      ],
+      "group": "Functionality",
+      "title": "Show multiple directed relationships",
+      "description": "Retain meaningful parallel links and directions.",
+      "benefit": "Understand different relationships between the same entities.",
+      "needs": [
+        "edges",
+        "entity_id"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "graph-multiple-links",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "graph-auras",
+      "products": [
+        "graph"
+      ],
+      "group": "Functionality",
+      "title": "Reveal groups with auras",
+      "description": "Use supported source/target node aura groupings.",
+      "benefit": "See which group nodes belong to.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "categories"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "graph-auras",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "map-custom-shapes",
+      "products": [
+        "map"
+      ],
+      "group": "Functionality",
+      "title": "Explore custom geographic regions",
+      "description": "Load genuine GeoJSON regions with supported boundaries and selection.",
+      "benefit": "Investigate regions absent from built-in layers.",
+      "needs": [
+        "coordinates",
+        "region_assignment",
+        "geometry"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "map-custom-shapes",
+      "sources": [
+        "references/visuals/map.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "map-shape-conditional",
+      "products": [
+        "map"
+      ],
+      "group": "Functionality",
+      "title": "Color regions by performance",
+      "description": "Apply supported shape formatting to region aggregates.",
+      "benefit": "Compare regional results against a reference rule.",
+      "needs": [
+        "coordinates",
+        "region_assignment",
+        "geometry",
+        "actual",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "map-shape-conditional",
+      "sources": [
+        "references/visuals/map.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-sequence",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Control the business sequence",
+      "description": "Bind an explicit sequence for bridge columns.",
+      "benefit": "Follow the intended order instead of alphabetical order.",
+      "needs": [
+        "bridge",
+        "sequence"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-sequence",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-subtotals",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Add meaningful subtotals",
+      "description": "Use supported subtotal modes with reconciled totals.",
+      "benefit": "See intermediate accumulated results.",
+      "needs": [
+        "bridge"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-subtotals",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-threshold",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Compare bridge levels with a threshold",
+      "description": "Add a supported reference threshold.",
+      "benefit": "Compare accumulated levels with a reference.",
+      "needs": [
+        "bridge",
+        "target"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-threshold",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-change",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Measure opening-to-closing change",
+      "description": "Use a supported change threshold between endpoints.",
+      "benefit": "Make net movement explicit.",
+      "needs": [
+        "bridge"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-change",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-comments",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Explain changes with data-driven comments",
+      "description": "Bind contextual comments from data.",
+      "benefit": "Explain important contributions in the chart.",
+      "needs": [
+        "bridge",
+        "comments"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-comments",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-stacked",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Break contributions into stacked components",
+      "description": "Show additive subcategory components within a contribution.",
+      "benefit": "Understand what forms a category change.",
+      "needs": [
+        "bridge",
+        "composition"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-stacked",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "waterfall-clustered",
+      "products": [
+        "waterfall"
+      ],
+      "group": "Functionality",
+      "title": "Compare component movements",
+      "description": "Use clustered breakdown to compare subcategory movements.",
+      "benefit": "See how components contributed between adjacent categories.",
+      "needs": [
+        "bridge",
+        "composition"
+      ],
+      "tags": [
+        "discovery",
+        "functionality"
+      ],
+      "tradeoff": "Verify the exact product controls, data grain and readable filtered states before applying.",
+      "preview": "waterfall-clustered",
+      "sources": [
+        "references/visuals/waterfall.md",
+        "references/shared/feature-discovery-menu.md"
+      ],
+      "decision_stage": "setup"
+    },
+    {
+      "id": "donut-half",
+      "products": [
+        "donut"
+      ],
+      "group": "Chart shape",
+      "title": "Half Donut",
+      "description": "Use a semicircular layout for a wider, shallower composition.",
+      "benefit": "Use a semicircular layout for a wider, shallower composition.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Preserve readable labels and category comparisons; this is an illustration, not a live Power BI render.",
+      "preview": "donut-half",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/capabilities/donut.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 60
+    },
+    {
+      "id": "donut-3d",
+      "products": [
+        "donut"
+      ],
+      "group": "Depth styling",
+      "title": "3D Donut",
+      "description": "Add subtle depth with a very slight tilt and a soft, minimal shadow.",
+      "benefit": "Add subtle depth with a very slight tilt and a soft, minimal shadow.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Preserve readable labels and category comparisons; this is an illustration, not a live Power BI render.",
+      "preview": "donut-3d",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/capabilities/donut.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 70
     }
   ]
 }

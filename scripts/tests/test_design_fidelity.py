@@ -13,6 +13,18 @@ design=importlib.util.module_from_spec(spec);spec.loader.exec_module(design)
 
 
 class DesignFidelityTests(unittest.TestCase):
+    def test_legend_review_flags_collision_and_cross_chart_inconsistency(self):
+        def chart(name,position,breadcrumb):
+            return {'name':name,'visual':{'visualType':'ZoomChartsExample','objects':{
+                'legend':[{'properties':{'show':{'expr':{'Literal':{'Value':'true'}}},'position':{'expr':{'Literal':{'Value':"'"+position+"'"}}}}}],
+                'breadcrumb':[{'properties':{'show':{'expr':{'Literal':{'Value':str(breadcrumb).lower()}}}}}]}}}
+        rows=[chart('mix','top',True),chart('sales','bottom',False)];before=copy.deepcopy(rows);found=[]
+        design.legend_coordination(rows,lambda *x:found.append(x))
+        self.assertEqual({x[1] for x in found},{'BREADCRUMB_LEGEND_POSITION','PAGE_LEGEND_INCONSISTENT'})
+        rows[0]['visual']['objects']['legend'][0]['properties']['position']['expr']['Literal']['Value']="'bottom'"
+        found=[];design.legend_coordination(rows,lambda *x:found.append(x));self.assertEqual(found,[])
+        self.assertNotEqual(rows,before)
+
     def test_external_header_clearance_including_nonoverlapping_controls(self):
         page = {'name': 'sales', 'width': 1920, 'height': 1080}
         def visual(name, kind, x, y, w, h):

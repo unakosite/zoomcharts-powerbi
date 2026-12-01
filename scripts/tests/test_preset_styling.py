@@ -24,6 +24,14 @@ def intent(data,slug):return checks.validate_intent(data,read(f'references/capab
 def schema(data,slug):return checks.validate_preset(data,read(f'references/capabilities/{slug}.json'))
 
 class StylingTests(unittest.TestCase):
+    def test_incoming_breadcrumbs_move_shown_legend_below_without_mutation(self):
+        source=visual('donut');put(source.get('visual',source).setdefault('objects',{}),'breadcrumb',show=True)
+        before=copy.deepcopy(source)
+        resolved=resolve_preset(preset('donut'),source,legend='show')
+        self.assertTrue(setting(resolved['objects'],'breadcrumb','show'))
+        self.assertEqual(setting(resolved['objects'],'legend','position'),'bottom')
+        self.assertEqual(source,before)
+
     def test_stacked_corners_are_outer_only_for_categories_and_multiple_measures(self):
         for slug in ('combo','combo-bar','timeline'):
             for split in ('category','measures'):
