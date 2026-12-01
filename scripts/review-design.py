@@ -2,6 +2,7 @@
 """Review plan fidelity and report geometry; warnings never prove rendered usability."""
 import argparse
 import json
+import math
 from pathlib import Path
 from donut_checks import check_slice_labels
 
@@ -10,7 +11,51 @@ def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
 
 
-def review(plan=None, report=None, acceptance=None):
+def control_clearance(rows, page, gap, emit):
+    """Flag candidate external crowding, never infer rendered control bounds."""
+    def role(v):
+        body = v.get('visual', {})
+        if body.get('visualType') == 'slicer':
+            return 'slicer'
+        if body.get('visualType') == 'actionButton':
+            texts = [e.get('properties', {}).get('text', {}).get('expr', {}).get('Literal', {}).get('Value', '')
+                     for e in body.get('objects', {}).get('text', [])]
+            if any('reset' in text.lower() for text in texts):
+                return 'reset'
+        if body.get('visualType') in ('cardVisual', 'card', 'multiRowCard'):
+            return 'kpi'
+    def distance(a, b):
+        a, b = a['position'], b['position']
+        dx = max(a['x'] - b['x'] - b['width'], b['x'] - a['x'] - a['width'])
+        dy = max(a['y'] - b['y'] - b['height'], b['y'] - a['y'] - a['height'])
+        return max(dx, dy), dx < 0 and dy < 0
+    controls = [v for v in rows if role(v) in ('slicer', 'reset') and v['position']['y'] < page['height'] * .3]
+    kpis = [v for v in rows if role(v) == 'kpi']
+    # Native KPI composites can have transparent text cards on a larger shape.
+    # Prefer the smallest containing shape, excluding page-sized backgrounds.
+    shapes = [v for v in rows if v.get('visual', {}).get('visualType') == 'shape'
+              and v['position']['width'] * v['position']['height'] <= page['width'] * page['height'] * .15]
+    def contains(outer, inner):
+        a, b = outer['position'], inner['position']
+        return (a['x'] <= b['x'] and a['y'] <= b['y'] and
+                a['x'] + a['width'] >= b['x'] + b['width'] and a['y'] + a['height'] >= b['y'] + b['height'])
+    kpis = [min([v] + [s for s in shapes if contains(s, v)],
+                key=lambda s: (s is v, s['position']['width'] * s['position']['height'])) for v in kpis]
+    pairs = [(v, other) for i, v in enumerate(controls) for other in controls[:i]]
+    # One nearest KPI per control avoids repeated warnings for a composite card.
+    pairs += [(v, min(kpis, key=lambda other: distance(v, other)[0])) for v in controls] if kpis else []
+    for a, b in pairs:
+        clearance, overlap = distance(a, b)
+        if overlap or clearance < gap:
+            emit('warning', 'HEADER_CONTROL_OVERLAP' if overlap else 'HEADER_CONTROL_CLEARANCE',
+                 f"{page.get('displayName', page['name'])}: {a['name']} / {b['name']} "
+                 f"{'containers overlap' if overlap else f'container gap {clearance:g} is below review gap {gap:g}'}. "
+                 'Inspect visible labels, dropdowns and slider handles against Reset and KPI surfaces at whole-page scale; geometry is not rendered acceptance.')
+
+
+def review(plan=None, report=None, acceptance=None, control_gap=None):
+    if control_gap is not None and (isinstance(control_gap, bool) or not isinstance(control_gap, (int, float)) or not math.isfinite(control_gap) or control_gap < 0):
+        raise ValueError('control_gap must be a finite nonnegative number in report canvas units')
     findings=[]
     def emit(level,code,message):findings.append(dict(level=level,code=code,message=message))
     if acceptance is not None:
@@ -81,6 +126,7 @@ def review(plan=None, report=None, acceptance=None):
                     check_slice_labels(v['visual'],v['name'],lambda level,where,message:emit(level,'DONUT_LABEL_CONTRACT',f'{where}: {message}'))
                 if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
                     emit('warning','WIDE_REPORT_BAR',f"{v['name']}: exceeds 40% of {page.get('displayName',page['name'])}; review the brief's exception reason.")
+            control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']
             for v in rows:
                 body=v.get('visual',{})
@@ -128,10 +174,11 @@ def review(plan=None, report=None, acceptance=None):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);p.add_argument('--acceptance',type=Path);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);p.add_argument('--acceptance',type=Path)
+    p.add_argument('--control-gap',type=float,help='External header clearance review gap in canvas units; default heuristic is 1.2%% of page height, not an acceptance threshold');a=p.parse_args()
     if not a.plan and not a.report and not a.acceptance:p.error('Provide --plan, --report and/or --acceptance')
     try:
-        result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+        result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None,a.control_gap);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
     except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
 
 

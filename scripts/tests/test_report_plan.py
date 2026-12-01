@@ -139,11 +139,15 @@ class ReportPlanTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             renderer.render(self.options, stage='options')
 
-    def test_several_product_groups_get_isolated_roots(self):
+    def test_independent_groups_wait_for_separate_turns_even_in_same_stage(self):
         self.options['configuration_groups'].append({'visual':'combo','context':{'features':['threshold']}})
-        result = renderer.render(self.options, stage='options')
-        self.assertIn('id="zc-feature-gallery-0"', result)
-        self.assertIn('id="zc-feature-gallery-1"', result)
+        before = copy.deepcopy(self.options)
+        with self.assertRaisesRegex(ValueError, 'one configuration decision'):
+            renderer.render(self.options, stage='options')
+        self.assertEqual(self.options, before)
+        # A later turn can render the next decision without repeating the first.
+        next_turn = {'configuration_groups': [self.options['configuration_groups'][1]]}
+        self.assertIn('"visual": "combo"', renderer.render(next_turn, stage='options'))
 
     def test_plan_text_cannot_terminate_script(self):
         self.plan['pages'][0]['name'] = '</script><script>alert(1)</script>'

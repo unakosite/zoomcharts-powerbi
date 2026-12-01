@@ -198,9 +198,12 @@ def preview_context(context):
 def render(visual, context=None, mode='planning', limit=None):
     context = {} if context is None else context
     features = select_features(visual, context, mode, limit)
+    preview = preview_context(context)
+    if any(f['preview'] == 'conditional' for f in features) and 'rows' in preview and 'reference_values' not in preview:
+        raise ValueError('Conditional previews with supplied rows need matching reference_values; do not infer targets')
     data = {'visual': visual, 'question': context.get('question', ''), 'features': features,
             'decision_stage': decision_stage(visual, context, mode),
-            'report_idea': context.get('report_idea', ''), 'preview_data': preview_context(context)}
+            'report_idea': context.get('report_idea', ''), 'preview_data': preview}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
     if any(f['preview']=='graph-group-images' for f in features):

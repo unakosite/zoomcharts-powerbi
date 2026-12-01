@@ -13,6 +13,53 @@ design=importlib.util.module_from_spec(spec);spec.loader.exec_module(design)
 
 
 class DesignFidelityTests(unittest.TestCase):
+    def test_external_header_clearance_including_nonoverlapping_controls(self):
+        page = {'name': 'sales', 'width': 1920, 'height': 1080}
+        def visual(name, kind, x, y, w, h):
+            return {'name': name, 'position': dict(x=x, y=y, width=w, height=h),
+                    'visual': {'visualType': kind}}
+        slicer = visual('period', 'slicer', 500, 60, 200, 80)
+        kpi = visual('sales', 'cardVisual', 500, 148, 200, 150)
+        product = visual('product', 'slicer', 800, 64, 200, 80)
+        reset = visual('reset', 'actionButton', 800, 16, 200, 48)
+        reset['visual']['objects'] = {'text': [{'properties': {'text': {'expr': {'Literal': {'Value': "'Reset Filters'"}}}}}]}
+        rows = [slicer, kpi, product, reset]
+        before = copy.deepcopy(rows)
+        found = []
+        def emit(*args): found.append(args)
+        design.control_clearance(rows, page, 12, emit)
+        self.assertEqual(len(found), 2)  # 8-unit KPI gap and touching Reset/slicer.
+        self.assertTrue(all(f[1] == 'HEADER_CONTROL_CLEARANCE' for f in found))
+        self.assertEqual(rows, before)
+        reset['position']['y'] = 30
+        found.clear(); design.control_clearance(rows, page, 12, emit)
+        self.assertIn('HEADER_CONTROL_OVERLAP', [f[1] for f in found])
+        reset['position']['y'] = 0
+        kpi['position']['y'] = 164
+        found.clear(); design.control_clearance(rows, page, 12, emit)
+        self.assertEqual(found, [])
+        # A caller's intended smaller gap is honored; touching is not overlap.
+        kpi['position']['y'] = 148
+        found.clear(); design.control_clearance(rows, page, 8, emit)
+        self.assertEqual(found, [])
+
+    def test_composite_kpi_surface_clearance_instead_of_only_value_bounds(self):
+        page = {'name': 'sales', 'width': 1920, 'height': 1080}
+        def v(name, kind, y, h, w=200):
+            return {'name': name, 'position': dict(x=500, y=y, width=w, height=h), 'visual': {'visualType': kind}}
+        rows = [v('period', 'slicer', 60, 80), v('value', 'cardVisual', 180, 40),
+                v('card-surface', 'shape', 148, 150), v('page-background', 'shape', 0, 1080, 1920)]
+        found = []
+        design.control_clearance(rows, page, 12, lambda *args: found.append(args))
+        self.assertEqual(len(found), 1)
+        self.assertIn('card-surface', found[0][2])
+        self.assertNotIn('page-background', found[0][2])
+
+    def test_control_gap_rejects_invalid_values(self):
+        for value in (-1, float('nan'), float('inf'), True, '12'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                design.review(control_gap=value)
+
     def test_sparse_overview_and_dominant_supporting_regions(self):
         plan={'width':1920,'height':1080,'pages':[{'name':'Overview','panels':[
             {'kind':'time','title':'Demand','x':32,'y':500,'w':1100,'h':500,'data':[{'value':1}]*6},

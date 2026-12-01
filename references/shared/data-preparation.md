@@ -44,6 +44,8 @@ Use shared date/month/store dimensions with unique keys and supported relationsh
 
 Carry the policy into model measures. Query store-month, multi-month, one product, partial month, missing target and zero target. Preserve BLANK versus zero and define denominator behavior. Bind original numeric measures only after reconciliation.
 
+Also test a nonempty eligible population with **zero qualifying members**. `COUNTROWS` over an empty filtered table can return BLANK: a valid 0% coverage result must not disappear. Apply `COALESCE` to the qualifying count where zero is the intended meaning, while leaving a ratio with no eligible denominator undefined. See the [coverage example](../recipes/native-supporting-kpis.md#zero-qualifiers-versus-no-eligible-targets); do not replace all blanks with zero.
+
 ## Identities and relationships
 
 Example employees `E17/Alex` and `E42/Alex` have edges `M1→E17` and `M2→E42`. Use IDs for identity and names for display. Multiple assignments may require assignment keys. Duplicate edges need a deliberate aggregation/de-duplication rule; self-links, cycles, disconnected entities and missing managers need intentional treatment, not automatic deletion.

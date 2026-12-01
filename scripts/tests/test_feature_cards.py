@@ -13,6 +13,16 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_conditional_custom_rows_require_real_reference_values(self):
+        context = {'preview_data': {'rows': [
+            {'label': 'Below', 'value': 30}, {'label': 'Above', 'value': 120}]}}
+        feature = next(f['id'] for f in cards.catalog() if f['preview'] == 'conditional' and 'combo' in f['products'])
+        context['features'] = [feature]
+        with self.assertRaisesRegex(ValueError, 'reference_values'):
+            cards.render('combo', context)
+        context['preview_data']['reference_values'] = [40, 100]
+        self.assertIn('"reference_values": [40, 100]', cards.render('combo', context))
+
     def test_contextual_comparisons_validate_series_and_matching_finite_values(self):
         preview = {'rows': [{'label': 'Jan', 'value': 24}, {'label': 'Feb', 'value': 19}],
                    'series_labels': ['Actual tickets', 'Forecast tickets'], 'unit': 'tickets',

@@ -17,6 +17,13 @@ Run `test_relationship_safeguards.py` and the affected existing suites. The repo
 
 Use after meaningful workflow or preview changes. These are maintainer evaluations, not additional report approvals or mandatory per-report forms. Use isolated task-owned artifacts, synthetic inputs and permitted side effects. A browser simulation validates the gallery only, not a ZoomCharts/Power BI runtime. An instruction review establishes guidance coverage, not observed report-building success.
 
+For sequential planning and supporting-control changes, include these regressions:
+
+- Combo and Map both need setup choices: present Combo alternatives only, wait for the answer, then present Map alternatives. A second same-stage `configuration_groups` entry must be rejected; an explicitly requested broad gallery remains available through its existing mode.
+- Conditional columns and horizontal bars with below-target, above-target, equal and zero/zero members: reorder rows with their references and verify the same members keep their correct colors. Supplied actual rows without references must not receive invented targets. The repository-only `maintenance/test-run14-priorities.cjs` runs isolated headless previews at three widths and two themes, retaining synthetic evidence outside skill content.
+- Reset touching a Product slicer, and a Between slicer separated by only a small gap from a composite KPI surface: the design helper flags candidate crowding even without container intersection. Move fixtures to provide the intended clearance and verify the warnings clear; a clean geometry check must never be labelled a rendered spacing pass.
+- Review the scoped native KPI examples against current metadata before using them: pixel-radius shape, explicit amount scaling, responsive progress-icon failure, and zero qualifiers versus no eligible denominator. Tests or prose review of examples do not establish later-host behavior; native implementation needs its own saved-render/model checks within the actual report task.
+
 | Realistic request and raw inputs | Evaluate observable outcome |
 |---|---|
 | “Help me plan sales analysis; choose useful enhancements.” Sales by store/product/month, store-month targets, region/city hierarchy. | Existing base brief gains a coherent source→target→detail→reset journey; meaningful configuration alternatives are offered first, selection is received, then the populated exact-canvas wireframe is delivered separately; settled/single-treatment choices remain silent; no repeated discovery or individual-card approval. Comparable targets and grain policy remain explicit. |

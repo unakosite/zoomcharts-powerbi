@@ -14,7 +14,7 @@ Apply applicable sizing, spacing and layout rules before presenting the initial 
 
 Approval alone does not turn an agent-created deviation into a user override. A deliberate user change takes precedence over the affected skill rule; record that scope in the existing brief and preserve unaffected rules. Correct accidental deviations within authorization. Resolve a specific material conflict with the user's intended design when necessary.
 
-Every time a meaningful configuration decision needs the user's input, present illustrated option cards, including later follow-up decisions. Split independent decisions into separate steps:
+Every time a meaningful configuration decision needs the user's input, present illustrated alternatives for **one decision only**, including later follow-ups. Wait for the user's answer before presenting another decision, even if both involve setup or different charts. For example, ask the Combo comparison choice first; after the answer, ask the Map choice. Several alternatives to that one question are welcome; several independent questions in one preview are not. Preserve explicit requests for a broad discovery gallery. Split decision types into these stages:
 
 1. **Setup:** chart structure, category identity, colors/shapes/images and labels.
 2. **Interactions:** opening scope, selection/filtering, drill and expansion behavior.

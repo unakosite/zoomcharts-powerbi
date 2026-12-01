@@ -37,6 +37,8 @@ def validate(plan, stage='wireframe'):
         groups = plan.get('configuration_groups')
         if not isinstance(groups, list) or not groups:
             raise ValueError('Options stage needs configuration groups; omit this stage when no choice is needed')
+        if len(groups) != 1:
+            raise ValueError('Present one configuration decision per turn, even within the same stage; wait for its answer before the next group')
         stages = set()
         for group in groups:
             if not isinstance(group, dict) or not isinstance(group.get('visual'), str):

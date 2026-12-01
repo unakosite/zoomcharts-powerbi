@@ -24,6 +24,8 @@ These are synthetic illustrative values, not reusable report facts. A margin car
 
 Implementation sequence: resolve the supported native card's value/reference-label/layout/conditional-formatting capabilities first; compose supported native card/text/progress elements only where a single card cannot express the needed treatment. Bind every quantitative sub-element to model results rather than hard-coded text. Keep them within one compact card region, aligned to a shared content edge; group/tab-order coherently where supported. Native supporting elements are appropriate here; do not replace requested ZoomCharts analytical charts. Show hierarchy and comparison detail in the grayscale proposal, then validate one real card before replicating it. A plain number plus decorative accent line does not satisfy a reference containing progress, variance and supporting detail.
 
+For native rounded surfaces, explicit amount scaling, compact progress tracks and zero-qualifier coverage, use the [scoped supporting-KPI examples](../recipes/native-supporting-kpis.md). Re-resolve native properties against the current Microsoft metadata; these examples do not override the report's design or prescribe universal dimensions.
+
 Review main value, context, track, target, variance and status as one composition at whole-page size, including representative filtered, missing-target and over-target states when authorized. Reconcile arithmetic independently. Neither a populated value nor valid conditional formatting proves reference fidelity. The planning sketch must communicate these roles before implementation; do not claim the current basic KPI renderer supports richer detail without inspecting/extending it and validating the result.
 
 ## Native Reset composition recipe

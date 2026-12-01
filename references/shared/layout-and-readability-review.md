@@ -179,6 +179,10 @@ Check horizontal bar panels against the normal 40%-of-page-width allocation; not
 
 ## Header, KPI and point-size fidelity
 
+Reserve visible breathing space **between** Reset, slicer labels/controls and the KPI row. Budget each control's complete rendered footprint, including header text, date-slider handles, focus/hover chrome and dropdown edges; a nonintersecting container grid does not establish clearance. Check Reset-to-Product-label and date-slider-to-KPI transitions explicitly at the intended whole-page scale. Recheck after changing slicer height, fonts, padding or pane/viewport size. Fix crowded transitions as one composition rather than squeezing the next row or reducing legibility.
+
+`review-design.py --report <report.Report>` warns on candidate header-control overlaps and small external gaps, including nearby native KPI shapes. Its default review gap is 1.2% of canvas height; `--control-gap <canvas units>` allows a task-specific review threshold. This is a geometry warning, not a universal minimum or screenshot measurement. It cannot see overflowing labels, open dropdowns, native handle bounds or all composite/group states. A warning-free result still requires rendered review; do not move a control by an arbitrary increment merely to clear the heuristic.
+
 Before the first proposal and again in saved rendering, review navigation, title, description, reset and slicers as one composition. Remove large unused bands and unnecessary vertical separation; keep global navigation before titles/filters and retain distinct control scopes. Do not compress controls into ambiguity to save space. Check the actual header text and practical targets, not just occupied rectangles.
 
 Enforce the existing compact KPI default: size around values, labels and useful context, align the group to one side, minimize internal/background waste, and preserve an approved compact reference. A full-width row of dominant tiles fails without a content-based reason. Fix layout rather than enlarging cards to accommodate an inflexible preview. Check chart area recovered for useful context and compare actual whole-page proportions with the approved plan.
