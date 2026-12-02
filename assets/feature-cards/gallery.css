@@ -60,3 +60,6 @@
 #zc-feature-gallery .time-range-accessibility:focus-within{opacity:1;pointer-events:auto;background:var(--fc-bg)}
 #zc-feature-gallery .time-range-accessibility label{width:50%;font-size:11px}
 #zc-feature-gallery .time-range-accessibility input{width:100%;font:inherit;color:var(--fc-fg);background:var(--fc-bg);border:1px solid var(--fc-border);border-radius:4px}
+
+#zc-feature-gallery .fc-additional-mode{display:flex;align-items:center;gap:12px;margin:12px 22px 0;color:var(--fc-muted);font-size:12px}
+#zc-feature-gallery .fc-additional-mode select{flex:1;min-width:0;background:var(--fc-soft);color:var(--fc-fg);border:1px solid var(--fc-border);border-radius:8px;padding:8px;font:inherit;min-height:36px}

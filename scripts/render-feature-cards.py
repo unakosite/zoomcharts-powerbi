@@ -226,6 +226,8 @@ def render(visual, context=None, mode='planning', limit=None):
                 'assets/examples/graph/source-factory.png',
                 'assets/examples/network/team-icon.png',
                 'assets/examples/graph/synthetic-avatar.png')]
+    if any(f['preview'] == 'additional-auras' for f in features) and 'western_europe' not in data:
+        data['additional_geography'] = json.loads((ASSETS / 'western-europe-map.json').read_text(encoding='utf-8'))
     # Untrusted question text remains data; never allow script-element termination.
     payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ASSETS / 'gallery.html').read_text(encoding='utf-8')
@@ -239,8 +241,9 @@ def render(visual, context=None, mode='planning', limit=None):
     waterfall_sketches = (ASSETS / 'waterfall-sketches.js').read_text(encoding='utf-8')
     timeline_sketches = (ASSETS / 'timeline-sketches.js').read_text(encoding='utf-8')
     network_sketches = (ASSETS / 'network-sketches.js').read_text(encoding='utf-8')
+    additional_sketches = (ASSETS / 'additional-sketches.js').read_text(encoding='utf-8')
     style = (ASSETS / 'gallery.css').read_text(encoding='utf-8')
-    return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__PIE_FEATURE_SKETCHES__', pie_sketches).replace('__COMBO_FEATURE_SKETCHES__', combo_sketches).replace('__POINT_FEATURE_SKETCHES__', point_sketches).replace('__GRAPH_FEATURE_SKETCHES__', graph_sketches).replace('__MAP_FEATURE_SKETCHES__', map_sketches).replace('__WATERFALL_FEATURE_SKETCHES__', waterfall_sketches).replace('__TIMELINE_FEATURE_SKETCHES__', timeline_sketches).replace('__NETWORK_FEATURE_SKETCHES__', network_sketches).replace('__FEATURE_CARD_STYLE__', style)
+    return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__PIE_FEATURE_SKETCHES__', pie_sketches).replace('__COMBO_FEATURE_SKETCHES__', combo_sketches).replace('__POINT_FEATURE_SKETCHES__', point_sketches).replace('__GRAPH_FEATURE_SKETCHES__', graph_sketches).replace('__MAP_FEATURE_SKETCHES__', map_sketches).replace('__WATERFALL_FEATURE_SKETCHES__', waterfall_sketches).replace('__TIMELINE_FEATURE_SKETCHES__', timeline_sketches).replace('__NETWORK_FEATURE_SKETCHES__', network_sketches).replace('__ADDITIONAL_FEATURE_SKETCHES__', additional_sketches).replace('__FEATURE_CARD_STYLE__', style)
 
 
 def main():

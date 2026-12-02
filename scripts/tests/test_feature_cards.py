@@ -13,6 +13,32 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_additional_feature_support_matrix(self):
+        expected={'additional-others':{'donut','pie'},'additional-proportional':{'combo','combo-bar','timeline','timeseries'},'additional-band':{'combo','combo-bar','line','timeline','timeseries'},'additional-selection':{'scatter','bubble'},'additional-auras':{'map','shape-map'},'additional-link-width':{'graph'},'additional-change':{'combo','combo-bar','line','timeline','timeseries'}}
+        for key,products in expected.items():
+            feature=next(f for f in cards.catalog() if f['id']==key)
+            self.assertEqual(set(feature['products']),products)
+            for product in products:
+                self.assertIn(key,{f['id'] for f in cards.select_features(product,mode='gallery')})
+                self.assertNotIn('__ADDITIONAL_FEATURE_SKETCHES__',cards.render(product,{'features':[key]},mode='gallery'))
+        self.assertEqual(sum(len(products) for products in expected.values()),21)
+
+    def test_additional_readiness_and_planning_stage_are_specific(self):
+        for product,key,available,missing in [
+            ('combo','additional-band',['categories','actual','target'],['reference_range']),
+            ('map','additional-auras',['coordinates','location_id','categories'],['aura_groups']),
+            ('graph','additional-link-width',['edges','entity_id','actual'],['link_weights']),
+            ('timeseries','additional-proportional',['date','actual','composition','series'],['numeric_columns'])]:
+            selected=cards.select_features(product,{'features':[key],'available_data':available})
+            self.assertEqual(selected[0]['missing'],missing)
+        self.assertEqual(cards.select_features('scatter',{'features':['additional-selection'],'available_data':['entity_id','x','y']})[0]['readiness'],'ready')
+        self.assertEqual(cards.select_features('line',{'features':['additional-change'],'available_data':['categories','actual']})[0]['readiness'],'ready')
+        with self.assertRaises(ValueError):
+            cards.select_features('donut',{'features':['donut-kpi','additional-others']})
+        supplied=cards.render('map',{'features':['map-reach','additional-auras'],'preview_data':{'radius_km':80}},mode='gallery')
+        self.assertNotIn('"western_europe":',supplied)
+        self.assertIn('"additional_geography":',supplied)
+
     def test_network_product_contract_and_staged_readiness(self):
         gallery = cards.select_features('network', mode='gallery')
         self.assertEqual(len(gallery), 11)
@@ -40,7 +66,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_donut_menu_and_default_filtering(self):
         features=cards.select_features('donut',mode='gallery')
-        self.assertEqual([f['id'] for f in features],['donut-kpi','category-drill','slice-change','slice-label-backgrounds','slice-icons','donut-half','donut-3d'])
+        self.assertEqual([f['id'] for f in features],['donut-kpi','category-drill','slice-change','slice-label-backgrounds','slice-icons','donut-half','donut-3d','additional-others'])
         self.assertNotIn('chart-filter',{f['id'] for f in cards.catalog()})
         html=cards.render('donut',mode='gallery')
         for token in ('__ROUND_FEATURE_SKETCHES__','__FEATURE_CARD_STYLE__'):
@@ -49,7 +75,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_pie_menu_and_product_specific_shape_options(self):
         features = cards.select_features('pie', mode='gallery')
-        self.assertEqual([f['id'] for f in features], ['category-drill','slice-change','slice-label-backgrounds','slice-icons','pie-half','pie-3d'])
+        self.assertEqual([f['id'] for f in features], ['category-drill','slice-change','slice-label-backgrounds','slice-icons','pie-half','pie-3d','additional-others'])
         for product, foreign in [('pie', 'donut-half'), ('donut', 'pie-half')]:
             with self.assertRaises(ValueError):
                 cards.select_features(product, {'features':[foreign]})
@@ -62,7 +88,7 @@ class FeatureCardsTests(unittest.TestCase):
     def test_approved_combo_cards_are_product_scoped_and_available_for_planning(self):
         for product in ['combo','combo-bar']:
             features=cards.select_features(product,mode='gallery')
-            self.assertEqual(len(features),9)
+            self.assertEqual(len(features),12)
             self.assertFalse({'series-colors','multiple-series'} & {f['id'] for f in features})
             by_id={f['id']:f for f in features}
             self.assertEqual(by_id['category-drill']['title'],'Drill down on click')
@@ -77,7 +103,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_line_cards_and_explicit_configuration_preservation(self):
         features=cards.select_features('line',mode='gallery')
-        self.assertEqual([f['id'] for f in features],['category-drill','threshold','multiple-series','line-patterns'])
+        self.assertEqual([f['id'] for f in features],['category-drill','threshold','multiple-series','line-patterns','additional-band','additional-change'])
         self.assertEqual(features[0]['title'],'Drill down on click')
         self.assertEqual(features[1]['title'],'Compare with a benchmark')
         drill=cards.select_features('line',{'features':['category-drill'],'available_data':['categories','actual','hierarchy']})
@@ -89,7 +115,7 @@ class FeatureCardsTests(unittest.TestCase):
         self.assertIn('mouse-pointer-2',html)
 
     def test_approved_scatter_and_bubble_cards_and_drill_prerequisites(self):
-        for product,count in [('scatter',6),('bubble',7)]:
+        for product,count in [('scatter',7),('bubble',8)]:
             features=cards.select_features(product,mode='gallery')
             self.assertEqual(len(features),count)
             self.assertEqual(features[0]['id'],product+'-drill')
@@ -105,7 +131,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_graph_cards_and_portrait_only_planning(self):
         features=cards.select_features('graph',mode='gallery')
-        self.assertEqual(len(features),16)
+        self.assertEqual(len(features),17)
         full=next(f for f in features if f['id']=='graph-full')
         self.assertEqual(full['title'],'Open the full network on initial load')
         html=cards.render('graph',{'features':['graph-cards']})
@@ -129,7 +155,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_map_cards_geography_and_legacy_context_isolation(self):
         features=cards.select_features('map',mode='gallery')
-        self.assertEqual(len(features),9)
+        self.assertEqual(len(features),10)
         self.assertFalse({'map-size','map-reference'} & {f['id'] for f in features})
         self.assertEqual(next(f for f in features if f['id']=='map-cluster')['title'],'Group nearby nodes into clusters')
         html=cards.render('map',mode='gallery')
@@ -144,7 +170,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_shape_map_defaults_and_lasso_respect_product_contract(self):
         features=cards.select_features('shape-map',mode='gallery')
-        self.assertEqual(len(features),8)
+        self.assertEqual(len(features),9)
         self.assertFalse({'map-custom-shapes','map-size','map-reference'} & {f['id'] for f in features})
         image=next(f for f in features if f['id']=='map-category-icons')
         self.assertIn('Base64',image['description'])
@@ -175,7 +201,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_timeline_cards_and_timeseries_isolation(self):
         features=cards.select_features('timeline',mode='gallery')
-        self.assertEqual(len(features),8)
+        self.assertEqual(len(features),11)
         self.assertFalse({'series-colors','multiple-series'} & {f['id'] for f in features})
         by_id={f['id']:f for f in features}
         self.assertEqual(by_id['mixed-series']['title'],'Combine multiple chart types')
@@ -188,7 +214,7 @@ class FeatureCardsTests(unittest.TestCase):
 
     def test_approved_timeseries_cards_require_column_evidence_and_no_legend_field(self):
         features=cards.select_features('timeseries',mode='gallery')
-        self.assertEqual(len(features),8)
+        self.assertEqual(len(features),11)
         self.assertTrue(all('numeric_columns' in f['needs'] for f in features))
         self.assertFalse(any('categories' in f['needs'] for f in features))
         cluster=next(f for f in features if f['id']=='cluster-comparison')

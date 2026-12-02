@@ -27,6 +27,7 @@ __MAP_FEATURE_SKETCHES__
 __WATERFALL_FEATURE_SKETCHES__
 __TIMELINE_FEATURE_SKETCHES__
 __NETWORK_FEATURE_SKETCHES__
+__ADDITIONAL_FEATURE_SKETCHES__
 const featureIcon=(x,y,name,size=22)=>`<foreignObject x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}"><div xmlns="http://www.w3.org/1999/xhtml" class="fc-node-icon"><i data-lucide="${name}" aria-hidden="true"></i></div></foreignObject>`;
 function mapSketch(f,on,w){const g=data.map,sx=w/320,zoom=f.preview==='map-cluster'&&!on;let s=`<defs><clipPath id="clip-${f.id}"><rect width="${w}" height="180"/></clipPath></defs><g clip-path="url(#clip-${f.id})">`;
 const geo=zoom?g.zoom:g.overview;geo.paths.forEach(p=>s+=`<path d="${p.d}" transform="scale(${sx},.9375)" fill="var(--fc-${f.preview==='map-filter'&&on&&p.id==='LVA'?'ref':'land'})" stroke="var(--fc-bound)" stroke-width=".8"/>`);
@@ -74,7 +75,7 @@ data.features.forEach(f=>{
  const detailsText=[f.description,f.tradeoff,note].filter(Boolean);
  el.innerHTML=`<div class="fc-heading"><div class="fc-group">${esc(product)} · ${esc(f.group)}${f.recommended?' · Recommended':''}</div><h3>${esc(f.title)}</h3></div><div class="fc-preview"></div><div class="fc-legend" hidden></div><div class="fc-content"><p class="fc-benefit">${esc(f.benefit)}</p><details><summary>Requirements and details</summary>${detailsText.map(t=>`<p>${esc(t)}</p>`).join('')}<p>Support: ${esc(f.sources.join(' · '))}</p></details><div class="fc-actions"><button type="button" data-pick>${data.mode==='gallery'?'Explore this option':'Choose this option'}</button></div></div>`;
  root.querySelector('.fc-grid').append(el);
- const box=el.querySelector('.fc-preview');function update(){
+ const box=el.querySelector('.fc-preview');function update(){if(renderAdditionalFeature(f,box,el))return;
   if(renderTimelineExploration(f,box))return;
   if(renderRoundPreview(f,box,data.features.indexOf(f)))return;
   const w=360;box.innerHTML=`<svg viewBox="${data.visual==='map'&&data.western_europe?'0 0 360 200':data.visual==='graph'&&f.preview==='graph-card'?'0 -22 360 252':'0 -12 '+w+' 216'}" role="img" aria-label="${esc(f.title+'. '+f.description)}">${sketch(f,true,w)}</svg>`;
@@ -104,6 +105,7 @@ data.features.forEach(f=>{
 });
 if(data.map&&!data.western_europe)root.querySelector('.fc-map-source').textContent='Boundaries: Natural Earth (public domain), projected with d3-geo. Locations and values are illustrative. '+(data.preview_data.scope||'Baltic subset; not the full report geography.')+'';
 mapCardSource(root);
+if(data.additional_geography)root.querySelector('.fc-map-source').append(document.createTextNode(' Aura illustration: a separate Western Europe example using Natural Earth geography.'));
 new ResizeObserver(()=>updates.forEach(fn=>fn())).observe(root);updates.forEach(fn=>fn());
 })();
 </script>

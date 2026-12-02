@@ -2712,6 +2712,321 @@
           ]
         }
       }
+    },
+    {
+      "id": "additional-others",
+      "preview": "additional-others",
+      "products": [
+        "donut",
+        "pie"
+      ],
+      "group": "Exploration",
+      "title": "Group smaller slices into “Others”",
+      "benefit": "Keep many-category charts readable, then explore the grouped slices.",
+      "description": "Group categories into one Others slice with a serrated outer edge. This illustrative setup keeps three categories visible and groups seven smaller categories (12%, 10%, 9%, 8%, 7%, 5% and 4%) into 55%. Clicking Others reveals its underlying categories.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/donut.md",
+        "references/capabilities/donut.json"
+      ],
+      "decision_stage": "interactions",
+      "gallery_order": 300,
+      "tags": [
+        "discovery",
+        "composition"
+      ],
+      "product_overrides": {
+        "pie": {
+          "sources": [
+            "references/visuals/pie.md",
+            "references/capabilities/pie.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "additional-proportional",
+      "preview": "additional-proportional",
+      "products": [
+        "combo",
+        "combo-bar",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Composition",
+      "title": "Compare proportions with a 100% stacked chart",
+      "benefit": "Compare category mix independently of the size of each total.",
+      "description": "Each stack represents 100%. Segment sizes show each series share of its stack; this differs from an ordinary stacked chart. Timeline favors category grouping through Legend; TimeSeries stacks separate numeric columns and retains its DAX/time-navigation restrictions.",
+      "needs": [
+        "actual",
+        "composition"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/capabilities/combo.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 301,
+      "tags": [
+        "discovery",
+        "composition"
+      ],
+      "product_overrides": {
+        "combo-bar": {
+          "sources": [
+            "references/visuals/combo-bar.md",
+            "references/capabilities/combo-bar.json"
+          ]
+        },
+        "timeline": {
+          "sources": [
+            "references/visuals/timeline.md",
+            "references/capabilities/timeline.json"
+          ]
+        },
+        "timeseries": {
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json"
+          ],
+          "needs": [
+            "actual",
+            "composition",
+            "series",
+            "numeric_columns"
+          ]
+        }
+      }
+    },
+    {
+      "id": "additional-band",
+      "preview": "additional-band",
+      "products": [
+        "combo",
+        "combo-bar",
+        "line",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Comparisons",
+      "title": "Show an acceptable range",
+      "benefit": "See which results fall inside or outside the desired range.",
+      "description": "Use an Area threshold between two reference values. The shaded band in this example spans 60 to 85. Values, units and favorable direction require business meaning.",
+      "needs": [
+        "actual",
+        "reference_range"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/capabilities/combo.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 302,
+      "tags": [
+        "discovery",
+        "comparison"
+      ],
+      "product_overrides": {
+        "combo-bar": {
+          "sources": [
+            "references/visuals/combo-bar.md",
+            "references/capabilities/combo-bar.json"
+          ]
+        },
+        "line": {
+          "sources": [
+            "references/visuals/line.md",
+            "references/capabilities/line.json"
+          ]
+        },
+        "timeline": {
+          "sources": [
+            "references/visuals/timeline.md",
+            "references/capabilities/timeline.json"
+          ]
+        },
+        "timeseries": {
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json"
+          ],
+          "needs": [
+            "actual",
+            "reference_range",
+            "numeric_columns"
+          ]
+        }
+      }
+    },
+    {
+      "id": "additional-selection",
+      "preview": "additional-selection",
+      "products": [
+        "scatter",
+        "bubble"
+      ],
+      "group": "Exploration",
+      "title": "Select a group of points",
+      "benefit": "Investigate a selected set of points together.",
+      "description": "Select several points using a rectangular drag or a freeform lasso. The illustration demonstrates selection, separately from clicking a point to drill into a hierarchy. Bubble markers also vary by a third numeric value.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/capabilities/scatter.json"
+      ],
+      "decision_stage": "interactions",
+      "gallery_order": 303,
+      "variants": [
+        "rectangle",
+        "lasso"
+      ],
+      "tags": [
+        "discovery",
+        "comparison"
+      ],
+      "product_overrides": {
+        "bubble": {
+          "sources": [
+            "references/visuals/bubble.md",
+            "references/capabilities/bubble.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "additional-auras",
+      "preview": "additional-auras",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Group identity",
+      "title": "Show related locations with auras",
+      "benefit": "Recognize which locations belong to the same group.",
+      "description": "Assign locations to aura groups. Use individual nodes: auras are hidden while nodes are clustered. The Western Europe basemap uses sourced geography; extra example markers are illustrative locations, not named real sites.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "aura_groups"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/map.md",
+        "references/capabilities/map.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 304,
+      "tags": [
+        "discovery",
+        "comparison"
+      ],
+      "product_overrides": {
+        "shape-map": {
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "additional-link-width",
+      "preview": "additional-link-width",
+      "products": [
+        "graph"
+      ],
+      "group": "Comparisons",
+      "title": "Show relationship strength through link width",
+      "benefit": "Make stronger and weaker connections easy to distinguish.",
+      "description": "Use the Graph Link Width field to encode relationship values. All node sizes stay equal so only link thickness communicates strength. Source/target identities and link aggregation must be defined.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual",
+        "link_weights"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 305,
+      "tags": [
+        "discovery",
+        "relationships"
+      ],
+      "product_overrides": {}
+    },
+    {
+      "id": "additional-change",
+      "preview": "additional-change",
+      "products": [
+        "combo",
+        "combo-bar",
+        "line",
+        "timeline",
+        "timeseries"
+      ],
+      "group": "Comparisons",
+      "title": "Highlight change between two values",
+      "benefit": "Make the size and direction of a change immediately visible.",
+      "description": "Use a Change threshold to compare two values. Here the first value is 40 and the last is 65: an increase of 25, or 62.5%. The illustration shows a first-to-last comparison, not a forecast or automatic period-over-period calculation.",
+      "needs": [
+        "actual"
+      ],
+      "tradeoff": "Synthetic examples illustrate configuration choices. Exact controls, data readiness and runtime behavior require verification when applying the option to a report.",
+      "sources": [
+        "references/visuals/combo.md",
+        "references/capabilities/combo.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 306,
+      "tags": [
+        "discovery",
+        "comparison"
+      ],
+      "product_overrides": {
+        "combo-bar": {
+          "sources": [
+            "references/visuals/combo-bar.md",
+            "references/capabilities/combo-bar.json"
+          ]
+        },
+        "line": {
+          "sources": [
+            "references/visuals/line.md",
+            "references/capabilities/line.json"
+          ]
+        },
+        "timeline": {
+          "sources": [
+            "references/visuals/timeline.md",
+            "references/capabilities/timeline.json"
+          ]
+        },
+        "timeseries": {
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json"
+          ],
+          "needs": [
+            "actual",
+            "numeric_columns"
+          ]
+        }
+      }
     }
   ]
 }
