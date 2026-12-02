@@ -10,7 +10,7 @@ import unittest
 from zipfile import ZipFile
 
 sys.dont_write_bytecode = True
-SCRIPT = Path(__file__).resolve().parents[1] / 'validate-filter-visuals.py'
+SCRIPT = (Path(__file__).resolve().parents[2] / 'scripts') / 'validate-filter-visuals.py'
 sys.path.insert(0, str(SCRIPT.parent))
 spec = importlib.util.spec_from_file_location('zc_validator', SCRIPT)
 validator = importlib.util.module_from_spec(spec)
@@ -209,12 +209,12 @@ class ValidatorTests(unittest.TestCase):
         self.assertEqual(result['status'], 'succeededWithWarnings')
         self.assertGreater(result['warnings'], 0)
 
-    def test_routine_standard_needs_no_experiment_record(self):
+    def test_routine_standard_needs_no_acceptance_record(self):
         self.assertEqual(self.validate('standard'), [])
         code, result = self.cli('--preset', 'standard')
         self.assertEqual(code, 0)
         self.assertEqual(result['warnings'], 0)
-        self.assertEqual(result['experimentEvidenceChecks'], 'not requested')
+        self.assertEqual(result['acceptanceEvidenceChecks'], 'not requested')
         self.assertIn('No result establishes rendered design or live behavior', result['limitations'])
 
     def test_configuration_defects_still_warn_without_a_record(self):
@@ -226,18 +226,22 @@ class ValidatorTests(unittest.TestCase):
             self.assertTrue(any(defect in m for m in messages), messages)
         self.assertFalse(any('acceptance decisions' in m or 'hierarchySetup' in m for m in messages))
 
-    def test_experiment_flag_and_existing_alias_have_same_checks(self):
-        record = self.root / 'experiment.json'
+    def test_acceptance_record_checks_evidence_and_experiment_flag_is_rejected(self):
+        record = self.root / 'acceptance.json'
         record.write_text(json.dumps(self.record), encoding='utf-8')
-        code, current = self.cli('--preset', 'standard', '--experiment-record', record)
-        old_code, alias = self.cli('--preset', 'standard', '--acceptance-record', record)
-        self.assertEqual((code, current), (old_code, alias))
-        self.assertEqual(current['experimentEvidenceChecks'], 'requested')
+        code, current = self.cli('--preset', 'standard', '--acceptance-record', record)
+        self.assertEqual(code, 0)
+        self.assertEqual(current['acceptanceEvidenceChecks'], 'requested')
+        old = subprocess.run([sys.executable, '-B', str(SCRIPT), str(self.root / 'Report'),
+                              '--preset', 'standard', '--experiment-record', str(record)],
+                             capture_output=True, text=True)
+        self.assertEqual(old.returncode, 2)
+        self.assertIn('unrecognized arguments: --experiment-record', old.stderr)
 
-    def test_explicit_empty_experiment_record_still_warns(self):
+    def test_explicit_empty_acceptance_record_still_warns(self):
         record = self.root / 'experiment.json'
         record.write_text(json.dumps({'visuals': {}}), encoding='utf-8')
-        code, result = self.cli('--preset', 'standard', '--experiment-record', record)
+        code, result = self.cli('--preset', 'standard', '--acceptance-record', record)
         self.assertEqual(code, 0)
         self.assertTrue(any('Missing explicit acceptance decisions' in f['message'] for f in result['findings']))
         self.assertTrue(any('Missing hierarchySetup' in f['message'] for f in result['findings']))
@@ -546,13 +550,13 @@ class ValidatorTests(unittest.TestCase):
         self.validate('standard', self.record)
         self.assertEqual(before, self.native_path.read_bytes())
 
-    def test_focused_inventory_retains_coverage_checks_without_experiment_record(self):
+    def test_focused_inventory_retains_coverage_checks_without_acceptance_record(self):
         coverage = self.bind_color_inventory()
         inventory = {'visuals': {'page/donut': coverage}}
         self.save()
         result = mixed.validate(self.root, {'donut': CAP}, 'standard', color_inventory=inventory)
         self.assertEqual(result['findings'], [])
-        self.assertEqual(result['experimentEvidenceChecks'], 'not requested')
+        self.assertEqual(result['acceptanceEvidenceChecks'], 'not requested')
         self.assertEqual(result['separateColorInventoriesChecked'], 1)
         self.native['visual']['objects']['dataPoint'].pop()
         self.save_native()

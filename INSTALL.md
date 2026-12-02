@@ -10,7 +10,8 @@ Once the repository is available, replace `OWNER/REPOSITORY` with its real GitHu
 Use $skill-installer to install the skill named zoomcharts-powerbi from
 https://github.com/OWNER/REPOSITORY.
 SKILL.md is at the repository root. Preserve the name zoomcharts-powerbi.
-Include agents, assets, references and scripts with it.
+Install only SKILL.md, agents, assets, references and scripts.
+Exclude maintenance, repository documentation, BASELINE.json, .git and caches.
 Do not overwrite an existing installation or install other dependencies
 without explaining the required changes.
 ```
@@ -19,7 +20,7 @@ For a reproducible installation, supply a specific reviewed Git ref when asking 
 
 The built-in installer chooses its configured user skill directory; its default may be `~/.codex/skills`. Do not also make a second manual installation with the same skill name. Review the reported installation path.
 
-The installer installs the ZoomCharts skill, not the Microsoft toolchain. Verify prerequisites separately.
+Use only the five installable items above; do not install the repository root wholesale. A public skill ZIP excludes development history and includes user guides alongside the skill files. The installer installs the ZoomCharts skill, not the Microsoft toolchain. Verify prerequisites separately.
 
 ## Option 2: Install a downloaded copy manually
 

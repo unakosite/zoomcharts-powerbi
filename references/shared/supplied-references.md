@@ -1,6 +1,6 @@
 # Supplied visual behavior references
 
-The user supplied AI reference documents for thirteen visual families, all
+The bundled AI reference documents cover thirteen visual families, all
 stating a **23 November 2026** snapshot. Their explanations, setting paths,
 hyperlinks and tables are imported locally and are available through the existing
 documentation lookup. Together they contribute 3,485 entries: 3,483 with explanatory text and two empty Combo Bar placeholders. No website requests were made for these imports.
@@ -46,8 +46,7 @@ it is not represented as new DOCX text.
 ## Evidence and precedence
 
 - Prefer the supplied explanation over older website text at the same product
-  URL. Keep the document filename, hash, snapshot date, original exported URL and
-  local-import timestamp attached. Imported timestamps are not website retrievals.
+  URL. Keep the document filename, hash, snapshot date, public source URL attached. A bundled source date does not establish current website availability.
 - For exact PBIR keys, types, enums, selectors, roles and mappings, use the selected
   product's bundled capabilities. UI labels and source URL paths are not those
   internal identifiers. Do not change schemas, validator limits or the source
@@ -76,13 +75,7 @@ Source claims and uncertainty remain in the product guides and structured source
 
 Keep package hierarchy limits when document sections disagree; a request for 10–12 actual drill levels needs targeted evidence for that report/version. For Pie, a Measure-kind role alone does not establish an integer-only runtime constraint: retain the source claim without adding a validator restriction, and resolve decimal/negative cases against the target version.
 
-Many exported links use `http://localhost`. Only the documentation origin is
-normalized to `https://zoomcharts.com`; paths and original URLs are preserved.
-This is local identity normalization, not verification that a live URL works.
-Links outside documentation paths may retain an exported `localhost` origin, and
-some body links have source typos such as `/een/`. These are source text, not local
-endpoints to call; preserve the attribution and establish a public destination if
-external navigation is actually needed. No malformed body-link path was guessed.
+Public documentation URLs identify sources; their inclusion does not establish current live availability. Obsolete local export URLs and import history are omitted. Where an unusable body hyperlink was removed, its visible explanatory text remains. Do not guess missing destinations or treat a document-local identity as a network endpoint.
 Foreign-product or malformed entry source URLs use `docx://<visual>/...` IDs
 instead. Pass an exact ID to `--page` and inspect `source_issues`; do not browse it
 or silently correct its source path. Cross-product hyperlinks in ordinary body

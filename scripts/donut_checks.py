@@ -2,7 +2,7 @@
 
 Schema/registration/binding checks belong to validate-filter-visuals.py.
 Routine checks inspect configuration. Detailed evidence checks are explicitly
-opted into for experiments; neither path establishes rendered/runtime behavior.
+opted into for optional report acceptance; neither path establishes rendered/runtime behavior.
 """
 import json
 from pathlib import Path
@@ -35,7 +35,7 @@ OBSERVED_INSIDE_ENUMS = {
 
 
 def canonical_property(group, prop, expression):
-    """Observed Donut encodings only; see maintenance/desktop-normalization.md."""
+    """Observed Donut encodings only; see references/shared/desktop-normalization.md."""
     if (group, prop) == ('labels', 'percentLabelLine') and expression == {'expr': {'Literal': {'Value': '2L'}}}:
         return {'expr': {'Literal': {'Value': "'2'"}}}
     observed = OBSERVED_INSIDE_ENUMS.get((group, prop))
@@ -158,8 +158,8 @@ def check_standard(visual, location, record, emit, page, allow_kpi_targets=False
             emit('warning', location, f'Readable label size needs review: {prefix}; effective configured size/unit is missing or nonpositive. No numeric floor proves native/ZoomCharts visual balance.')
 
 
-def check_experiment_decisions(record, location, emit):
-    """Evidence completeness for an explicitly supplied experiment record only."""
+def check_acceptance_decisions(record, location, emit):
+    """Evidence completeness for an explicitly supplied acceptance record only."""
     decisions = record.get('decisions', {})
     if not isinstance(decisions, dict):
         decisions = {}
@@ -244,7 +244,7 @@ def saved_colors(visual, group, location, emit):
     return colors
 
 
-def check_color_coverage(visual, record, visuals, location, emit, experiment=False):
+def check_color_coverage(visual, record, visuals, location, emit, acceptance=False):
     coverage = record.get('colorCoverage')
     objects = visual.get('objects', {})
     if coverage is None:
@@ -255,7 +255,7 @@ def check_color_coverage(visual, record, visuals, location, emit, experiment=Fal
                     emit('warning', location, f'Conflicting {group} mappings for {key!r}: {", ".join(sorted(colors))}.')
         if groups:
             message = ('Static color mappings lack model-derived colorCoverage inventory; child/native completeness not checked.'
-                       if experiment else 'Static category color mappings need comparison with model members and matching visuals; completeness is not established. Optionally supply --color-inventory for automated coverage checks.')
+                       if acceptance else 'Static category color mappings need comparison with model members and matching visuals; completeness is not established. Optionally supply --color-inventory for automated coverage checks.')
             emit('warning', location, message)
         return
     try:
@@ -356,7 +356,7 @@ def check_requested_features(visual, requested, location, emit):
 
 
 def check_visual(visual, page, record, visuals, location, emit,
-                 preset=None, allow_kpi_targets=False, allow_features=(), experiment=False):
+                 preset=None, allow_kpi_targets=False, allow_features=(), acceptance=False):
     check_slice_labels(visual, location, emit)
     state = visual.get('query', {}).get('queryState', {})
     categories = state.get('Category', {}).get('projections', [])
@@ -385,8 +385,8 @@ def check_visual(visual, page, record, visuals, location, emit,
     check_requested_features(visual, set(allow_features), location, emit)
     if preset == 'standard':
         check_standard(visual, location, record, emit, page, allow_kpi_targets)
-    if experiment:
-        check_experiment_decisions(record, location, emit)
+    if acceptance:
+        check_acceptance_decisions(record, location, emit)
         check_hierarchy(visual, record, location, emit)
     if preset == 'standard' or 'colorCoverage' in record:
-        check_color_coverage(visual, record, visuals, location, emit, experiment)
+        check_color_coverage(visual, record, visuals, location, emit, acceptance)

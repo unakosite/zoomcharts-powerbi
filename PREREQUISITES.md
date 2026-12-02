@@ -42,7 +42,7 @@ Windows is needed for the Power BI Desktop portions of this workflow. On macOS/L
 
 Other agent-skill-compatible AI applications may load these files. Full compatibility is unverified: check their skill discovery rules, script execution, tool integration, data access, HTML/image display and Power BI host support. Tool names and integrations can differ from Codex. Ordinary file upload into a chat is not an end-to-end installation.
 
-No personal lifecycle skill, local username, private working directory or pre-existing authenticated session from the maintainer's machine is included or required as a portable dependency. For Desktop work, configure the recipient's own lifecycle/UI workflow to preserve unsaved reports and release any native capture resources correctly. Do not copy the maintainer's personal permissions into another user's environment.
+For Desktop work, use the recipient's supported host/UI workflow to preserve unsaved reports and release native capture resources. No separate personal lifecycle skill or authenticated session from another computer is required.
 
 ## Data, network and permissions
 
@@ -56,4 +56,4 @@ No personal lifecycle skill, local username, private working directory or pre-ex
 
 Check current [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for the intended authors, viewers and distribution. Microsoft access rights are separate. Do not assume a preview grants production rights or promise a suite-wide trial duration. Missing license credentials alone need not prevent initial planning or authoring; report any actual enforced restriction.
 
-Reuse terms for original skill content and redistribution notices for third-party material must be settled before a public release. The maintainer has not selected a license as part of this draft.
+Use and unchanged sharing of this ZoomCharts-copyrighted skill are permitted under [Copyright and permitted use](SKILL.md#copyright-and-permitted-use). Modification and distribution of modified copies require prior written permission. Reports you create are not subject to these skill restrictions; third-party materials retain their respective licenses.

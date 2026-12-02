@@ -14,7 +14,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 sys.dont_write_bytecode = True
-SCRIPTS = Path(__file__).resolve().parents[1]
+SCRIPTS = (Path(__file__).resolve().parents[2] / 'scripts')
 sys.path.insert(0, str(SCRIPTS))
 
 
@@ -28,7 +28,7 @@ def module(filename, name):
 catalog = module('visual_catalog.py', 'catalog')
 validator = module('validate-filter-visuals.py', 'filter_validator')
 inspector = module('visual-metadata.py', 'metadata_inspector')
-importer = module('import-filter-defaults.py', 'filter_importer')
+importer = module('../maintenance/scripts/import-filter-defaults.py', 'filter_importer')
 
 
 def fixture_cap(slug='line'):

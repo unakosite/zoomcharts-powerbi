@@ -6,7 +6,7 @@ import os from 'node:os';
 import { createRequire } from 'node:module';
 import { allowedSchemaUrl, sameSchemaIdentity, decodeQuoted, extractSchemas, externalRefs,
   schemaTree, compileSchema, desktopSchemas, findCliPackage, collectDesktopSchemas,
-  desktopDiscoveryCommand, warningSummary, cliPackageNear } from '../validate-pbir.mjs';
+  desktopDiscoveryCommand, warningSummary, cliPackageNear } from '../../scripts/validate-pbir.mjs';
 import { spawnSync } from 'node:child_process';
 
 const root = 'https://developer.microsoft.com/json-schemas/fabric/test/root/1.0.0/schema.json';

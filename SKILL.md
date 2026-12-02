@@ -7,7 +7,7 @@ description: Plan, build and improve interactive Power BI reports with ZoomChart
 
 Build useful, modern reports that people explore through charts. Start from the user's question and data, design a connected exploration journey, then choose supported features that add context or reveal a useful relationship. Attractive styling and correct bindings both matter; neither replaces accurate measures or understandable interactions.
 
-Use the installed Microsoft Power BI report authoring workflow for requirements, PBIR/PBIP, host validation, preview and report transport. Use its semantic-model workflow for model and DAX changes. Keep Microsoft plugin files unmodified. Follow task permissions and local Desktop lifecycle/capture instructions; this skill grants no publishing, installation or live-interaction permission. Complete supported work and name exact unavailable capabilities.
+Use the installed Microsoft Power BI report authoring workflow for requirements, PBIR/PBIP, host validation, preview and report transport. Use its semantic-model workflow for model and DAX changes. Keep Microsoft plugin files unmodified. Follow task permissions and the host environment's supported Desktop/capture workflow; this skill grants no publishing, installation or live-interaction permission. Complete supported work and name exact unavailable capabilities.
 
 Read [required planning and presentation behavior](references/shared/required-behavior.md) before planning, building or reviewing. It governs staged option cards, exclusive Donut category identification, Reset Filters placement and evidence-based acceptance. Read only the additional references needed for the current operation.
 
@@ -82,8 +82,18 @@ At handoff explain a useful exploration path, configured features, source of mea
 
 Keep validation-only previews internal. Do not attach, publish, open as a user-facing preview, or link test HTML/screenshots in the handoff unless the user explicitly asks. Generated validation artifacts are not installed skill content or report deliverables. User-requested planning options/wireframes remain user-facing; this rule applies to internal testing output.
 
-Verify the complete deliverable in its [intended delivery folder](references/shared/authoring.md#delivery-and-experiment-records), including dependencies and refresh paths. Maintain one current experiment status apart from historical observations. A valid build in an undisclosed working directory is not a completed handoff.
+Verify the complete deliverable in its [intended delivery folder](references/shared/authoring.md#delivery-and-handoff), including dependencies and refresh paths. A valid build in an undisclosed working directory is not a completed handoff.
 
 ## Resources
 
-`references/visuals/` holds fourteen Filter guides; `references/shared/` holds workflows. `references/capabilities/`, `defaults/`, `documentation/` and `supplied/` establish distinct evidence layers; `references/catalog/` records identities/verification. `assets/presets/` and `assets/examples/` support authoring. `scripts/render-report-plan.py --stage options` renders selected configuration cards; its default `wireframe` stage renders only the page layout. Separate example inputs live in `assets/wireframes/`. These are illustrations, not runtime visuals or licenses. [Maintainer checks](references/shared/presets.md#maintainer-regression-checks) and [behavior benchmarks](references/maintenance/behavior-benchmarks.md) validate skill changes without becoming routine report prerequisites.
+`references/visuals/` holds fourteen Filter guides; `references/shared/` holds workflows. `references/capabilities/`, `defaults/`, `documentation/` and `supplied/` establish distinct evidence layers; `references/catalog/` records identities/verification. `assets/presets/` and `assets/examples/` support authoring. `scripts/render-report-plan.py --stage options` renders selected configuration cards; its default `wireframe` stage renders only the page layout. Separate example inputs live in `assets/wireframes/`. These are illustrations, not runtime visuals or licenses.
+
+## Copyright and permitted use
+
+Copyright © ZoomCharts. All rights reserved except as expressly permitted below.
+
+You may install and use this skill to create, edit and review Power BI reports. You may share complete, unchanged copies with others for their use, provided all copyright notices and these terms remain included.
+
+You may not modify the skill, create derivative versions, or distribute modified copies without prior written permission from ZoomCharts.
+
+These restrictions apply to the skill itself, not to reports you create using it. ZoomCharts visuals, Microsoft products and any third-party materials remain subject to their respective licenses.

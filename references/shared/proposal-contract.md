@@ -75,19 +75,15 @@ Optional page `purpose` (`overview` or `detail`) and `composition_reason` explai
 
 ## Evidence-aware acceptance
 
-Apply [required behavior](required-behavior.md#acceptance-and-enforcement) independently of selected-feature and geometry checks. The optional `--acceptance` argument consumes concise task-owned checks with passed/failed/unverified status and evidence; it does not manufacture rendered proof. Failed rendered or interaction requirements remain errors even when PBIR checks pass. Mark user feedback that invalidates an earlier appearance pass as superseding that pass, and update the current experiment status before reuse.
+Apply [required behavior](required-behavior.md#acceptance-and-enforcement) independently of selected-feature and geometry checks. The optional `--acceptance` argument consumes concise task-owned checks with passed/failed/unverified status and evidence; it does not manufacture rendered proof. Failed rendered or interaction requirements remain errors even when PBIR checks pass. Mark user feedback that invalidates an earlier appearance pass as superseding that pass, and update the current report acceptance status before reuse.
 
 ## Comparable series in grayscale sketches
 
 For same-unit actual/reference time comparisons, use `kind:"time", treatment:"overlap"`, `comparison:{"actual_label":"Actual","label":"Forecast"}` and a nonnegative `reference_value` alongside each row's actual `value`. The renderer uses one maximum and zero baseline, draws the wide reference behind narrow actual, and keeps both original values. Do not sum the pair or imply statistical confidence. This illustration proves neither runtime roles nor stacking; carry the selected feature into real visual checks. Shared units and actual/reference business meaning must be established from the source. Use 2–4 representative periods at conversation size; detailed periods belong in the report.
 
-## Reference contracts and experiment evidence
+## Reference and configuration contracts
 
 In the existing brief record style requirements separately from functional selections: what came from the reference, which options were offered, the user's actual decision, supported mechanism/dependency, affected panel/visual IDs and distinct configuration/model/render/interaction outcomes. A reason such as “reference supplied” does not establish functional selection. Planning KPI sketches must communicate intended supporting detail/progress/variance hierarchy rather than a basic card when richer composition is required. Use the reference-fidelity recipe as the implementation example; unsupported sketch detail is a renderer limitation to resolve, not a waiver.
-
-Maintain one authoritative current status (human-readable and machine-readable when used) alongside chronological history. Update phase, approval, delivered project, latest verified outcomes and exact remaining limitations after meaningful work. Supersede stale planning/pending diagnoses explicitly rather than deleting provenance. Record observation, hypothesis, attempted setting and measured result separately; failed attempts do not become recommended defaults. Distinguish fresh saved evidence from a warm unsaved view. Retain original warnings and timestamps/wait separation; do not reconstruct missing timing.
-
-When recording run 13 or summarizing it later, supersede the earlier “reference supplies treatments; options skipped” interpretation: styling alone did not settle chart configuration. Include later user observations about missing KPI detail, internal stack rounding and Reset imbalance. Do not modify an existing report or historical experiment log merely because this skill is updated; those artifacts need their own task authorization.
 
 ## Horizontal comparisons and rich KPI sketch inputs
 

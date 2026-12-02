@@ -8,7 +8,7 @@ import tempfile
 import unittest
 
 sys.dont_write_bytecode = True
-SCRIPTS = Path(__file__).resolve().parents[1]
+SCRIPTS = (Path(__file__).resolve().parents[2] / 'scripts')
 sys.path.insert(0, str(SCRIPTS))
 spec = importlib.util.spec_from_file_location('verified_validator', SCRIPTS / 'validate-filter-visuals.py')
 validator = importlib.util.module_from_spec(spec)

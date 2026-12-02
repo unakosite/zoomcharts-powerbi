@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-spec=importlib.util.spec_from_file_location('recovery',Path(__file__).resolve().parents[1]/'recover-desktop-schemas.py')
+spec=importlib.util.spec_from_file_location('recovery',(Path(__file__).resolve().parents[2] / 'scripts')/'recover-desktop-schemas.py')
 recovery=importlib.util.module_from_spec(spec);spec.loader.exec_module(recovery)
 VERSION='2.159.1231.0'
 URL='https://download.microsoft.com/download/example/PBIDesktop.exe'

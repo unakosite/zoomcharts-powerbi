@@ -9,10 +9,10 @@ import unittest
 from unittest.mock import patch
 
 sys.dont_write_bytecode = True
-SCRIPTS = Path(__file__).resolve().parents[1]
+SCRIPTS = (Path(__file__).resolve().parents[2] / 'scripts')
 sys.path.insert(0, str(SCRIPTS))
 import metadata_store as store
-spec = importlib.util.spec_from_file_location('legacy_export', SCRIPTS / 'export-legacy-metadata.py')
+spec = importlib.util.spec_from_file_location('legacy_export', SCRIPTS.parent / 'maintenance/scripts/export-legacy-metadata.py')
 exporter = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(exporter)
 

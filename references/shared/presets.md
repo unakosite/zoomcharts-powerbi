@@ -10,7 +10,7 @@ Confirm `visualType` matches the target product, allowing the host's verified re
 
 Adjust individual preset settings only to satisfy explicit task requirements, preserve intentional existing-report styling, or correct a demonstrated rendering or design issue. Keep unrelated preset settings unchanged. Record the requirement or observed issue motivating a change in the report's review notes, then recheck the affected visual and whole page for regressions. Do not restyle a visual merely because another appearance is possible.
 
-Use [current defaults](preferred-defaults.md) for page composition and shared styling. Resolve settings the preset leaves unspecified, such as target-model bindings, theme-dependent colors, palette member mappings, precision and panel geometry, for the actual report. Completing unspecified settings is distinct from overriding encoded defaults. The `adaptation` entries describe checks and conditional feature needs, not permission to replace preset settings wholesale. Assess typography and geometry at the intended viewing size as part of the [coordinated page design](preferred-defaults.md#design-as-a-coordinated-system); review alone does not require changing settings that already satisfy the brief. Experiment-specific widths, axis heights and font sizes are not new preset defaults. Preserve product/preset baselines until a demonstrated need justifies a targeted override, then verify both the local effect and the page hierarchy. Repeated compensating overrides should trigger layout/chart-treatment review instead of wholesale preset changes.
+Use [current defaults](preferred-defaults.md) for page composition and shared styling. Resolve settings the preset leaves unspecified, such as target-model bindings, theme-dependent colors, palette member mappings, precision and panel geometry, for the actual report. Completing unspecified settings is distinct from overriding encoded defaults. The `adaptation` entries describe checks and conditional feature needs, not permission to replace preset settings wholesale. Assess typography and geometry at the intended viewing size as part of the [coordinated page design](preferred-defaults.md#design-as-a-coordinated-system); review alone does not require changing settings that already satisfy the brief. Task-specific widths, axis heights and font sizes are not new preset defaults. Preserve product/preset baselines until a demonstrated need justifies a targeted override, then verify both the local effect and the page hierarchy. Repeated compensating overrides should trigger layout/chart-treatment review instead of wholesale preset changes.
 
 ## Resolve conditional styling
 
@@ -67,24 +67,7 @@ Do not assume all products support a common toolbar container, position key, dar
 python <skill>/scripts/validate-filter-visuals.py <report.Report>
 ```
 
-This checks the actual saved report against the bundled product contracts. Maintainer regression checks of the preset definitions and styling scenarios run separately; report building does not require running a preset test suite. Static validation does not establish effective host inheritance, numerical totals, palette selectors, rendered fit or interactions. Apply the shared correction gate to every resulting page.
-
-## Maintainer regression checks
-
-Regression fixtures and their business-specific cases are maintainer resources, not report authoring requirements. The [hierarchy fixture](../maintenance/hierarchy-regression.md) and its read-only checker are maintained separately; run them only for relevant skill/script maintenance.
-
-The restored validators and tests are available for skill maintenance:
-
-```text
-python <skill>/scripts/validate-presets.py
-python -B -m unittest discover -s <skill>/scripts/tests -p "test_*.py"
-python -B <skill>/scripts/test_validate_filter_visuals.py
-node --test <skill>/scripts/tests/test_pbir_schema.mjs
-python -B -m unittest discover -s <skill>/scripts/tests -p "test_feature_cards.py"
-```
-
-Preset validation checks all fourteen product identities, base/profile schemas and binding-aware static styling scenarios. Regression suites cover bindings, saved configurations, schema recovery, metadata compatibility and feature-card selection/safety. The Node suite requires the installed Microsoft CLI described in [exact PBIR validation](authoring.md#exact-pbir-schema-validation); use `ZC_PBIR_CLI_PACKAGE` for its verified installed directory when PATH discovery is unavailable. Filesystem isolation can also prevent canonical-path/registry access: distinguish environment failures from code defects and rerun only through an authorized environment with the needed read access. Never modify Microsoft files to make tests pass. These checks do not establish actual report appearance or behavior. Use [behavior benchmarks](../maintenance/behavior-benchmarks.md) for realistic workflow and gallery evaluations.
-
+This checks the actual saved report against the bundled product contracts. Static validation does not establish effective host inheritance, numerical totals, palette selectors, rendered fit or interactions. Apply the shared correction gate to every resulting page.
 
 ## Donut/Pie labels and small-set acceptance
 

@@ -54,8 +54,4 @@ Microsoft's Power BI authoring workflows remain separate and unmodified. Start w
 
 ZoomCharts visuals and Microsoft products have their own licensing and access requirements. Sharing these skill files does not transfer commercial entitlements. Consult [ZoomCharts licensing](https://www.zoomcharts.com/en/microsoft-power-bi-custom-visuals/pricing/) for current terms.
 
-Reuse terms for this skill and notices for bundled third-party material must be confirmed by the maintainer before public release; this draft makes no open-source license claim.
-
-## Maintainer notes
-
-See [MAINTAINERS.md](MAINTAINERS.md) for the preserved baseline, development, restore and investigation notes.
+The skill is copyrighted by ZoomCharts. You may use it and share complete, unchanged copies with the notices and terms included. Modification and distribution of modified copies require prior written permission. See [Copyright and permitted use](SKILL.md#copyright-and-permitted-use) for the full terms; reports you create are not subject to these skill restrictions.

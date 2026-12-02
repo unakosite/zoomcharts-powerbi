@@ -94,7 +94,7 @@ data.features.forEach(f=>{
  }updates.push(update);
  el.querySelector('[data-pick]').addEventListener('click',async()=>{
   const button=el.querySelector('[data-pick]'),status=root.querySelector('.fc-status');
-  if(!window.openai?.sendFollowUpMessage){button.textContent=data.mode==='gallery'?'Explore this option':'Choose this option';status.textContent='Selection is unavailable in this standalone preview. Open the conversational preview to choose.';return;}
+  if(!window.openai?.sendFollowUpMessage){button.textContent=data.mode==='gallery'?'Explore this option':'Choose this option';status.textContent='Automatic selection is unavailable here. Reply in your chat with the option title or ID: '+f.title+' ('+f.id+')';return;}
   button.disabled=true;status.textContent='Sending your selection…';
   try{
    await window.openai.sendFollowUpMessage({prompt:data.mode==='gallery'?`I am interested in "${f.title}" (${product} Filter; option ID: ${f.id}). Explain its prerequisites and how it could fit my use case. This interest alone does not authorize report changes.`:`I choose "${f.title}" (${product} Filter; option ID: ${f.id}) for "${data.question||'this chart'}" (${data.decision_stage||'gallery'} decision). Carry its defining configuration into the wireframe and final report.`,title:'Choose '+f.title});

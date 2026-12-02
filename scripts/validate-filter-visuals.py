@@ -396,7 +396,7 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
                 if key in inventories:
                     record = dict(record)
                     if 'colorCoverage' in record and record['colorCoverage'] != inventories[key]:
-                        emit('error', path, 'Experiment record and separate color inventory disagree; reconcile the independent member/color expectations.')
+                        emit('error', path, 'Acceptance record and separate color inventory disagree; reconcile the independent member/color expectations.')
                     record['colorCoverage'] = inventories[key]
                     matched_inventories.add(key)
                 donut_checks.check_visual(visual, page, record, page_visuals, path, emit,
@@ -419,9 +419,9 @@ def validate(report, snapshots, preset=None, acceptance=None, allow_kpi_targets=
         'excludedInstances': excluded, 'unresolvedInstances': unresolved, 'findings': findings,
         'schemaExtensionsUsed': schema_extensions,
         'themeColorResolutions': theme_resolutions,
-        'experimentEvidenceChecks': 'requested' if acceptance is not None else 'not requested',
+        'acceptanceEvidenceChecks': 'requested' if acceptance is not None else 'not requested',
         'separateColorInventoriesChecked': len(matched_inventories),
-        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds, covered literals and explicit effective-theme RGB resolution only. Theme resolution depends on the supplied effective palette and does not establish host selector/cache behavior. Detailed experiment evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
+        'limitations': 'Static identity, registration, projections, mapping cardinalities, bounds, covered literals and explicit effective-theme RGB resolution only. Theme resolution depends on the supplied effective palette and does not establish host selector/cache behavior. Detailed report acceptance evidence is checked only when supplied. No result establishes rendered design or live behavior. Base PBIR schema, model semantics, host selectors and live drill/filter/navigation checks remain separate.'}
 
 
 def main():
@@ -429,19 +429,19 @@ def main():
     parser.add_argument('report', type=Path)
     parser.add_argument('--metadata', action='append', default=[], metavar='SLUG=JSON')
     parser.add_argument('--preset', choices=['standard'], help='Donut saved appearance and Waterfall label styling; no review record required')
-    parser.add_argument('--experiment-record', '--acceptance-record', dest='experiment_record', type=Path,
-                        help='Optional detailed Donut experiment evidence keyed by page/visual ID; requires --preset. --acceptance-record is an accepted alias.')
-    parser.add_argument('--color-inventory', type=Path, help='Optional independent Donut member/color inventory keyed by page/visual ID; no experiment record required')
+    parser.add_argument('--acceptance-record', dest='acceptance_record', type=Path,
+                        help='Optional detailed Donut report acceptance evidence keyed by page/visual ID; requires --preset.')
+    parser.add_argument('--color-inventory', type=Path, help='Optional independent Donut member/color inventory keyed by page/visual ID; no acceptance record required')
     parser.add_argument('--effective-theme', type=Path, help='Optional fully resolved effective theme JSON with dataColors; partial overrides and guessed built-in palettes are not sufficient')
     parser.add_argument('--allow-kpi-targets', action='store_true', help='Requested Donut scope only')
     parser.add_argument('--allow-features', nargs='+', default=[], choices=['tooltip', 'images', 'color', 'dark-mode', 'inside-labels', 'label-backgrounds', 'pie', '3d', 'breadcrumbs'])
     args = parser.parse_args()
-    if args.experiment_record and not args.preset:
-        parser.error('--experiment-record/--acceptance-record requires --preset standard')
+    if args.acceptance_record and not args.preset:
+        parser.error('--acceptance-record requires --preset standard')
     try:
-        acceptance = read(args.experiment_record) if args.experiment_record else None
+        acceptance = read(args.acceptance_record) if args.acceptance_record else None
         if acceptance is not None and (not isinstance(acceptance, dict) or not isinstance(acceptance.get('visuals'), dict)):
-            raise ValueError('Experiment record must contain a visuals object.')
+            raise ValueError('Acceptance record must contain a visuals object.')
         color_inventory = read(args.color_inventory) if args.color_inventory else None
         effective_theme = read(args.effective_theme) if args.effective_theme else None
         if effective_theme is not None and (not isinstance(effective_theme, dict) or not isinstance(effective_theme.get('dataColors'), list) or not effective_theme['dataColors']):

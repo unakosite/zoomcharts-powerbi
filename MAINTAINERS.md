@@ -58,3 +58,19 @@ Unverified explanations and proposed reproductions are kept in
 [maintenance/unverified-findings.md](maintenance/unverified-findings.md). This
 repository-only directory is excluded from the installed skill. Validated
 findings belong in the relevant visual guide or troubleshooting procedure.
+
+## Public skill content
+
+Only `SKILL.md`, `agents/`, `assets/`, `references/` and `scripts/` are installed. Development tests, import/export utilities, historical records and regression fixtures live under `maintenance/` and are excluded. Never include Python bytecode caches.
+
+Run the retained regression suites from the repository root:
+
+```text
+python -B -m unittest discover -s maintenance/tests -p "test_*.py"
+python -B maintenance/scripts/test_validate_filter_visuals.py
+python -B scripts/validate-presets.py
+python -B maintenance/scripts/check-hierarchy-example.py
+node --test maintenance/tests/test_pbir_schema.mjs
+```
+
+Build a public ZIP with `python -B maintenance/package-skill.py --output <new-path.zip>`. It includes only the five installable items plus README, installation and prerequisite guides. Repository history and maintenance files are excluded.

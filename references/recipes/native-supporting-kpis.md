@@ -59,4 +59,4 @@ With one eligible person below target, the result is 0%, with context such as â€
 
 ## Later formatting can regress a working composite
 
-In run 15, sparklines and a progress track disappeared after a container-formatting batch. Removing the newly added container `general` entry and returning padding to an unscoped zero entry, while retaining visual-level `responsive=false` / `responsiveLegacy=false`, restored them. Several settings changed together; the individual causal property is not isolated. Diagnose the affected visual's saved objects, selectors and theme instead of globally stripping container accessibility settings. Recheck every quantitative sub-element after shared formatting changes and in filtered/no-target/over-target states.
+After shared container formatting, recheck sparklines, progress tracks and every quantitative sub-element in filtered, no-target and over-target states. If a composite regresses, inspect saved objects, selector scopes, padding, responsive settings and theme; change one coherent treatment and verify the result. Do not globally strip container accessibility settings or infer an isolated cause from several simultaneous changes.

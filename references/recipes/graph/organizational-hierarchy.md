@@ -66,7 +66,7 @@ Within current interaction permission, verify:
 - Supporting visuals: exercise representative employee search, department/status selections and each required numeric range where used; verify cross-chart propagation, selection feedback and intended cross-page sync against independent controls. Include score boundaries, multi-role identities and blank-score eligibility where present. A model query proves filter semantics, not UI behavior. For percentage range inputs, verify the underlying scale and resulting filter after entry; a display formatted as percent may expect a fractional value such as `0.99` for 99%. Do not assume every control accepts percent text or uses the same input scale.
 - Reset: Reset all filters restores the documented filter/selection baseline. Graph expansion/layout reset is a separate behavior; retained expansion is not a failed filter reset. Test either behavior only within its intended scope.
 
-Record configured, statically checked, rendered and live-tested evidence separately. Report acceptance depends on the actual report; maintainer fixtures do not prove Desktop behavior, image visibility or native legend support.
+Record configured, statically checked, rendered and live-tested evidence separately. Report acceptance depends on the actual report; illustrative fixtures do not prove Desktop behavior, image visibility or native legend support.
 
 ## Organizational-chart design and acceptance
 

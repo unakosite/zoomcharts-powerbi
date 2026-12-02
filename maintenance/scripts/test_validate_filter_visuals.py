@@ -2,9 +2,11 @@
 """Regression checks for declared PBIR literal formatting; no Desktop needed."""
 import importlib.util
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts'))
 import unittest
 
-spec = importlib.util.spec_from_file_location('mixed_validator', Path(__file__).with_name('validate-filter-visuals.py'))
+spec = importlib.util.spec_from_file_location('mixed_validator', Path(__file__).resolve().parents[2] / 'scripts/validate-filter-visuals.py')
 validator = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(validator)
 
@@ -147,7 +149,7 @@ class ThemeColorTests(unittest.TestCase):
                 'width': 1000, 'height': 700}), encoding='utf-8')
             theme_path = root / 'effective-theme.json'
             theme_path.write_text(json.dumps({'dataColors': ['#112233']}), encoding='utf-8')
-            command = [sys.executable, '-B', str(Path(__file__).with_name('validate-filter-visuals.py')), str(report)]
+            command = [sys.executable, '-B', str(Path(__file__).resolve().parents[2] / 'scripts/validate-filter-visuals.py'), str(report)]
             missing = subprocess.run(command, capture_output=True, text=True, check=False)
             self.assertEqual(2, missing.returncode, missing.stdout + missing.stderr)
             self.assertEqual(1, json.loads(missing.stdout)['incompleteChecks'])
