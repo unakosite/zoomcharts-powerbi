@@ -1,10 +1,10 @@
 # Native supporting KPI examples
 
-Use only for native supporting cards, surfaces and tracks. Requested analytical charts stay ZoomCharts. These patterns came from Desktop 2.160.1151.0; inspect the current Microsoft visual metadata, saved selectors and effective theme before using them. Validate one real composite, then review the whole page and authorized filtered states before replication. No example is an importable report or proof of a later host's behavior.
+Use only for native supporting cards, surfaces and tracks. Requested analytical charts stay ZoomCharts. Inspect the current Microsoft visual metadata, saved selectors and effective theme before applying these patterns. Validate one real composite, then review the whole page and authorized filtered states before replication. No example is an importable report or proof of the current host's behavior.
 
 ## Rounded surfaces use shape-specific controls
 
-`roundEdge` did not set the intended pixel radius for a native `rectangleRounded` in the observed host. The supported pixel-based alternative was `shape.tileShape = "rectangleRoundedByPixel"` with `shape.rectangleRoundedCurve = 16`. Here is an illustrative `visual.objects.shape` entry:
+Choose shape-specific pixel-radius controls declared by the selected native shape; do not assume `roundEdge` has the same semantics. Where current metadata supports them, `shape.tileShape = "rectangleRoundedByPixel"` and `shape.rectangleRoundedCurve` express a pixel-based treatment. Here is an illustrative `visual.objects.shape` entry:
 
 ```json
 {"properties": {
@@ -30,7 +30,7 @@ For example, the synthetic amount 1,234,567.89 becomes 1.23M. A thousands label 
 
 ## Compact progress tracks
 
-In the observed host, a 16-canvas-unit-high native stacked bar rendered a tiny responsive chart icon. A 24-unit container with `visual.objects.general` settings `responsive=false` and `responsiveLegacy=false` rendered a usable track. This supported setting fragment was used:
+If a compact native stacked bar substitutes a responsive placeholder for its marks, inspect available height and the selected visual's declared responsive controls. Where current metadata supports `responsive` and `responsiveLegacy` under `visual.objects.general`, the following fragment illustrates disabling responsive substitution; verify the saved result at the intended size:
 
 ```json
 {"properties": {
@@ -39,7 +39,7 @@ In the observed host, a 16-canvas-unit-high native stacked bar rendered a tiny r
 }}
 ```
 
-These flags and dimensions are a scoped troubleshooting example. Re-resolve the selected native bar's current metadata; do not transfer the property names to ZoomCharts or force every track to 24 units. Bind actual progress and remaining portions to the same context, use one honest baseline, and remove unnecessary axes, labels, legends and padding through supported controls. Define over-target and no-target behavior; clamping a track must not conceal the true attainment shown alongside it. Inspect the final apparent thickness at whole-page scale and keep the track clear of context/target/variance text and neighboring controls.
+These flags are a conditional troubleshooting example, not universal track settings. Resolve the selected native bar's current metadata; do not transfer its property names to ZoomCharts. Choose track height for the actual content and viewing scale. Bind actual progress and remaining portions to the same context, use one honest baseline, and remove unnecessary axes, labels, legends and padding through supported controls. Define over-target and no-target behavior; clamping a track must not conceal the true attainment shown alongside it. Inspect the final apparent thickness at whole-page scale and keep the track clear of context/target/variance text and neighboring controls.
 
 ## Zero qualifiers versus no eligible targets
 
