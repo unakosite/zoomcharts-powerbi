@@ -13,6 +13,22 @@ spec.loader.exec_module(cards)
 
 
 class FeatureCardsTests(unittest.TestCase):
+    def test_network_product_contract_and_staged_readiness(self):
+        gallery = cards.select_features('network', mode='gallery')
+        self.assertEqual(len(gallery), 11)
+        self.assertEqual(sum(f['decision_stage'] == 'layout' for f in gallery), 5)
+        self.assertFalse({'network-paths', 'network-direction', 'network-layout-packed'} & {f['id'] for f in gallery})
+        text = cards.select_features('network', {'features': ['network-text'], 'available_data': ['paths', 'actual']})[0]
+        self.assertEqual(text['readiness'], 'ready')
+        labels = cards.select_features('network', {'features': ['network-link-labels'], 'available_data': ['paths', 'actual']})[0]
+        self.assertEqual(labels['missing'], ['link_labels'])
+        self.assertTrue(all(f['decision_stage'] == 'layout' for f in cards.select_features('network', {'decision_stage': 'layout'})))
+        html = cards.render('network', mode='gallery')
+        self.assertNotIn('__NETWORK_FEATURE_SKETCHES__', html)
+        images = cards.render('network', {'features': ['network-images']})
+        self.assertIn('"network_images": ["data:image/png;base64,', images)
+        self.assertNotIn('"network_images":', cards.render('network', {'features': ['network-text']}))
+
     def test_discovery_gallery_is_independent_and_preserves_no_data_readiness(self):
         features=cards.select_features('donut',mode='gallery')
         self.assertTrue({'donut-kpi','slice-label-backgrounds','slice-icons','slice-change'}.issubset({f['id'] for f in features}))
@@ -30,6 +46,158 @@ class FeatureCardsTests(unittest.TestCase):
         for token in ('__ROUND_FEATURE_SKETCHES__','__FEATURE_CARD_STYLE__'):
             self.assertNotIn(token,html)
         self.assertNotIn('donut-half',{f['id'] for f in cards.select_features('pie',mode='gallery')})
+
+    def test_approved_pie_menu_and_product_specific_shape_options(self):
+        features = cards.select_features('pie', mode='gallery')
+        self.assertEqual([f['id'] for f in features], ['category-drill','slice-change','slice-label-backgrounds','slice-icons','pie-half','pie-3d'])
+        for product, foreign in [('pie', 'donut-half'), ('donut', 'pie-half')]:
+            with self.assertRaises(ValueError):
+                cards.select_features(product, {'features':[foreign]})
+        planned = cards.select_features('pie', {'features':['pie-half','pie-3d'], 'available_data':['categories','actual']})
+        self.assertTrue(all(f['readiness']=='ready' for f in planned))
+        html = cards.render('pie', mode='gallery')
+        self.assertNotIn('__PIE_FEATURE_SKETCHES__', html)
+        self.assertIn('function renderPiePreview(', html)
+
+    def test_approved_combo_cards_are_product_scoped_and_available_for_planning(self):
+        for product in ['combo','combo-bar']:
+            features=cards.select_features(product,mode='gallery')
+            self.assertEqual(len(features),9)
+            self.assertFalse({'series-colors','multiple-series'} & {f['id'] for f in features})
+            by_id={f['id']:f for f in features}
+            self.assertEqual(by_id['category-drill']['title'],'Drill down on click')
+            self.assertEqual(by_id['stack-contributions']['title'],'Stacked chart — explain the total')
+            self.assertEqual(by_id['mixed-series']['title'],'Combine multiple chart types')
+            planned=cards.select_features(product,{'features':['cluster-comparison'],'available_data':['categories','actual','composition']})
+            self.assertEqual(planned[0]['title'],'Clustered — split by legend')
+            self.assertEqual(planned[0]['readiness'],'ready')
+            self.assertNotIn('__COMBO_FEATURE_SKETCHES__',cards.render(product,mode='gallery'))
+        self.assertIn('multiple-series',{f['id'] for f in cards.select_features('line',mode='gallery')})
+        self.assertEqual(next(f for f in cards.select_features('pie',mode='gallery') if f['id']=='category-drill')['title'],'Drill down')
+
+    def test_approved_line_cards_and_explicit_configuration_preservation(self):
+        features=cards.select_features('line',mode='gallery')
+        self.assertEqual([f['id'] for f in features],['category-drill','threshold','multiple-series','line-patterns'])
+        self.assertEqual(features[0]['title'],'Drill down on click')
+        self.assertEqual(features[1]['title'],'Compare with a benchmark')
+        drill=cards.select_features('line',{'features':['category-drill'],'available_data':['categories','actual','hierarchy']})
+        self.assertEqual(drill[0]['readiness'],'ready')
+        for feature in ['stack-contributions','series-colors']:
+            self.assertEqual(cards.select_features('line',{'features':[feature]})[0]['id'],feature)
+        html=cards.render('line',mode='gallery')
+        self.assertIn('data-point-click',html)
+        self.assertIn('mouse-pointer-2',html)
+
+    def test_approved_scatter_and_bubble_cards_and_drill_prerequisites(self):
+        for product,count in [('scatter',6),('bubble',7)]:
+            features=cards.select_features(product,mode='gallery')
+            self.assertEqual(len(features),count)
+            self.assertEqual(features[0]['id'],product+'-drill')
+            self.assertNotIn('point-context',{f['id'] for f in features})
+            styled=next(f for f in features if f['id']=='point-categories')
+            self.assertEqual(styled['title'],'Style point groups differently')
+            drill=cards.select_features(product,{'features':[product+'-drill'],'available_data':['entity_id','x','y']})
+            self.assertEqual(drill[0]['missing'],['hierarchy'])
+            html=cards.render(product,mode='gallery')
+            self.assertNotIn('__POINT_FEATURE_SKETCHES__',html)
+        size=cards.select_features('bubble',{'features':['bubble-size'],'available_data':['entity_id','x','y']})
+        self.assertEqual(size[0]['missing'],['size'])
+
+    def test_approved_graph_cards_and_portrait_only_planning(self):
+        features=cards.select_features('graph',mode='gallery')
+        self.assertEqual(len(features),16)
+        full=next(f for f in features if f['id']=='graph-full')
+        self.assertEqual(full['title'],'Open the full network on initial load')
+        html=cards.render('graph',{'features':['graph-cards']})
+        self.assertIn('person_card_image',html)
+        self.assertIn('data-person-card',html)
+        self.assertNotIn('__GRAPH_FEATURE_SKETCHES__',html)
+        image='data:image/png;base64,AAAA'
+        custom=cards.render('graph',{'features':['graph-group-images'],'preview_data':{'graph_images':[image,image]}})
+        self.assertIn(image,custom)
+
+    def test_graph_additions_preserve_bindings_and_layout_planning(self):
+        context={'decision_stage':'layout','graph_layout_choice_needed':True,'graph_scope_settled':True,'category_options_settled':True}
+        layouts=cards.select_features('graph',context)
+        self.assertEqual({f['id'] for f in layouts},{'graph-layout-dynamic','graph-layout-radial','graph-layout-hierarchy','graph-layout-big-data','graph-layout-static'})
+        self.assertTrue(all(f['decision_stage']=='layout' for f in layouts))
+        ready=cards.select_features('graph',{'features':['graph-text'],'available_data':['edges','entity_id','actual']})[0]
+        self.assertEqual(ready['readiness'],'ready')
+        missing=cards.select_features('graph',{'features':['graph-link-labels'],'available_data':['paths','actual']})[0]['missing']
+        self.assertEqual(missing,['edges','entity_id','link_labels'])
+        self.assertNotIn('"network_images":',cards.render('graph',{'features':['graph-text']}))
+
+    def test_approved_map_cards_geography_and_legacy_context_isolation(self):
+        features=cards.select_features('map',mode='gallery')
+        self.assertEqual(len(features),9)
+        self.assertFalse({'map-size','map-reference'} & {f['id'] for f in features})
+        self.assertEqual(next(f for f in features if f['id']=='map-cluster')['title'],'Group nearby nodes into clusters')
+        html=cards.render('map',mode='gallery')
+        self.assertIn('western_europe',html)
+        self.assertNotIn('__MAP_FEATURE_SKETCHES__',html)
+        western=json.loads((cards.ASSETS/'western-europe-map.json').read_text())
+        self.assertEqual(western['radius_km'],500)
+        self.assertEqual([p['name'] for p in western['locations']],['London','Madrid','Berlin'])
+        self.assertEqual(len(json.loads((cards.ASSETS/'france-regions.json').read_text())['regions']),13)
+        self.assertIn('map-size',{f['id'] for f in cards.select_features('map',{'features':['map-size']})})
+        self.assertEqual(next(f for f in cards.select_features('shape-map',mode='gallery') if f['id']=='map-cluster')['title'],'Group nearby nodes into clusters')
+
+    def test_shape_map_defaults_and_lasso_respect_product_contract(self):
+        features=cards.select_features('shape-map',mode='gallery')
+        self.assertEqual(len(features),8)
+        self.assertFalse({'map-custom-shapes','map-size','map-reference'} & {f['id'] for f in features})
+        image=next(f for f in features if f['id']=='map-category-icons')
+        self.assertIn('Base64',image['description'])
+        self.assertNotIn('geometry',next(f for f in features if f['id']=='map-shape-conditional')['needs'])
+        html=cards.render('shape-map',mode='gallery')
+        self.assertIn('"western_europe":',html)
+        self.assertNotIn('"france_regions":',html)
+        for product in ('map','shape-map'):
+            lasso=cards.select_features(product,{'features':['map-lasso'],'available_data':['coordinates','location_id']})[0]
+            self.assertEqual(lasso['missing'],['filter_path'])
+            self.assertEqual(lasso['decision_stage'],'interactions')
+        self.assertIn('map-custom-shapes',{f['id'] for f in cards.select_features('map',mode='gallery')})
+
+    def test_approved_waterfall_cards_and_planning_inputs(self):
+        features=cards.select_features('waterfall',mode='gallery')
+        self.assertEqual(len(features),8)
+        by_id={f['id']:f for f in features}
+        self.assertEqual(by_id['waterfall-sequence']['title'],'Control the column sequence')
+        self.assertIn('wider',by_id['waterfall-clustered']['description'])
+        sequence=cards.select_features('waterfall',{'features':['waterfall-sequence'],'available_data':['bridge']})
+        self.assertEqual(sequence[0]['missing'],['sequence'])
+        comments=cards.select_features('waterfall',{'features':['waterfall-comments'],'available_data':['bridge','comments']})
+        self.assertEqual(comments[0]['readiness'],'ready')
+        html=cards.render('waterfall',mode='gallery')
+        self.assertNotIn('__WATERFALL_FEATURE_SKETCHES__',html)
+        self.assertIn('data-change-arrow',html)
+        self.assertIn('data-comment-marker',html)
+
+    def test_approved_timeline_cards_and_timeseries_isolation(self):
+        features=cards.select_features('timeline',mode='gallery')
+        self.assertEqual(len(features),8)
+        self.assertFalse({'series-colors','multiple-series'} & {f['id'] for f in features})
+        by_id={f['id']:f for f in features}
+        self.assertEqual(by_id['mixed-series']['title'],'Combine multiple chart types')
+        self.assertEqual(by_id['time-navigation']['title'],'Drill into days and select a period')
+        ready=cards.select_features('timeline',{'features':['time-navigation'],'available_data':['date','actual']})
+        self.assertEqual(ready[0]['readiness'],'ready')
+        self.assertIn('multiple-series',{f['id'] for f in cards.select_features('timeline',{'features':['multiple-series']})})
+        self.assertEqual(next(f for f in cards.select_features('timeseries',mode='gallery') if f['id']=='time-navigation')['title'],'Drill into days and select a period')
+        self.assertNotIn('__TIMELINE_FEATURE_SKETCHES__',cards.render('timeline',mode='gallery'))
+
+    def test_approved_timeseries_cards_require_column_evidence_and_no_legend_field(self):
+        features=cards.select_features('timeseries',mode='gallery')
+        self.assertEqual(len(features),8)
+        self.assertTrue(all('numeric_columns' in f['needs'] for f in features))
+        self.assertFalse(any('categories' in f['needs'] for f in features))
+        cluster=next(f for f in features if f['id']=='cluster-comparison')
+        self.assertEqual(cluster['title'],'Clustered — compare series')
+        missing=cards.select_features('timeseries',{'features':['time-navigation'],'available_data':['date','actual']})
+        self.assertEqual(missing[0]['missing'],['numeric_columns'])
+        ready=cards.select_features('timeseries',{'features':['cluster-comparison'],'available_data':['date','actual','series','numeric_columns']})
+        self.assertEqual(ready[0]['readiness'],'ready')
+        self.assertEqual(next(f for f in cards.select_features('timeline',mode='gallery') if f['id']=='cluster-comparison')['title'],'Clustered — split by legend')
 
     def test_comparison_readiness_includes_reference_and_product_grain(self):
         result=cards.select_features('timeline',{'features':['reference-series'],'available_data':['categories','actual','date']},mode='gallery')

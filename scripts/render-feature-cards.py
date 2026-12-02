@@ -57,6 +57,8 @@ def select_features(visual, context=None, mode='planning', limit=None):
     if visual not in products:
         raise ValueError(f'Unknown Filter product: {visual}')
     candidates = [f.copy() for f in all_features if visual in f['products']]
+    for f in candidates:
+        f.update(f.pop('product_overrides', {}).get(visual, {}))
     base_needs = json.loads((ASSETS / 'catalog.json').read_text(encoding='utf-8'))['base_needs'][visual]
     for f in candidates:
         f['needs'] = list(dict.fromkeys(base_needs + f['needs']))
@@ -79,7 +81,7 @@ def select_features(visual, context=None, mode='planning', limit=None):
         if stage == 'setup' and 'categories' in context.get('available_data', []) and not context.get('category_options_settled', False):
             graph_choices += ['graph-group-colors', 'graph-group-shapes', 'graph-group-images']
         if stage == 'layout' and not context.get('graph_layout_settled', False):
-            graph_choices += ['graph-layout-dynamic', 'graph-layout-radial', 'graph-layout-hierarchy']
+            graph_choices += ['graph-layout-dynamic', 'graph-layout-radial', 'graph-layout-hierarchy', 'graph-layout-big-data', 'graph-layout-static']
         if requested:
             requested = list(dict.fromkeys([*requested, *graph_choices]))
         else:
@@ -102,7 +104,7 @@ def select_features(visual, context=None, mode='planning', limit=None):
         if 'recommended' in values and not isinstance(values['recommended'], bool):
             raise ValueError('recommended must be boolean')
         next(f for f in candidates if f['id'] == feature_id).update(values)
-    known_tokens = {token for f in all_features for token in f['needs']}
+    known_tokens = {token for f in all_features for token in f['needs']} | {token for needs in json.loads((ASSETS / 'catalog.json').read_text(encoding='utf-8'))['base_needs'].values() for token in needs}
     if 'available_data' in context and set(context['available_data']) - known_tokens:
         raise ValueError('Unknown available_data token; use --list to inspect prerequisites')
     available = set(context['available_data']) if 'available_data' in context else None
@@ -111,6 +113,8 @@ def select_features(visual, context=None, mode='planning', limit=None):
         f['missing'] = sorted(set(f['needs']) - available) if available is not None else []
         f['readiness'] = 'unknown' if available is None else ('needs_data' if f['missing'] else 'ready')
         f['score'] = (20 if f['readiness'] == 'ready' else 0) + 5 * len(interests.intersection(f['tags']))
+    if not requested:
+        candidates = [f for f in candidates if not f.get('omit_from_default', False)]
     if requested:
         by_id = {f['id']: f for f in candidates}
         candidates = [by_id[x] for x in dict.fromkeys(requested)]
@@ -206,17 +210,37 @@ def render(visual, context=None, mode='planning', limit=None):
             'report_idea': context.get('report_idea', ''), 'preview_data': preview}
     if any(f['preview'].startswith('map-') for f in features):
         data['map'] = json.loads((ASSETS / 'baltic-map.json').read_text(encoding='utf-8'))
-    if any(f['preview']=='graph-group-images' for f in features):
+    if visual in ('map', 'shape-map') and not any(key in preview for key in ('locations', 'radius_km')):
+        data['western_europe'] = json.loads((ASSETS / 'western-europe-map.json').read_text(encoding='utf-8'))
+        if visual == 'map':
+            data['france_regions'] = json.loads((ASSETS / 'france-regions.json').read_text(encoding='utf-8'))
+    if any(f['preview'] in ('graph-group-images', 'graph-card') for f in features):
         data['graph_images'] = data['preview_data'].get('graph_images') or ['data:image/png;base64,' + base64.b64encode(
             (ROOT/'assets/examples/graph'/name).read_bytes()).decode('ascii')
-            for name in ('silhouette.png','synthetic-avatar.png')]
+            for name in ('source-factory.png','synthetic-avatar.png')]
+        if any(f['preview'] == 'graph-card' for f in features):
+            data['person_card_image'] = data['graph_images'][1]
+    if any(f['preview'] == 'network-images' for f in features):
+        data['network_images'] = ['data:image/png;base64,' + base64.b64encode(
+            (ROOT / name).read_bytes()).decode('ascii') for name in (
+                'assets/examples/graph/source-factory.png',
+                'assets/examples/network/team-icon.png',
+                'assets/examples/graph/synthetic-avatar.png')]
     # Untrusted question text remains data; never allow script-element termination.
     payload = json.dumps(data, ensure_ascii=True).replace('&', '\\u0026').replace('<', '\\u003c').replace('>', '\\u003e')
     template = (ASSETS / 'gallery.html').read_text(encoding='utf-8')
     sketches = (ASSETS / 'extended-sketches.js').read_text(encoding='utf-8')
     round_sketches = (ASSETS / 'round-sketches.js').read_text(encoding='utf-8')
+    pie_sketches = (ASSETS / 'pie-sketches.js').read_text(encoding='utf-8')
+    combo_sketches = (ASSETS / 'combo-sketches.js').read_text(encoding='utf-8')
+    point_sketches = (ASSETS / 'point-sketches.js').read_text(encoding='utf-8')
+    graph_sketches = (ASSETS / 'graph-sketches.js').read_text(encoding='utf-8')
+    map_sketches = (ASSETS / 'map-sketches.js').read_text(encoding='utf-8')
+    waterfall_sketches = (ASSETS / 'waterfall-sketches.js').read_text(encoding='utf-8')
+    timeline_sketches = (ASSETS / 'timeline-sketches.js').read_text(encoding='utf-8')
+    network_sketches = (ASSETS / 'network-sketches.js').read_text(encoding='utf-8')
     style = (ASSETS / 'gallery.css').read_text(encoding='utf-8')
-    return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__FEATURE_CARD_STYLE__', style)
+    return template.replace('__FEATURE_CARD_DATA__', payload).replace('__FEATURE_CARD_SKETCHES__', sketches).replace('__ROUND_FEATURE_SKETCHES__', round_sketches).replace('__PIE_FEATURE_SKETCHES__', pie_sketches).replace('__COMBO_FEATURE_SKETCHES__', combo_sketches).replace('__POINT_FEATURE_SKETCHES__', point_sketches).replace('__GRAPH_FEATURE_SKETCHES__', graph_sketches).replace('__MAP_FEATURE_SKETCHES__', map_sketches).replace('__WATERFALL_FEATURE_SKETCHES__', waterfall_sketches).replace('__TIMELINE_FEATURE_SKETCHES__', timeline_sketches).replace('__NETWORK_FEATURE_SKETCHES__', network_sketches).replace('__FEATURE_CARD_STYLE__', style)
 
 
 def main():

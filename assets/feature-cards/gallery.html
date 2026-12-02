@@ -19,6 +19,14 @@ const dot=(x,y,r,c='a',opacity=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="v
 const line=(x,y,a,b,c='border',extra='')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="var(--fc-${c})" ${extra}/>`;
 __FEATURE_CARD_SKETCHES__
 __ROUND_FEATURE_SKETCHES__
+__PIE_FEATURE_SKETCHES__
+__COMBO_FEATURE_SKETCHES__
+__POINT_FEATURE_SKETCHES__
+__GRAPH_FEATURE_SKETCHES__
+__MAP_FEATURE_SKETCHES__
+__WATERFALL_FEATURE_SKETCHES__
+__TIMELINE_FEATURE_SKETCHES__
+__NETWORK_FEATURE_SKETCHES__
 const featureIcon=(x,y,name,size=22)=>`<foreignObject x="${x-size/2}" y="${y-size/2}" width="${size}" height="${size}"><div xmlns="http://www.w3.org/1999/xhtml" class="fc-node-icon"><i data-lucide="${name}" aria-hidden="true"></i></div></foreignObject>`;
 function mapSketch(f,on,w){const g=data.map,sx=w/320,zoom=f.preview==='map-cluster'&&!on;let s=`<defs><clipPath id="clip-${f.id}"><rect width="${w}" height="180"/></clipPath></defs><g clip-path="url(#clip-${f.id})">`;
 const geo=zoom?g.zoom:g.overview;geo.paths.forEach(p=>s+=`<path d="${p.d}" transform="scale(${sx},.9375)" fill="var(--fc-${f.preview==='map-filter'&&on&&p.id==='LVA'?'ref':'land'})" stroke="var(--fc-bound)" stroke-width=".8"/>`);
@@ -28,7 +36,7 @@ else g.cities.forEach((original,i)=>{const p={...original,...(data.preview_data.
 if(f.preview==='map-pie'&&on){const ratio=[.65,.45,.8][i],a=ratio*Math.PI*2-Math.PI/2;s+=`<path d="M${x},${y} L${x},${y-r} A${r},${r} 0 ${ratio>.5?1:0},1 ${x+r*Math.cos(a)},${y+r*Math.sin(a)} Z" fill="var(--fc-a)"/>`;}
 if(f.preview==='map-cluster')s+=txt(x,y+4,[4,6,3][i],'text-anchor="middle" style="fill:var(--fc-bg)"')+txt(x+23,y+4,p.name);else s+=txt(x+r+6,y+4,f.preview==='map-color'?[110,82,105][i]+'%':f.preview==='map-size'||f.preview==='map-pie'?new Intl.NumberFormat('en').format(p.value)+' '+(data.preview_data.unit||'sales ($k)'):p.name);});
 return s+'</g>';}
-function sketch(f,on,w){const extended=extendedSketch(f,w);if(extended!==null)return extended;const k=f.preview;if(k.startsWith('map-'))return mapSketch(f,on,w);let s='';const rows=data.preview_data.rows||[{label:['timeline','timeseries'].includes(data.visual)?'Jan':'A',value:72},{label:['timeline','timeseries'].includes(data.visual)?'Feb':'B',value:105},{label:['timeline','timeseries'].includes(data.visual)?'Mar':'C',value:91},{label:['timeline','timeseries'].includes(data.visual)?'Apr':'D',value:56}],v=rows.map(r=>r.value),x=rows.map((r,i)=>(i+1)/(rows.length+1)*w),base=145;
+function sketch(f,on,w){const extra=graphAdditionalSketch(f,w);if(extra!==null)return extra;const network=networkCardSketch(f,w);if(network!==null)return network;const timeline=timelineCardSketch(f,w);if(timeline!==null)return timeline;const waterfall=waterfallCardSketch(f,w);if(waterfall!==null)return waterfall;const map=mapCardSketch(f,w);if(map!==null)return map;const graph=graphCardSketch(f,w);if(graph!==null)return graph;const point=pointCardSketch(f,w);if(point!==null)return point;const combo=comboSketch(f,w);if(combo!==null)return combo;const extended=extendedSketch(f,w);if(extended!==null)return extended;const k=f.preview;if(k.startsWith('map-'))return mapSketch(f,on,w);let s='';const rows=data.preview_data.rows||[{label:['timeline','timeseries'].includes(data.visual)?'Jan':'A',value:72},{label:['timeline','timeseries'].includes(data.visual)?'Feb':'B',value:105},{label:['timeline','timeseries'].includes(data.visual)?'Mar':'C',value:91},{label:['timeline','timeseries'].includes(data.visual)?'Apr':'D',value:56}],v=rows.map(r=>r.value),x=rows.map((r,i)=>(i+1)/(rows.length+1)*w),base=145;
 if(['graph-full','graph-focus','graph-group-colors','graph-group-shapes','graph-group-images'].includes(k)){
  const focus=k==='graph-focus'&&on||k==='graph-full'&&!on,styled=on&&k.startsWith('graph-group-');
  const pts=focus?[[.25,88,0],[.7,48,1],[.75,95,1],[.62,145,1]]:[[.22,50,0],[.22,130,0],[.7,35,1],[.77,80,1],[.75,128,1],[.58,156,1]];
@@ -39,7 +47,7 @@ if(['graph-full','graph-focus','graph-group-colors','graph-group-shapes','graph-
   else if(k==='graph-group-shapes'&&on&&group===0)s+=rect(cx-10,yy-10,20,20,c);
   else s+=dot(cx,yy,10,c);
   s+=txt(cx+15,yy+4,data.preview_data.graph_node_labels?.[i]||((data.preview_data.graph_group_labels||['Source','Target'])[group]+' '+(i+1)));
- });return s+txt(10,18,focus?'Focus + connected context':k==='graph-full'?'All links · overview':styled?(data.preview_data.graph_group_labels||['Sources','Targets']).join(' / ')+' · '+k.split('-').at(-1):'Common shape · base treatment');}
+ });return s+txt(10,18,focus?'Focus + connected context':k==='graph-full'?'Full network · initial load':styled?(data.preview_data.graph_group_labels||['Sources','Targets']).join(' / ')+' · '+k.split('-').at(-1):'Common shape · base treatment');}
 if(k.startsWith('graph-layout-')){const kind=on?k.slice(13):'initial',pts=kind==='initial'?[[.2,50],[.5,50],[.8,50],[.2,130],[.5,130],[.8,130]]:kind==='hierarchy'?[[.5,35],[.25,90],[.75,90],[.15,145],[.4,145],[.8,145]]:kind==='radial'?[[.5,90],[.5,35],[.78,65],[.78,130],[.5,150],[.22,110]]:[[.45,84],[.2,40],[.8,50],[.72,145],[.25,145],[.55,30]];const edges=[[0,1],[0,2],[1,3],[1,4],[2,5]];edges.forEach(([a,b])=>s+=line(pts[a][0]*w,pts[a][1],pts[b][0]*w,pts[b][1]));pts.forEach(([a,b],i)=>s+=dot(a*w,b,10,i?'b':'a'));return s+txt(12,20,kind+' arrangement · illustrative');}
 if(k.startsWith('graph')){const nodes=on?(k==='graph-card'?[[.5,35],[.25,95],[.75,95],[.125,155],[.43,155],[.84,155]]:[[.5,35],[.25,95],[.75,95],[.15,150],[.4,150],[.8,150]]):[[.25,65],[.5,65],[.75,65]];if(on)[[0,1],[0,2],[1,3],[1,4],[2,5]].forEach(([a,b])=>s+=line(nodes[a][0]*w,nodes[a][1],nodes[b][0]*w,nodes[b][1]));nodes.forEach(([a,b],i)=>{if(k==='graph-card'&&on)s+=rect(a*w-44,b-23,88,46,'ref')+txt(a*w,b-7,['Lead','Alex','Sam','Lee','Ari','Jo'][i],'text-anchor="middle"')+txt(a*w,b+12,['Director','Manager','Manager','Analyst','Analyst','Analyst'][i],'text-anchor="middle"');else s+=dot(a*w,b,10,i?'b':'a');});return k==='graph-card'?s:s+txt(12,20,on?'Connected context':'Initial entities');}
 if(k.startsWith('points')){const pts=[[.2,125],[.35,100],[.53,109],[.64,72],[.77,42]];if(on)s+=line(20,88,w-20,88,'border')+line(w*.5,30,w*.5,150,'border');pts.forEach(([a,b],i)=>s+=dot(a*w,b,k==='points-size'&&on?[7,12,17,10,21][i]:7,i===4&&on?'b':'a'));return s+txt(12,20,'Measure Y')+txt(w-12,169,'Measure X','text-anchor="end"');}
@@ -58,7 +66,7 @@ v.forEach((raw,i)=>{
 });
 if(k==='threshold'&&on)s+=horizontal?line(52+80/120*(w-100),30,52+80/120*(w-100),160,'b','stroke-dasharray="5 4"')+txt(w-12,20,'Threshold: $80k','text-anchor="end"'):line(20,base-80,w-20,base-80,'b','stroke-dasharray="5 4"')+txt(w-12,base-86,'Threshold: $80k','text-anchor="end"');
 if(k==='mixed'&&on){const m=secondary,limit=shared?maximum:Math.max(...m,1)*1.15;if(horizontal)m.forEach((a,i)=>s+=dot(52+a/limit*105/120*(w-100),43+i*31,4,'b'));else s+=`<polyline points="${m.map((a,i)=>`${x[i]},${base-a/limit*105}`).join(' ')}" fill="none" stroke="var(--fc-b)" stroke-width="2"/>`;s+=txt(w-12,32,shared?'Shared scale: '+(data.preview_data.unit||'values'):labels[1]+': '+(data.preview_data.secondary_unit||'%'),'text-anchor="end"');}return s;}
-function legend(f,on){const k=f.preview;if(k==='map-types'||k==='map-icons')return (data.preview_data.category_labels||['Basic','Extended','Full service']).join(' · ');if(k==='map-filter')return on?'Latvia selected · related sales $145k':'All markets · related sales $360k';if(k==='map-cluster')return on?'Numbers are store counts':'Individual Riga-area stores';if(k==='map-reach')return on?'Illustrative radius: 80 km':'Location markers only';if(k==='map-color')return on?'Attainment: 110% · 82% · 105%':'Uniform markers';if(k==='map-pie')return on?'Hardware · Services':'Cluster sales totals';if(k==='overlap'){const labels=data.preview_data.series_labels||['Actual','Target'];return on?'Narrow: '+labels[0]+' · Wide: '+labels[1]:labels[0]+' only';}if(k==='stack')return on?'Hardware · Services':'Sales totals';if(k==='mixed'){const labels=data.preview_data.series_labels||['Sales','Margin'];return on?'Columns/bars: '+labels[0]+' ('+(data.preview_data.unit||'$k')+') · Line/points: '+labels[1]+' ('+(data.preview_data.secondary_axis==='shared'?(data.preview_data.unit||'values'):(data.preview_data.secondary_unit||'%'))+')':labels[0]+' only';}if(k==='conditional')return on?'Accent: below the example performance rule':'Uniform series color';return on?'Feature concept':'Basic / alternate view';}
+function legend(f,on){const custom=comboLegend(f);if(custom!==null)return custom;const k=f.preview;if(k==='map-types'||k==='map-icons')return (data.preview_data.category_labels||['Basic','Extended','Full service']).join(' · ');if(k==='map-filter')return on?'Latvia selected · related sales $145k':'All markets · related sales $360k';if(k==='map-cluster')return on?'Numbers are store counts':'Individual Riga-area stores';if(k==='map-reach')return on?'Illustrative radius: 80 km':'Location markers only';if(k==='map-color')return on?'Attainment: 110% · 82% · 105%':'Uniform markers';if(k==='map-pie')return on?'Hardware · Services':'Cluster sales totals';if(k==='overlap'){const labels=data.preview_data.series_labels||['Actual','Target'];return on?'Narrow: '+labels[0]+' · Wide: '+labels[1]:labels[0]+' only';}if(k==='stack')return on?'Hardware · Services':'Sales totals';if(k==='mixed'){const labels=data.preview_data.series_labels||['Sales','Margin'];return on?'Columns/bars: '+labels[0]+' ('+(data.preview_data.unit||'$k')+') · Line/points: '+labels[1]+' ('+(data.preview_data.secondary_axis==='shared'?(data.preview_data.unit||'values'):(data.preview_data.secondary_unit||'%'))+')':labels[0]+' only';}if(k==='conditional')return on?'Accent: below the example performance rule':'Uniform series color';return on?'Feature concept':'Basic / alternate view';}
 data.features.forEach(f=>{
  const el=document.createElement('article');el.dataset.feature=f.id;el.setAttribute('aria-label',f.title);
  const missing=f.missing?.join(', ').replaceAll('_',' ');
@@ -67,11 +75,19 @@ data.features.forEach(f=>{
  el.innerHTML=`<div class="fc-heading"><div class="fc-group">${esc(product)} · ${esc(f.group)}${f.recommended?' · Recommended':''}</div><h3>${esc(f.title)}</h3></div><div class="fc-preview"></div><div class="fc-legend" hidden></div><div class="fc-content"><p class="fc-benefit">${esc(f.benefit)}</p><details><summary>Requirements and details</summary>${detailsText.map(t=>`<p>${esc(t)}</p>`).join('')}<p>Support: ${esc(f.sources.join(' · '))}</p></details><div class="fc-actions"><button type="button" data-pick>${data.mode==='gallery'?'Explore this option':'Choose this option'}</button></div></div>`;
  root.querySelector('.fc-grid').append(el);
  const box=el.querySelector('.fc-preview');function update(){
+  if(renderTimelineExploration(f,box))return;
   if(renderRoundPreview(f,box,data.features.indexOf(f)))return;
-  const w=360;box.innerHTML=`<svg viewBox="0 -12 ${w} 216" role="img" aria-label="${esc(f.title+'. '+f.description)}">${sketch(f,true,w)}</svg>`;
+  const w=360;box.innerHTML=`<svg viewBox="${data.visual==='map'&&data.western_europe?'0 0 360 200':data.visual==='graph'&&f.preview==='graph-card'?'0 -22 360 252':'0 -12 '+w+' 216'}" role="img" aria-label="${esc(f.title+'. '+f.description)}">${sketch(f,true,w)}</svg>`;
   const caption=f.preview==='conditional'?'Emphasis: below reference · Other: meets reference (example)':legend(f,true),lg=el.querySelector('.fc-legend');lg.textContent=caption;lg.hidden=['Feature concept','Basic / alternate view'].includes(caption);
-  if(['stack','map-pie','map-types','points-categories'].includes(f.preview)){const entries=f.preview==='map-types'?(data.preview_data.category_labels||['Basic','Extended','Full service']):f.preview==='points-categories'?['Group A','Group B','Group C']:['Hardware','Services'];lg.hidden=false;lg.innerHTML=entries.map((name,i)=>`<span style="display:inline-flex;align-items:center;gap:5px"><i aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--fc-${['a','b',f.preview==='map-types'?'low':'ref'][i]})"></i>${esc(name)}</span>`).join('');}
+  if(['stack','map-pie','map-types','points-categories'].includes(f.preview)||(comboProduct()&&f.preview==='clustered')){const entries=comboProduct()&&f.preview==='clustered'?(data.preview_data.series_labels||['Series A','Series B']):f.preview==='map-types'?(data.preview_data.category_labels||['Basic','Extended','Full service']):f.preview==='points-categories'?['Group A','Group B','Group C']:['Hardware','Services'];lg.hidden=false;lg.innerHTML=entries.map((name,i)=>`<span style="display:inline-flex;align-items:center;gap:5px"><i aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--fc-${['a','b',f.preview==='map-types'?'low':'ref'][i]})"></i>${esc(name)}</span>`).join('');}
 
+  if(comboProduct()&&f.preview==='category-emphasis'){lg.hidden=false;lg.innerHTML='<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--fc-emphasis);margin-right:5px"></i>'+esc(comboLegend(f))+'</span>'; }
+  graphAdditionalLegend(f,lg);
+  networkCardLegend(f,lg);
+  timelineCardLegend(f,lg);
+  waterfallCardLegend(f,lg);
+  pointCardLegend(f,lg);
+  mapCardLegend(f,lg);
   if(f.preview==='map-icons'){lg.hidden=false;lg.innerHTML=(data.preview_data.category_labels||['Basic','Extended','Full service']).map((name,i)=>`<span style="display:inline-flex;align-items:center;gap:5px"><i data-lucide="${['building-2','wrench','globe'][i]}" aria-hidden="true"></i>${esc(name)}</span>`).join('');}
   if(globalThis.lucide)lucide.createIcons({icons:lucide.icons||lucide,root:el,attrs:{width:20,height:20}});
  }updates.push(update);
@@ -86,7 +102,8 @@ data.features.forEach(f=>{
   finally{button.disabled=false;}
  });
 });
-if(data.map)root.querySelector('.fc-map-source').textContent='Boundaries: Natural Earth (public domain), projected with d3-geo. Locations and values are illustrative. '+(data.preview_data.scope||'Baltic subset; not the full report geography.')+'';
+if(data.map&&!data.western_europe)root.querySelector('.fc-map-source').textContent='Boundaries: Natural Earth (public domain), projected with d3-geo. Locations and values are illustrative. '+(data.preview_data.scope||'Baltic subset; not the full report geography.')+'';
+mapCardSource(root);
 new ResizeObserver(()=>updates.forEach(fn=>fn())).observe(root);updates.forEach(fn=>fn());
 })();
 </script>

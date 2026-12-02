@@ -83,7 +83,7 @@ class RequiredBehaviorTests(unittest.TestCase):
         context.update(graph_scope_settled=True,graph_layout_choice_needed=True)
         third=cards.select_features('graph',context)
         self.assertEqual({x['decision_stage'] for x in third},{'layout'})
-        self.assertEqual(len(third),3)
+        self.assertEqual(len(third),5)
         context['graph_layout_settled']=True
         with self.assertRaises(ValueError):cards.select_features('graph',context)
         with self.assertRaises(ValueError):cards.select_features('graph',{'features':['graph-group-images','graph-focus']})

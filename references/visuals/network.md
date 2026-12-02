@@ -36,8 +36,12 @@ Required initial bindings: `Nodes` AND `Size`.
 
 [Minimal binding template](../../assets/examples/network/binding-template.json) uses illustrative model names; apply the [shared binding contract](../shared/authoring.md#bind-and-format) to the actual model.
 
+## Feature discovery
+
+Network uses eleven approved examples: five layouts (Dynamic, Big Data Dynamic, Hierarchy, Radial and Static), category-level colors, category-level shapes, distinct category images, compact text-only nodes, link labels and value-based node sizing. Match the Graph gallery styling while retaining Network's categorical Nodes/Measure contract. Text nodes use pill-shaped rounded backgrounds with centered names and no images. Numeric/text link labels use subtle rounded backgrounds. Image nodes use distinct organization/team/person images; shape examples use Circle, Rectangle and Droplet with a matching legend. Do not offer the removed category-path exploration, directed-path or Packed Circle cards. Do not import Graph focus/full-network scope, rich Cards, auras or arbitrary parallel-edge examples into Network. The bundled capability enum alone does not establish a usable gallery option. Layout examples and labels remain illustrative, not runtime proof.
+
 ## Acceptance
 
-Check categorical paths, repeated node names, node size aggregation, expand/collapse, reset and enabled report targets. Do not reuse Graph source/target bindings.
+Check categorical input paths, repeated node names, node size aggregation, reset and enabled report targets. Do not infer click-to-expand category-path exploration from the Nodes input contract. Do not reuse Graph source/target bindings.
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.

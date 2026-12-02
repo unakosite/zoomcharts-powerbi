@@ -1,21 +1,20 @@
 // Approved illustrative Donut design, shared with Pie where its product contract permits.
 function renderRoundPreview(f,box,index){
+ if(data.visual==='pie')return renderPiePreview(f,box,index);
  const kinds=['donut','drill','slice-backgrounds','slice-icons','slice-change','donut-half','donut-3d'];
  if(!['donut','pie'].includes(data.visual)||!kinds.includes(f.preview))return false;
  const pie=data.visual==='pie',kind=f.preview,pv=data.preview_data;
  const source=pv.rows||[{label:'Hardware',value:50},{label:'Software',value:30},{label:'Services',value:20}];
  const total=source.reduce((n,r)=>n+r.value,0),colors=['a','b','ref','low'];
  const rows=source.map((r,i)=>({name:r.label,value:r.value,share:total?r.value/total*100:0,color:colors[i%4],icon:['monitor','code-xml','settings','package'][i%4]}));
- const children=[{name:'Laptops',value:45,share:45,color:'a'},{name:'Monitors',value:35,share:35,color:'b'},{name:'Accessories',value:20,share:20,color:'ref'}];
  const escText=s=>esc(s),short=s=>s.length>12?s.slice(0,11)+'…':s;
  const money=!pv.unit,value=v=>money?'$'+new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(v)+'K':new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(v)+' '+pv.unit;
  const pct=v=>new Intl.NumberFormat('en',{maximumFractionDigits:1}).format(v)+'%';
  const point=(r,a)=>[180+r*Math.cos(a),123+r*Math.sin(a)];
  const text=(x,y,s,cls='',anchor='start')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${escText(s)}</text>`;
  const annulus=(start,end,r,inner)=>{const a=point(r,start),b=point(r,end),large=end-start>Math.PI?1:0;if(!inner)return `M180,123 L${a} A${r},${r} 0 ${large},1 ${b} Z`;const c=point(inner,end),d=point(inner,start);return `M${a} A${r},${r} 0 ${large},1 ${b} L${c} A${inner},${inner} 0 ${large},0 ${d} Z`;};
- let drilled=box.dataset.drilled==='true';
  function draw(){
-  const ds=kind==='drill'&&drilled?children:rows,rad=kind==='drill'?66:74,hole=pie?0:kind==='donut'?51:43,id='fc-depth-'+index;
+  const ds=rows,rad=kind==='drill'?66:74,hole=pie?0:kind==='donut'?51:43,id='fc-depth-'+index;
   let a=-Math.PI/2,s='',icons='';
   if(kind==='donut-half'){
    const pt=(r,a)=>[180+r*Math.cos(a),165+r*Math.sin(a)];let angle=-Math.PI;
@@ -30,12 +29,11 @@ function renderRoundPreview(f,box,index){
   }
   ds.forEach((d,i)=>{const b=a+d.share/100*Math.PI*2,gap=Math.min(.018,(b-a)*.1);
    if(b>a){s+=`<path data-slice="${escText(d.name)}" ${kind==='donut-3d'?'transform="translate(0 6.15) scale(1 .95)"':''} d="${annulus(a+gap,b-gap,rad,hole)}" fill="${kind==='donut-3d'?'url(#'+id+'-'+d.color+')':'var(--fc-'+d.color+')'}" data-tooltip="${escText(d.name+': '+value(d.value)+'; '+pct(d.share))}"/>`;
-    if(kind==='drill'&&!drilled){const aa=point(rad+3,a+gap),bb=point(rad+3,b-gap);s+=`<path data-drill-indicator d="M${aa} A${rad+3},${rad+3} 0 ${b-a>Math.PI?1:0},1 ${bb}" fill="none" stroke="var(--fc-${d.color})" stroke-width="1.7"/>`;}
+    if(kind==='drill'){const aa=point(rad+3,a+gap),bb=point(rad+3,b-gap);s+=`<path data-drill-indicator d="M${aa} A${rad+3},${rad+3} 0 ${b-a>Math.PI?1:0},1 ${bb}" fill="none" stroke="var(--fc-${d.color})" stroke-width="1.7"/>`;}
     if(kind==='slice-icons'){const pos=point(pie?rad*.59:(rad+hole)/2,(a+b)/2);icons+=`<span class="fc-round-icon ${i>=1?'fc-light-slice':''}" style="left:${pos[0]/360*100}%;top:${pos[1]/250*100}%" aria-label="${escText(d.name)}"><i data-lucide="${d.icon}" aria-hidden="true"></i></span>`;}
    }a=b;
   });
   if(kind==='donut')s+=`<g data-center-kpi>${text(180,123,value(total),'fc-round-kpi','middle')}${text(180,143,pv.series_labels?.[0]||'Net sales','fc-round-kpi-label','middle')}</g>`;
-  if(kind==='drill'&&drilled)s+=text(180,34,short(rows[0].name),'fc-round-name','middle');
   const positions=ds.length===3?[{x:264,y:115,anchor:'start',angle:0},{x:96,y:184,anchor:'end',angle:Math.PI*.78},{x:96,y:66,anchor:'end',angle:-Math.PI*.78}]:ds.map((d,i)=>({x:i<2?264:96,y:i%2?184:66,anchor:i<2?'start':'end',angle:i<2?(i%2?.7:-.7):i%2?Math.PI*.8:-Math.PI*.8}));
   ds.forEach((d,i)=>{const q=positions[i],anchor=point(rad+4,q.angle),end=q.anchor==='start'?q.x-6:q.x+6;
    if(kind==='slice-backgrounds')s+=`<rect data-label-background="${i}" rx="7" fill="var(--fc-soft)"/>`;
@@ -60,11 +58,5 @@ function renderRoundPreview(f,box,index){
  box.classList.add('fc-round-preview');draw();
  const legendBox=box.parentElement.querySelector('.fc-legend');legendBox.hidden=kind!=='slice-icons';
  if(kind==='slice-icons')legendBox.innerHTML=rows.map(r=>`<span style="display:inline-flex;align-items:center;gap:5px"><i aria-hidden="true" style="width:7px;height:7px;border-radius:50%;background:var(--fc-${r.color})"></i>${escText(r.name)}</span>`).join('');
- if(kind==='drill'&&dsIsDefault()){
-  let button=box.parentElement.querySelector('[data-demo-drill]');
-  if(!button){button=document.createElement('button');button.type='button';button.dataset.demoDrill='true';button.className='fc-demo-button';box.after(button);}
-  button.textContent=drilled?'Back to categories':'Show subcategories';button.onclick=()=>{drilled=!drilled;box.dataset.drilled=String(drilled);draw();button.textContent=drilled?'Back to categories':'Show subcategories';};
- }
- function dsIsDefault(){return !pv.rows;}
  return true;
 }

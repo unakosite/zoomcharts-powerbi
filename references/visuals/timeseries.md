@@ -12,11 +12,21 @@ Required **display fields**: Date; at least one Series (up to 25).
 
 Date accepts one datetime column. The visual aggregates time automatically. Each Series field holds one data series; do not copy Timeline Date Hierarchy bindings.
 
+## Selection limits and series grouping
+
+Treat TimeSeries as a more limited, column-based time-chart option in this skill. Prefer Timeline for DAX-measure-based reports, especially when users need navigation among time units. Do not materialize calculated columns merely to force a valid DAX design into TimeSeries.
+
+The official [Series documentation](https://zoomcharts.com/en/microsoft-power-bi-custom-visuals/documentation/drill-down-timeseries-visual/quickstart/setting-up-fields/series/) states that TimeSeries has **limited support for DAX measures**: applying a DAX measure to any series makes the date hierarchy default to its lowest level. Therefore the month-to-day demonstration assumes numeric column inputs. Do not promise full drill/aggregation behavior with DAX measures. This is a practical limitation, not an absolute claim that no measure can render.
+
+TimeSeries has **no categorical Legend field**. Stacking and clustering combine separate numeric Series 1–25 inputs through series/stack/cluster settings. It can still display a legend identifying those series; a displayed legend is not a Legend data role. For category-driven stacks/clusters of one additive value, prefer Timeline and its Legend field. Timeline can also stack/cluster separate series when the data calls for distinct measures.
+
+In card-readiness context, `numeric_columns` means all intended TimeSeries numeric series inputs are confirmed column-backed with suitable aggregation semantics. Do not infer this from a capability role named `Measure`; that role kind does not prove full DAX-measure or hierarchy support.
+
 ## Formatting
 
 Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) with visual slug `timeseries` and this product's [schema](../capabilities/timeseries.json).
 
-The standard preset keeps consistent line and above-value label-style templates for all 25 series slots, including nonconsecutive slots. The resolver selects labels for actually bound series under the [shared label rule](../shared/preferred-defaults.md#shared-label-selection-and-number-formatting); template availability is not a requirement to display every series value. Resolve legend visibility from the actual bound series with the [preset resolver](../shared/presets.md#resolve-conditional-styling); multiple measures need an identifying legend unless deliberately overridden. A requested mixed line/column design is an explicit exception, not an inherited side effect of binding Series 2.
+The standard preset keeps consistent line and above-value label-style templates for all 25 series slots, including nonconsecutive slots. The resolver selects labels for actually bound series under the [shared label rule](../shared/preferred-defaults.md#shared-label-selection-and-number-formatting); template availability is not a requirement to display every series value. Resolve legend visibility from the actual bound series with the [preset resolver](../shared/presets.md#resolve-conditional-styling); multiple bound series need an identifying displayed legend unless deliberately overridden. A requested mixed line/column design is an explicit exception, not an inherited side effect of binding Series 2.
 
 ## Package-verified binding contract
 
@@ -35,7 +45,7 @@ Required initial bindings: `Category` AND at least one Series role (`ValuesN`, N
 
 ## Acceptance
 
-Check date grain, missing periods, aggregation, range navigation and reset/filter scope. Confirm measure support from actual mappings rather than copying Timeline assumptions.
+Check date grain, missing periods, aggregation, range navigation and reset/filter scope. Check the source field types and the documented DAX limitation as well as package mappings; role kind Measure alone does not establish full DAX behavior. Verify aggregation and every requested time unit with numeric column inputs rather than copying Timeline assumptions.
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
 

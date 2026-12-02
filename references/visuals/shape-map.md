@@ -61,3 +61,7 @@ Required initial bindings: `latitude` AND `longitude`.
 Verify node-to-region assignment, shape-layer boundaries, geographic coverage, node versus shape tooltip aggregation, selection and reset after the actual data contract is established. Do not assume a native Power BI Shape Map key-binding contract.
 
 Apply the [shared acceptance and correction gate](../shared/authoring.md#design-and-formatting-correction-gate) to the configuration and checks in this guide.
+
+## Approved discovery cards
+
+Shape Map uses eight approved Map-style cards: category pies within clusters, geographic reach, built-in geographic regions, nearby-node clustering, regional conditional formatting, category colors, category Base64 icons and lasso selection. Use the same Western Europe silhouettes, framing and grayscale presentation as Map. Shape Map supports built-in World, Great Britain, USA and Australia shapes; its package excludes external GeoJSON/KML/image layers, so do not transfer the custom France-region card. Image inputs use Base64 rather than Map image URLs. Preserve latitude/longitude grouping roles, spatial assignment, node-versus-shape aggregation and no-data fills. Do not invent a region-key field well. The 500 km reach example is distance, not travel time. Category composition is pie-on-node, not an unverified Donut hole. Lasso illustrates drawing an area around locations; actual controls and selected/report-filtered results require runtime acceptance.

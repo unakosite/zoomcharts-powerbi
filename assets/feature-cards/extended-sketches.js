@@ -1,6 +1,7 @@
 // Illustrative treatments only. Inlined into the standalone gallery by the renderer.
 function extendedSketch(f,w){
  const k=f.preview,colors=['a','b','low'],base=145;
+ if(data.visual==='line'&&k==='drill')return lineClickSketch(w);
  const marker=(x,y,n,c='a')=>dot(x,y,13,c)+txt(x,y+4,n,'text-anchor="middle" style="fill:var(--fc-bg)"');
  const frame=s=>`<g data-treatment="${esc(k)}">${s}</g>`;
  if(data.visual==='line'&&['drill','filter','stack'].includes(k)){
@@ -73,4 +74,16 @@ function extendedSketch(f,w){
   return frame(s+txt(12,18,'Comparable series · illustrative'));
  }
  return null;
+}
+
+// Approved Line point-click illustration; supplied rows retain their values.
+function lineClickSketch(w){
+ const pv=data.preview_data,rows=pv.rows,labels=rows?rows.map(r=>r.label):['A','B','C','D'],maximum=rows?Math.max(...rows.map(r=>r.value),1):1;
+ const pts=rows?rows.map((r,i)=>[(i+1)*w/(rows.length+1),145-r.value/maximum*100]):[[w*.13,126],[w*.37,75],[w*.62,102],[w*.86,53]];
+ let s=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--fc-a)" stroke-width="2.5"/>`;
+ pts.forEach(([x,y],i)=>{s+=dot(x,y,4.5,'a')+txt(x,167,labels[i].length>12?labels[i].slice(0,11)+'…':labels[i],'text-anchor="middle"');});
+ const [x,y]=pts[1];
+ s+=`<g data-point-click aria-label="Cursor clicking point ${esc(labels[1])}">`+line(x-9,y-4,x-14,y-7,'low','stroke-width="1.7"')+line(x-3,y-10,x-5,y-16,'low','stroke-width="1.7"')+line(x+6,y-9,x+9,y-14,'low','stroke-width="1.7"');
+ s+=`<foreignObject x="${y>115?x-29:x+1}" y="${y>115?y-33:y+1}" width="30" height="34"><div xmlns="http://www.w3.org/1999/xhtml" class="fc-click-pointer" ${y>115?'style="transform:rotate(180deg);width:30px;height:34px"':''}><i data-lucide="mouse-pointer-2" aria-hidden="true"></i></div></foreignObject></g>`;
+ return s;
 }

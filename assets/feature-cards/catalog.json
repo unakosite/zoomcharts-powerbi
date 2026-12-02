@@ -58,7 +58,8 @@
     ],
     "timeseries": [
       "date",
-      "actual"
+      "actual",
+      "numeric_columns"
     ]
   },
   "features": [
@@ -87,7 +88,31 @@
       "sources": [
         "references/shared/comparison-and-snapshot-review.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "gallery_order": 20
+        },
+        "combo-bar": {
+          "gallery_order": 20
+        },
+        "timeline": {
+          "gallery_order": 10
+        },
+        "timeseries": {
+          "needs": [
+            "date",
+            "actual",
+            "target"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 10
+        }
+      }
     },
     {
       "id": "series-colors",
@@ -116,7 +141,21 @@
         "references/visuals/line.md",
         "references/visuals/timeline.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "omit_from_default": true
+        },
+        "combo-bar": {
+          "omit_from_default": true
+        },
+        "line": {
+          "omit_from_default": true
+        },
+        "timeline": {
+          "omit_from_default": true
+        }
+      }
     },
     {
       "id": "threshold",
@@ -124,7 +163,8 @@
         "combo",
         "combo-bar",
         "line",
-        "timeline"
+        "timeline",
+        "timeseries"
       ],
       "group": "Context",
       "title": "Put a benchmark in view",
@@ -146,7 +186,39 @@
         "references/visuals/line.md",
         "references/visuals/timeline.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "gallery_order": 50
+        },
+        "combo-bar": {
+          "gallery_order": 50
+        },
+        "line": {
+          "title": "Compare with a benchmark",
+          "description": "Use a labeled horizontal reference line to show which values are above or below a benchmark.",
+          "benefit": "See how each value compares with a shared benchmark.",
+          "gallery_order": 20
+        },
+        "timeline": {
+          "gallery_order": 40
+        },
+        "timeseries": {
+          "description": "Add a constant or supported calculated threshold through the TimeSeries threshold settings.",
+          "benefit": "See which dates cross a meaningful reference value.",
+          "needs": [
+            "date",
+            "actual",
+            "benchmark"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 40
+        }
+      }
     },
     {
       "id": "mixed-series",
@@ -174,7 +246,45 @@
         "references/shared/preferred-defaults.md",
         "references/shared/presets.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "title": "Combine multiple chart types",
+          "description": "Combine line, area and column series in one chart. Combo Bar uses the corresponding horizontal orientation; verify supported types before applying.",
+          "benefit": "Compare series using line, area and column treatments in one chart.",
+          "tradeoff": "Use a shared scale for comparable units; label any secondary axis clearly when units differ.",
+          "gallery_order": 30
+        },
+        "combo-bar": {
+          "title": "Combine multiple chart types",
+          "description": "Combine line, area and column series in one chart. Combo Bar uses the corresponding horizontal orientation; verify supported types before applying.",
+          "benefit": "Compare series using line, area and column treatments in one chart.",
+          "tradeoff": "Use a shared scale for comparable units; label any secondary axis clearly when units differ.",
+          "gallery_order": 30
+        },
+        "timeline": {
+          "title": "Combine multiple chart types",
+          "description": "Combine line, area and column series on a shared date axis. Label any secondary axis when units differ.",
+          "benefit": "Compare series using line, area and column treatments in one chart.",
+          "gallery_order": 20
+        },
+        "timeseries": {
+          "title": "Combine multiple chart types",
+          "description": "Combine supported line, area and column types for numeric series sharing one date axis. Label any secondary axis when units differ.",
+          "benefit": "Compare series using line, area and column treatments in one chart.",
+          "needs": [
+            "date",
+            "actual",
+            "second_measure"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 20
+        }
+      }
     },
     {
       "id": "stack-contributions",
@@ -202,7 +312,44 @@
       "sources": [
         "references/shared/presets.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "title": "Stacked chart — explain the total",
+          "benefit": "Use stacked columns or bars to show how subcategories contribute to each total.",
+          "gallery_order": 40
+        },
+        "combo-bar": {
+          "title": "Stacked chart — explain the total",
+          "benefit": "Use stacked columns or bars to show how subcategories contribute to each total.",
+          "gallery_order": 40
+        },
+        "line": {
+          "omit_from_default": true
+        },
+        "timeline": {
+          "title": "Stacked chart — explain the total",
+          "description": "Stack additive components for each date.",
+          "benefit": "Use stacked columns to show component contributions for each date.",
+          "gallery_order": 30
+        },
+        "timeseries": {
+          "title": "Stacked chart — explain the total",
+          "description": "Stack additive numeric series for each date.",
+          "benefit": "Use stacked columns to show each series contribution to the total.",
+          "needs": [
+            "date",
+            "actual",
+            "series"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 30
+        }
+      }
     },
     {
       "id": "category-drill",
@@ -231,7 +378,27 @@
         "references/shared/preferred-defaults.md"
       ],
       "decision_stage": "interactions",
-      "gallery_order": 20
+      "gallery_order": 20,
+      "product_overrides": {
+        "combo": {
+          "title": "Drill down on click",
+          "description": "Click a column or bar to explore its subcategories, then return to the overview.",
+          "benefit": "Click a category to explore the next level of detail.",
+          "gallery_order": 10
+        },
+        "combo-bar": {
+          "title": "Drill down on click",
+          "description": "Click a column or bar to explore its subcategories, then return to the overview.",
+          "benefit": "Click a category to explore the next level of detail.",
+          "gallery_order": 10
+        },
+        "line": {
+          "title": "Drill down on click",
+          "description": "Click a point to explore the next level of the category hierarchy, then return to the overview.",
+          "benefit": "Click a point to explore its subcategories.",
+          "gallery_order": 10
+        }
+      }
     },
     {
       "id": "donut-kpi",
@@ -311,30 +478,6 @@
       "decision_stage": "setup"
     },
     {
-      "id": "network-path",
-      "products": [
-        "network"
-      ],
-      "group": "Exploration",
-      "title": "Explore categorical relationships",
-      "description": "Expand relationships represented by categorical node paths.",
-      "benefit": "Reveal how groups and entities connect.",
-      "needs": [
-        "paths",
-        "actual"
-      ],
-      "tags": [
-        "relationships",
-        "exploration"
-      ],
-      "tradeoff": "Repeated names and path aggregation need deliberate identity handling.",
-      "preview": "graph",
-      "sources": [
-        "references/visuals/network.md"
-      ],
-      "decision_stage": "interactions"
-    },
-    {
       "id": "point-context",
       "products": [
         "scatter",
@@ -358,7 +501,15 @@
       "sources": [
         "references/shared/point-chart-review.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "omit_from_default": true
+        },
+        "bubble": {
+          "omit_from_default": true
+        }
+      }
     },
     {
       "id": "bubble-size",
@@ -384,7 +535,13 @@
       "sources": [
         "references/visuals/bubble.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "bubble": {
+          "benefit": "Use bubble area to compare an additional measure alongside X and Y.",
+          "gallery_order": 20
+        }
+      }
     },
     {
       "id": "time-navigation",
@@ -410,7 +567,27 @@
         "references/visuals/timeline.md",
         "references/visuals/timeseries.md"
       ],
-      "decision_stage": "interactions"
+      "decision_stage": "interactions",
+      "product_overrides": {
+        "timeline": {
+          "title": "Drill into days and select a period",
+          "description": "Click a month column to drill into daily detail. Drag across the X axis to select a date period. This card simulates both interactions locally.",
+          "benefit": "Click a month for daily detail; drag the date axis to select a period.",
+          "gallery_order": 50
+        },
+        "timeseries": {
+          "title": "Drill into days and select a period",
+          "description": "Click a month column to drill into daily detail. Drag across the X axis to select a date period. This card simulates both interactions locally.",
+          "benefit": "Click a month for daily detail; drag the date axis to select a period.",
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 50,
+          "tradeoff": "Use numeric columns for the demonstrated time-unit navigation. TimeSeries has limited DAX-measure support: adding a measure restricts the hierarchy to its lowest level. Prefer Timeline for DAX-based designs."
+        }
+      }
     },
     {
       "id": "waterfall-bridge",
@@ -438,8 +615,7 @@
     {
       "id": "map-size",
       "products": [
-        "map",
-        "shape-map"
+        "map"
       ],
       "group": "Comparisons",
       "title": "Make larger opportunities visible",
@@ -460,7 +636,12 @@
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "omit_from_default": true
+        }
+      }
     },
     {
       "id": "map-cluster",
@@ -487,7 +668,38 @@
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "title": "Group nearby nodes into clusters",
+          "description": "Group nearby location nodes into clusters and reveal individual nodes as you zoom in.",
+          "benefit": "Group crowded location nodes while keeping individual locations accessible.",
+          "gallery_order": 40
+        },
+        "shape-map": {
+          "group": "Exploration",
+          "title": "Group nearby nodes into clusters",
+          "description": "Group nearby location nodes into clusters and reveal individual nodes as you zoom in.",
+          "benefit": "Group crowded location nodes while keeping individual locations accessible.",
+          "needs": [
+            "coordinates",
+            "location_id"
+          ],
+          "tags": [
+            "geography",
+            "density",
+            "exploration"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-cluster",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 3
+        }
+      }
     },
     {
       "id": "map-pie",
@@ -515,12 +727,42 @@
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 10
+        },
+        "shape-map": {
+          "group": "Context",
+          "title": "See the mix inside each cluster",
+          "description": "Show category contributions within a cluster using supported pie-on-node settings.",
+          "benefit": "Compare composition and geography together.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "composition",
+            "actual"
+          ],
+          "tags": [
+            "geography",
+            "composition"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-pie",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 0
+        }
+      }
     },
     {
       "id": "map-reach",
       "products": [
-        "map"
+        "map",
+        "shape-map"
       ],
       "group": "Context",
       "title": "Show geographic reach",
@@ -539,7 +781,35 @@
       "sources": [
         "references/visuals/map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 20
+        },
+        "shape-map": {
+          "group": "Context",
+          "title": "Show geographic reach",
+          "description": "Draw a distance-based circle around each location using the Node Reach layer.",
+          "benefit": "Inspect overlaps and gaps within the chosen distance.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "reach_distance"
+          ],
+          "tags": [
+            "geography",
+            "coverage"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-reach",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 1
+        }
+      }
     },
     {
       "id": "map-reference",
@@ -566,7 +836,12 @@
         "references/visuals/map.md",
         "references/documentation/map.md"
       ],
-      "decision_stage": "interactions"
+      "decision_stage": "interactions",
+      "product_overrides": {
+        "map": {
+          "omit_from_default": true
+        }
+      }
     },
     {
       "id": "map-shapes",
@@ -593,12 +868,42 @@
         "references/visuals/map.md",
         "references/visuals/shape-map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 30
+        },
+        "shape-map": {
+          "group": "Exploration",
+          "title": "Explore built-in geographic regions",
+          "description": "Use the supported built-in World, Great Britain, USA or Australia shapes for boundaries and selection. External GeoJSON/KML/image layers are not available in this Shape Map package.",
+          "benefit": "Select geographic areas and investigate their related locations.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "region_assignment",
+            "filter_path"
+          ],
+          "tags": [
+            "geography",
+            "exploration"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-filter",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 2
+        }
+      }
     },
     {
       "id": "map-category-colors",
       "products": [
-        "map"
+        "map",
+        "shape-map"
       ],
       "group": "Identity",
       "title": "Color locations by type",
@@ -618,12 +923,41 @@
       "sources": [
         "references/visuals/map.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 70
+        },
+        "shape-map": {
+          "group": "Identity",
+          "title": "Color locations by type",
+          "description": "Give each location type a stable node color.",
+          "benefit": "Recognize the geographic distribution of each type.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "categories"
+          ],
+          "tags": [
+            "geography",
+            "identity"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-types",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 5
+        }
+      }
     },
     {
       "id": "map-category-icons",
       "products": [
-        "map"
+        "map",
+        "shape-map"
       ],
       "group": "Identity",
       "title": "Identify location types with icons",
@@ -645,7 +979,37 @@
         "references/visuals/map.md"
       ],
       "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation.",
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 80
+        },
+        "shape-map": {
+          "group": "Identity",
+          "title": "Identify location types with icons",
+          "description": "Prepare Base64 category icons for the Shape Map Image field, preserving readable labels and deliberate missing-image fallbacks.",
+          "benefit": "Find types quickly without reading every location label.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "categories",
+            "images"
+          ],
+          "tags": [
+            "geography",
+            "identity"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-icons",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "enrichment_note": "AI can generate or reuse category assets and prepare Base64 image data; verify the actual Map host accepts the chosen Image representation.",
+          "decision_stage": "setup",
+          "gallery_order": 6
+        }
+      }
     },
     {
       "id": "graph-full",
@@ -653,9 +1017,9 @@
         "graph"
       ],
       "group": "Opening scope",
-      "title": "Show the full network",
-      "description": "Open all actual links and participating nodes together.",
-      "benefit": "See the overall topology, shared neighbors and dense hubs.",
+      "title": "Open the full network on initial load",
+      "description": "Show all actual links and participating nodes immediately when the visual first loads.",
+      "benefit": "See the complete network immediately on initial load.",
       "needs": [
         "edges",
         "entity_id"
@@ -731,8 +1095,8 @@
       ],
       "group": "Group identity",
       "title": "Recognize groups through node images",
-      "description": "Use a prepared image for each meaningful category.",
-      "benefit": "Make groups recognizable through imagery.",
+      "description": "Use distinct prepared images for sources and targets; this example uses a factory image for sources and a portrait for targets.",
+      "benefit": "Recognize sources and targets through different node images.",
       "needs": [
         "edges",
         "entity_id",
@@ -783,8 +1147,8 @@
       ],
       "group": "Graph layout",
       "title": "Arrange connections radially",
-      "description": "Arrange connected context around a radial structure.",
-      "benefit": "Compare the topology around a central entity.",
+      "description": "Arrange neighboring nodes in local radial fans around linked hubs, as in the supplied reference.",
+      "benefit": "Explore connections fanning out around linked hubs.",
       "needs": [
         "edges",
         "entity_id"
@@ -942,14 +1306,29 @@
         "references/visuals/line.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "omit_from_default": true
+        },
+        "combo-bar": {
+          "omit_from_default": true
+        },
+        "line": {
+          "gallery_order": 30
+        },
+        "timeline": {
+          "omit_from_default": true
+        }
+      }
     },
     {
       "id": "cluster-comparison",
       "products": [
         "combo",
         "combo-bar",
-        "timeline"
+        "timeline",
+        "timeseries"
       ],
       "group": "Functionality",
       "title": "Compare components side by side",
@@ -972,14 +1351,51 @@
         "references/visuals/timeline.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "title": "Clustered — split by legend",
+          "description": "Split each category into adjacent columns or bars by the legend field.",
+          "benefit": "Compare subcategories side by side within each category.",
+          "gallery_order": 80
+        },
+        "combo-bar": {
+          "title": "Clustered — split by legend",
+          "description": "Split each category into adjacent columns or bars by the legend field.",
+          "benefit": "Compare subcategories side by side within each category.",
+          "gallery_order": 80
+        },
+        "timeline": {
+          "title": "Clustered — split by legend",
+          "description": "Split each date into adjacent columns by the legend field.",
+          "benefit": "Compare legend components side by side for each date.",
+          "gallery_order": 80
+        },
+        "timeseries": {
+          "title": "Clustered — compare series",
+          "description": "Display separate numeric series side by side for each date. TimeSeries binds one date field and individual numeric series.",
+          "benefit": "Compare individual series side by side for each date.",
+          "needs": [
+            "date",
+            "actual",
+            "series"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 80
+        }
+      }
     },
     {
       "id": "reference-series",
       "products": [
         "combo",
         "combo-bar",
-        "timeline"
+        "timeline",
+        "timeseries"
       ],
       "group": "Functionality",
       "title": "Compare actuals with a reference line",
@@ -1002,14 +1418,47 @@
         "references/visuals/timeline.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "description": "Show an independent reference line segment for each category, with no line connecting categories.",
+          "benefit": "Compare each category with its own reference value.",
+          "gallery_order": 60
+        },
+        "combo-bar": {
+          "description": "Show an independent reference line segment for each category, with no line connecting categories.",
+          "benefit": "Compare each category with its own reference value.",
+          "gallery_order": 60
+        },
+        "timeline": {
+          "description": "Show an independent horizontal reference segment for each date, without connecting dates.",
+          "benefit": "Compare each date with its own reference value.",
+          "gallery_order": 60
+        },
+        "timeseries": {
+          "description": "Use a reference series to draw a separate horizontal reference segment for each date, without connecting dates.",
+          "benefit": "Compare each date with its own reference value.",
+          "needs": [
+            "date",
+            "actual",
+            "target"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 60
+        }
+      }
     },
     {
       "id": "lollipop-reference",
       "products": [
         "combo",
         "combo-bar",
-        "timeline"
+        "timeline",
+        "timeseries"
       ],
       "group": "Functionality",
       "title": "Compare actuals with reference markers",
@@ -1032,7 +1481,39 @@
         "references/visuals/timeline.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "description": "Show narrow actual columns or bars with reference points, without reference line segments.",
+          "benefit": "Compare actual values with clear reference markers.",
+          "gallery_order": 70
+        },
+        "combo-bar": {
+          "description": "Show narrow actual columns or bars with reference points, without reference line segments.",
+          "benefit": "Compare actual values with clear reference markers.",
+          "gallery_order": 70
+        },
+        "timeline": {
+          "description": "Use narrow actual columns and reference point markers, without reference line segments.",
+          "benefit": "Compare actual values with clear reference markers.",
+          "gallery_order": 70
+        },
+        "timeseries": {
+          "description": "Use numeric series for narrow actual columns and reference point markers, without connecting reference segments.",
+          "benefit": "Compare actual values with clear reference markers.",
+          "needs": [
+            "date",
+            "actual",
+            "target"
+          ],
+          "sources": [
+            "references/visuals/timeseries.md",
+            "references/capabilities/timeseries.json",
+            "references/documentation/timeseries.md"
+          ],
+          "gallery_order": 70
+        }
+      }
     },
     {
       "id": "category-emphasis",
@@ -1059,7 +1540,19 @@
         "references/visuals/combo-bar.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "combo": {
+          "description": "Use a strong grayscale contrast for selected categories and keep other categories light gray.",
+          "benefit": "Make selected categories immediately recognizable.",
+          "gallery_order": 90
+        },
+        "combo-bar": {
+          "description": "Use a strong grayscale contrast for selected categories and keep other categories light gray.",
+          "benefit": "Make selected categories immediately recognizable.",
+          "gallery_order": 90
+        }
+      }
     },
     {
       "id": "line-patterns",
@@ -1085,7 +1578,12 @@
         "references/visuals/line.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "line": {
+          "gallery_order": 40
+        }
+      }
     },
     {
       "id": "point-thresholds",
@@ -1114,7 +1612,15 @@
         "references/visuals/bubble.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "gallery_order": 20
+        },
+        "bubble": {
+          "gallery_order": 30
+        }
+      }
     },
     {
       "id": "point-regions",
@@ -1143,7 +1649,15 @@
         "references/visuals/bubble.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "gallery_order": 30
+        },
+        "bubble": {
+          "gallery_order": 40
+        }
+      }
     },
     {
       "id": "point-regression",
@@ -1171,7 +1685,15 @@
         "references/visuals/bubble.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "gallery_order": 40
+        },
+        "bubble": {
+          "gallery_order": 50
+        }
+      }
     },
     {
       "id": "point-images",
@@ -1200,7 +1722,15 @@
         "references/visuals/bubble.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "gallery_order": 60
+        },
+        "bubble": {
+          "gallery_order": 70
+        }
+      }
     },
     {
       "id": "point-categories",
@@ -1229,7 +1759,23 @@
         "references/visuals/bubble.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "scatter": {
+          "title": "Style point groups differently",
+          "description": "Apply different shapes, fills or outlines to category groups; keep the mapping consistent in the legend.",
+          "benefit": "Recognize groups through different point shapes and grayscale styles.",
+          "preview": "scatter-group-style",
+          "gallery_order": 50
+        },
+        "bubble": {
+          "title": "Style point groups differently",
+          "description": "Apply different shapes, fills or outlines to category groups; keep the mapping consistent in the legend.",
+          "benefit": "Recognize groups through different point shapes and grayscale styles.",
+          "preview": "bubble-group-style",
+          "gallery_order": 60
+        }
+      }
     },
     {
       "id": "graph-multiple-links",
@@ -1238,8 +1784,8 @@
       ],
       "group": "Functionality",
       "title": "Show multiple directed relationships",
-      "description": "Retain meaningful parallel links and directions.",
-      "benefit": "Understand different relationships between the same entities.",
+      "description": "Show separate straight links with arrowheads for different relationship directions.",
+      "benefit": "Read multiple relationships and their directions between nodes.",
       "needs": [
         "edges",
         "entity_id"
@@ -1263,8 +1809,8 @@
       ],
       "group": "Functionality",
       "title": "Reveal groups with auras",
-      "description": "Use supported source/target node aura groupings.",
-      "benefit": "See which group nodes belong to.",
+      "description": "Use soft, irregular aura contours that follow each node cluster.",
+      "benefit": "See group membership through cluster-following aura shapes.",
       "needs": [
         "edges",
         "entity_id",
@@ -1306,12 +1852,20 @@
         "references/visuals/map.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "description": "Zoom into metropolitan France and show its 13 regional boundaries, including Corsica, using sourced GeoJSON.",
+          "benefit": "Zoom into a country and explore its custom regions.",
+          "gallery_order": 60
+        }
+      }
     },
     {
       "id": "map-shape-conditional",
       "products": [
-        "map"
+        "map",
+        "shape-map"
       ],
       "group": "Functionality",
       "title": "Color regions by performance",
@@ -1334,7 +1888,37 @@
         "references/visuals/map.md",
         "references/shared/feature-discovery-menu.md"
       ],
-      "decision_stage": "setup"
+      "decision_stage": "setup",
+      "product_overrides": {
+        "map": {
+          "gallery_order": 50
+        },
+        "shape-map": {
+          "group": "Functionality",
+          "title": "Color regions by performance",
+          "description": "Color built-in geographic shapes by their aggregated Value and optional Reference Value; keep no-data regions distinct.",
+          "benefit": "Compare regional results against a reference rule.",
+          "needs": [
+            "coordinates",
+            "location_id",
+            "region_assignment",
+            "actual",
+            "target"
+          ],
+          "tags": [
+            "discovery",
+            "functionality"
+          ],
+          "tradeoff": "Requires latitude/longitude nodes and the relevant Shape Map fields or built-in layer. Region assignment, aggregation and selection require separate runtime verification. Example geography and values are illustrative.",
+          "preview": "map-shape-conditional",
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ],
+          "decision_stage": "setup",
+          "gallery_order": 4
+        }
+      }
     },
     {
       "id": "waterfall-sequence",
@@ -1342,7 +1926,7 @@
         "waterfall"
       ],
       "group": "Functionality",
-      "title": "Control the business sequence",
+      "title": "Control the column sequence",
       "description": "Bind an explicit sequence for bridge columns.",
       "benefit": "Follow the intended order instead of alphabetical order.",
       "needs": [
@@ -1417,8 +2001,8 @@
       ],
       "group": "Functionality",
       "title": "Measure opening-to-closing change",
-      "description": "Use a supported change threshold between endpoints.",
-      "benefit": "Make net movement explicit.",
+      "description": "Draw a first-to-last change arrow and label the percentage change. This example moves from 80 to 120, a +50% change.",
+      "benefit": "See the percentage change between the first and last categories.",
       "needs": [
         "bridge"
       ],
@@ -1441,8 +2025,8 @@
       ],
       "group": "Functionality",
       "title": "Explain changes with data-driven comments",
-      "description": "Bind contextual comments from data.",
-      "benefit": "Explain important contributions in the chart.",
+      "description": "Show a data-driven comment at the side of the chart, matched to a numbered marker on its column.",
+      "benefit": "Connect a contribution marker to its comment beside the chart.",
       "needs": [
         "bridge",
         "comments"
@@ -1466,8 +2050,8 @@
       ],
       "group": "Functionality",
       "title": "Break contributions into stacked components",
-      "description": "Show additive subcategory components within a contribution.",
-      "benefit": "Understand what forms a category change.",
+      "description": "Split each category contribution into stacked components, without opening or closing total columns.",
+      "benefit": "See the subcategory components within each category contribution.",
       "needs": [
         "bridge",
         "composition"
@@ -1491,8 +2075,8 @@
       ],
       "group": "Functionality",
       "title": "Compare component movements",
-      "description": "Use clustered breakdown to compare subcategory movements.",
-      "benefit": "See how components contributed between adjacent categories.",
+      "description": "Use wider main-category total columns at the beginning and end, with narrower intermediate breakdown movements connecting them.",
+      "benefit": "See how the intermediate breakdown bridges two main-category values.",
       "needs": [
         "bridge",
         "composition"
@@ -1560,6 +2144,574 @@
       ],
       "decision_stage": "setup",
       "gallery_order": 70
+    },
+    {
+      "id": "pie-half",
+      "products": [
+        "pie"
+      ],
+      "group": "Style",
+      "title": "Half Pie",
+      "description": "Use a filled half-circle, with category labels outside and no center KPI.",
+      "benefit": "Show category contribution in a semicircular layout.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Preserve readable labels and category comparisons; this is an illustration, not a live Power BI render.",
+      "preview": "pie-half",
+      "sources": [
+        "references/visuals/pie.md",
+        "references/capabilities/pie.json",
+        "references/documentation/pie.md"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 60
+    },
+    {
+      "id": "pie-3d",
+      "products": [
+        "pie"
+      ],
+      "group": "Style",
+      "title": "3D Pie",
+      "description": "A very slight tilt and shallow depth, with a small soft shadow. Values remain available in labels.",
+      "benefit": "Add subtle depth as a presentation style.",
+      "needs": [
+        "categories",
+        "actual"
+      ],
+      "tags": [
+        "discovery",
+        "style"
+      ],
+      "tradeoff": "Preserve readable labels and category comparisons; this is an illustration, not a live Power BI render.",
+      "preview": "pie-3d",
+      "sources": [
+        "references/visuals/pie.md",
+        "references/capabilities/pie.json",
+        "references/documentation/pie.md"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 70
+    },
+    {
+      "id": "scatter-drill",
+      "products": [
+        "scatter"
+      ],
+      "group": "Exploration",
+      "title": "Drill down on click",
+      "description": "Click a category point to reveal its subcategories. Set up multiple category levels in the intended drill order.",
+      "benefit": "Click a point to explore the next level of detail.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "hierarchy"
+      ],
+      "tags": [
+        "exploration"
+      ],
+      "tradeoff": "Provide meaningful category levels and a clear way back to the overview.",
+      "preview": "scatter-drill",
+      "sources": [
+        "references/visuals/scatter.md",
+        "references/documentation/scatter.md"
+      ],
+      "decision_stage": "interactions",
+      "gallery_order": 10
+    },
+    {
+      "id": "bubble-drill",
+      "products": [
+        "bubble"
+      ],
+      "group": "Exploration",
+      "title": "Drill down on click",
+      "description": "Click a category point to reveal its subcategories. Set up multiple category levels in the intended drill order.",
+      "benefit": "Click a point to explore the next level of detail.",
+      "needs": [
+        "entity_id",
+        "x",
+        "y",
+        "hierarchy"
+      ],
+      "tags": [
+        "exploration"
+      ],
+      "tradeoff": "Provide meaningful category levels and a clear way back to the overview.",
+      "preview": "bubble-drill",
+      "sources": [
+        "references/visuals/bubble.md",
+        "references/documentation/bubble.md"
+      ],
+      "decision_stage": "interactions",
+      "gallery_order": 10
+    },
+    {
+      "id": "network-layout-dynamic",
+      "products": [
+        "network"
+      ],
+      "group": "Graph layout",
+      "title": "Let connected nodes arrange dynamically",
+      "description": "Use the supported force-directed Dynamic layout for category paths.",
+      "benefit": "Explore irregular category connections with automatic positioning.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-layout-dynamic",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 0
+    },
+    {
+      "id": "network-layout-big-data",
+      "products": [
+        "network"
+      ],
+      "group": "Graph layout",
+      "title": "Lay out larger category networks",
+      "description": "Use the Big Data Dynamic layout declared by Network.",
+      "benefit": "Use a layout designed for larger categorical networks.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-layout-big-data",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 1
+    },
+    {
+      "id": "network-layout-hierarchy",
+      "products": [
+        "network"
+      ],
+      "group": "Graph layout",
+      "title": "Arrange category levels as a hierarchy",
+      "description": "Arrange nodes by their ordered category levels.",
+      "benefit": "Follow category paths from one level to the next.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-layout-hierarchy",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 2
+    },
+    {
+      "id": "network-layout-radial",
+      "products": [
+        "network"
+      ],
+      "group": "Graph layout",
+      "title": "Arrange category branches radially",
+      "description": "Arrange descendants in local radial fans around their parent nodes.",
+      "benefit": "Explore category branches around connected hubs.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-layout-radial",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 3
+    },
+    {
+      "id": "network-layout-static",
+      "products": [
+        "network"
+      ],
+      "group": "Graph layout",
+      "title": "Keep a manually arranged layout",
+      "description": "Static layout disables automatic physics. Verify any saved layout state separately.",
+      "benefit": "Keep deliberately positioned nodes from automatically moving.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-layout-static",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 4
+    },
+    {
+      "id": "network-colors",
+      "products": [
+        "network"
+      ],
+      "group": "Group identity",
+      "title": "Distinguish category levels by color",
+      "description": "Assign stable category-specific fills; this preview uses grayscale.",
+      "benefit": "Recognize category levels through different fills.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-colors",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 5
+    },
+    {
+      "id": "network-shapes",
+      "products": [
+        "network"
+      ],
+      "group": "Group identity",
+      "title": "Distinguish category levels by shape",
+      "description": "Use supported Circle, Rectangle and Droplet shapes for different categories.",
+      "benefit": "Recognize category levels through different node silhouettes.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-shapes",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 6
+    },
+    {
+      "id": "network-images",
+      "products": [
+        "network"
+      ],
+      "group": "Group identity",
+      "title": "Recognize categories through node images",
+      "description": "Prepare Base64 images for Network’s Image Field and verify row-level image propagation to nodes.",
+      "benefit": "Recognize organizations, teams and people through distinct images.",
+      "needs": [
+        "paths",
+        "actual",
+        "images"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-images",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 7
+    },
+    {
+      "id": "network-text",
+      "products": [
+        "network"
+      ],
+      "group": "Presentation",
+      "title": "Use compact text nodes",
+      "description": "Use compact text-only nodes with rounded pill-shaped backgrounds.",
+      "benefit": "Fit readable names into compact text nodes.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-text",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 8
+    },
+    {
+      "id": "network-link-labels",
+      "products": [
+        "network"
+      ],
+      "group": "Functionality",
+      "title": "Explain connections with link labels",
+      "description": "Use numeric or textual Link Label fields with subtle rounded label backgrounds. Numeric values for the same link are summed.",
+      "benefit": "Show quantities or context directly on connections.",
+      "needs": [
+        "paths",
+        "actual",
+        "link_labels"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-link-labels",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 9
+    },
+    {
+      "id": "network-size",
+      "products": [
+        "network"
+      ],
+      "group": "Comparisons",
+      "title": "Size nodes by their values",
+      "description": "Use the required numeric Measure with supported minimum/maximum node-size settings.",
+      "benefit": "Compare node magnitudes while keeping their path context.",
+      "needs": [
+        "paths",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires categorical Nodes fields and a numeric Measure. Check repeated identities and aggregation. Example labels, values and geometry are illustrative; validate the target visual separately.",
+      "preview": "network-size",
+      "sources": [
+        "references/visuals/network.md",
+        "references/capabilities/network.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 10
+    },
+    {
+      "id": "graph-layout-big-data",
+      "products": [
+        "graph"
+      ],
+      "group": "Graph layout",
+      "title": "Lay out larger networks",
+      "description": "Use the Big Data Dynamic force-directed layout for larger source/target graphs.",
+      "benefit": "Use a layout designed for larger connected datasets.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires explicit source/target relationships with stable node identities and comparable values. Synthetic labels and geometry illustrate the option; validate the target visual separately.",
+      "preview": "graph-layout-big-data",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 200
+    },
+    {
+      "id": "graph-layout-static",
+      "products": [
+        "graph"
+      ],
+      "group": "Graph layout",
+      "title": "Keep a manually arranged layout",
+      "description": "Static layout disables automatic repositioning and physics. Saving positions requires separate state verification.",
+      "benefit": "Keep deliberately positioned nodes from automatically moving.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires explicit source/target relationships with stable node identities and comparable values. Synthetic labels and geometry illustrate the option; validate the target visual separately.",
+      "preview": "graph-layout-static",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "layout",
+      "gallery_order": 201
+    },
+    {
+      "id": "graph-text",
+      "products": [
+        "graph"
+      ],
+      "group": "Presentation",
+      "title": "Use compact text nodes",
+      "description": "Display names in compact text-only nodes with rounded backgrounds, without portraits.",
+      "benefit": "Fit readable names into compact text nodes.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires explicit source/target relationships with stable node identities and comparable values. Synthetic labels and geometry illustrate the option; validate the target visual separately.",
+      "preview": "graph-text",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 202
+    },
+    {
+      "id": "graph-link-labels",
+      "products": [
+        "graph"
+      ],
+      "group": "Functionality",
+      "title": "Explain connections with link labels",
+      "description": "Bind numeric or textual Graph link-label fields; use a subtle background to keep labels readable. Define multiple-link aggregation deliberately.",
+      "benefit": "Show quantities or context directly on connections.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual",
+        "link_labels"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires explicit source/target relationships with stable node identities and comparable values. Synthetic labels and geometry illustrate the option; validate the target visual separately.",
+      "preview": "graph-link-labels",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 203
+    },
+    {
+      "id": "graph-size",
+      "products": [
+        "graph"
+      ],
+      "group": "Comparisons",
+      "title": "Size nodes by their values",
+      "description": "Use Graph value-based sizing with verified relative min/max radius settings. Radius fields are distinct from percentage scale factors.",
+      "benefit": "Compare node magnitudes while keeping their relationship context.",
+      "needs": [
+        "edges",
+        "entity_id",
+        "actual"
+      ],
+      "tags": [
+        "relationships",
+        "discovery"
+      ],
+      "tradeoff": "Requires explicit source/target relationships with stable node identities and comparable values. Synthetic labels and geometry illustrate the option; validate the target visual separately.",
+      "preview": "graph-size",
+      "sources": [
+        "references/visuals/graph.md",
+        "references/capabilities/graph.json"
+      ],
+      "decision_stage": "setup",
+      "gallery_order": 204
+    },
+    {
+      "id": "map-lasso",
+      "products": [
+        "map",
+        "shape-map"
+      ],
+      "group": "Exploration",
+      "title": "Select locations with a lasso",
+      "description": "Use the supported Lasso shape-layer type to select a geographic area around locations.",
+      "benefit": "Investigate locations within an area you draw.",
+      "needs": [
+        "coordinates",
+        "location_id",
+        "filter_path"
+      ],
+      "tags": [
+        "geography",
+        "selection"
+      ],
+      "tradeoff": "Verify lasso controls, selected locations and report filtering in the target runtime. This diagram illustrates area selection, not a live geographic query.",
+      "preview": "map-lasso",
+      "sources": [
+        "references/visuals/map.md",
+        "references/capabilities/map.json"
+      ],
+      "decision_stage": "interactions",
+      "gallery_order": 250,
+      "product_overrides": {
+        "shape-map": {
+          "sources": [
+            "references/visuals/shape-map.md",
+            "references/capabilities/shape-map.json"
+          ]
+        }
+      }
     }
   ]
 }

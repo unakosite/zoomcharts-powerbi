@@ -32,7 +32,7 @@ Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) wit
 
 Enable Display Period and Display Unit controls. Use a genuine date aligned to the finest required grain, chronological category order and correct year/month/day semantics. Inspect enabled units separately from initial-unit settings; a monthly root does not establish daily navigation. Do not install a monthly-only enabled-unit profile when days are required. Differently cased time-unit keys are distinct.
 
-Prefer a categorical Legend split for stacks/clusters of one additive measure. Distinct measures require deliberate units/series semantics. Color a secondary axis to match its associated series, including title and relevant ticks/line controls; when several series share an axis, use an unambiguous readable mapping. For dark mode, inspect every used value-axis title explicitly; built-in mode may leave explicit dark overrides unchanged.
+Prefer a categorical Legend split for stacks/clusters of one additive measure. Timeline can also stack or cluster separate series; use that approach for genuinely distinct measures, not as the default substitute for an available category/Legend split. TimeSeries has no Legend data field and stacks/clusters separate series instead; its limited DAX support makes Timeline the preferred choice for measure-based designs. Distinct measures require deliberate units/series semantics. Color a secondary axis to match its associated series, including title and relevant ticks/line controls; when several series share an axis, use an unambiguous readable mapping. For dark mode, inspect every used value-axis title explicitly; built-in mode may leave explicit dark overrides unchanged.
 
 ## Package-verified binding contract
 
