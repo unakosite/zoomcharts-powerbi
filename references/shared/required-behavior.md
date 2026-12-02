@@ -4,6 +4,12 @@ Read for every planning, build or design-review task. This is the authoritative 
 
 ## Separate planning decisions
 
+Before layout, audit each proposed ZoomCharts visual in the existing plan/brief: what the user explicitly settled, meaningful configuration decisions still needing input, and capability conflicts or prerequisites. Check exact-product support before promising the requested treatment. A detailed specification or a request to start building does not by itself settle visual configuration or waive planning. Skip choices only for supplied selections, explicit skips/delegation, or an inspected absence of meaningful alternatives. Keep automatic choices out of unnecessary approval questions.
+
+Before building, check the actual conversation evidence: each required choice has a user answer or a valid scoped bypass, and a reviewable wireframe was presented before the applicable build approval. A plan's declaration that these steps happened is not evidence. Present the grayscale page-switching wireframe through a supported viewing surface; saving an HTML file alone does not deliver it. Repair a failed presentation or provide a usable fallback before requesting approval. Distinguish user-required content from proposed additions in the accompanying explanation. Explicit instructions to skip planning and an already approved, applicable plan remain authoritative.
+
+Apply the [analytical coverage and scope rule](exploration-planning.md#analytical-coverage-before-the-first-wireframe) when the request leaves design room. A detailed content list alone does not prohibit useful additions; an explicit restriction to specified content does. Keep all requested content and preserve narrow edit scope.
+
 A reference image settles styling only unless the user explicitly asks for the same content, charts, functionality or setup. Extract palette/surfaces, typography, mark treatment, KPI detail and control composition separately from page questions, measures, chart families and configurations. Never record `reference supplied` as the reason to skip meaningful choices. Existing charts in a redesign and explicitly supplied functional choices retain their intentional scope. Use the [reference fidelity recipes](reference-fidelity.md) before reference-led planning/build/review.
 
 ### Skill-compliant wireframes and user overrides

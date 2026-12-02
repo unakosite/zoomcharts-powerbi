@@ -61,6 +61,27 @@ class VerifiedBindingTests(unittest.TestCase):
         self.assertEqual(result['incompleteChecks'], 0, result['findings'])
         self.assertEqual(len(result['checkedByVisual']), 14)
 
+    def test_mixed_combo_template_accepts_standard_preset_and_real_metadata(self):
+        from preset_styling import resolve_preset, merge_objects, setting
+        visual = read(ROOT / 'assets/examples/combo/mixed-columns-line.json')
+        overrides = copy.deepcopy(visual['objects'])
+        preset = read(ROOT / 'assets/presets/combo-standard.json')
+        visual['objects'] = resolve_preset(preset, visual, label_series='Values1')['objects']
+        merge_objects(visual['objects'], overrides)
+        self.save('combo', visual)
+        result = validator.validate(self.report, self.snapshots)
+        self.assertEqual(result['errors'], 0, result['findings'])
+        self.assertEqual(result['incompleteChecks'], 0, result['findings'])
+        self.assertEqual(result['warnings'], 0, result['findings'])
+        objects = visual['objects']
+        self.assertEqual(setting(objects, 'series3', 'valueAxis'), 'secondary')
+        self.assertIs(setting(objects, 'valueAxis2', 'show'), True)
+        self.assertEqual(setting(objects, 'valueAxis2', 'valueType'), 'percentage')
+        for group, names in [('series3', ('stack', 'cluster')),
+                             ('seriesDefault', ('stack3', 'cluster3'))]:
+            for name in names:
+                self.assertIsNone(setting(objects, group, name))
+
     def test_presets_merge_with_each_products_minimal_binding_contract(self):
         for slug in self.snapshots:
             visual = self.template(slug)

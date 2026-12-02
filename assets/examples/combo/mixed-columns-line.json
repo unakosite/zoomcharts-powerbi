@@ -1,0 +1,623 @@
+{
+  "visualType": "ZoomChartsFacetChartPaidE77E4ED357DC402ABA005987437CF500",
+  "query": {
+    "queryState": {
+      "Category": {
+        "projections": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Category"
+              }
+            },
+            "queryRef": "ExampleModel.Category"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Subcategory"
+              }
+            },
+            "queryRef": "ExampleModel.Subcategory"
+          },
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Item"
+              }
+            },
+            "queryRef": "ExampleModel.Item"
+          }
+        ]
+      },
+      "Values1": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Actual Amount"
+              }
+            },
+            "queryRef": "ExampleModel.Actual Amount"
+          }
+        ]
+      },
+      "Values2": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Reference Amount"
+              }
+            },
+            "queryRef": "ExampleModel.Reference Amount"
+          }
+        ]
+      },
+      "Values3": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Margin Ratio"
+              }
+            },
+            "queryRef": "ExampleModel.Margin Ratio"
+          }
+        ]
+      },
+      "tooltipContent": {
+        "projections": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Amount Variance"
+              }
+            },
+            "queryRef": "ExampleModel.Amount Variance"
+          },
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "ExampleModel"
+                  }
+                },
+                "Property": "Attainment Ratio"
+              }
+            },
+            "queryRef": "ExampleModel.Attainment Ratio"
+          }
+        ]
+      }
+    }
+  },
+  "objects": {
+    "series1": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          },
+          "display": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis": {
+            "expr": {
+              "Literal": {
+                "Value": "'primary'"
+              }
+            }
+          },
+          "showInLegend": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "stack": {
+            "expr": {
+              "Literal": {
+                "Value": "'s1'"
+              }
+            }
+          },
+          "cluster": {
+            "expr": {
+              "Literal": {
+                "Value": "'c1'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "seriesDefault": [
+      {
+        "properties": {
+          "show1": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize1": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type1": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          },
+          "display1": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis1": {
+            "expr": {
+              "Literal": {
+                "Value": "'primary'"
+              }
+            }
+          },
+          "showInLegend1": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup1": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "stack1": {
+            "expr": {
+              "Literal": {
+                "Value": "'s1'"
+              }
+            }
+          },
+          "cluster1": {
+            "expr": {
+              "Literal": {
+                "Value": "'c1'"
+              }
+            }
+          },
+          "show2": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize2": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type2": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          },
+          "display2": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis2": {
+            "expr": {
+              "Literal": {
+                "Value": "'primary'"
+              }
+            }
+          },
+          "showInLegend2": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup2": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "stack2": {
+            "expr": {
+              "Literal": {
+                "Value": "'s2'"
+              }
+            }
+          },
+          "cluster2": {
+            "expr": {
+              "Literal": {
+                "Value": "'c1'"
+              }
+            }
+          },
+          "show3": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize3": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type3": {
+            "expr": {
+              "Literal": {
+                "Value": "'line'"
+              }
+            }
+          },
+          "display3": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis3": {
+            "expr": {
+              "Literal": {
+                "Value": "'secondary'"
+              }
+            }
+          },
+          "showInLegend3": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup3": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "series2": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type": {
+            "expr": {
+              "Literal": {
+                "Value": "'columns'"
+              }
+            }
+          },
+          "display": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis": {
+            "expr": {
+              "Literal": {
+                "Value": "'primary'"
+              }
+            }
+          },
+          "showInLegend": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "stack": {
+            "expr": {
+              "Literal": {
+                "Value": "'s2'"
+              }
+            }
+          },
+          "cluster": {
+            "expr": {
+              "Literal": {
+                "Value": "'c1'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "series3": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "customize": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "type": {
+            "expr": {
+              "Literal": {
+                "Value": "'line'"
+              }
+            }
+          },
+          "display": {
+            "expr": {
+              "Literal": {
+                "Value": "'clustered'"
+              }
+            }
+          },
+          "valueAxis": {
+            "expr": {
+              "Literal": {
+                "Value": "'secondary'"
+              }
+            }
+          },
+          "showInLegend": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "showInInfoPopup": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "valueAxis1": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "side": {
+            "expr": {
+              "Literal": {
+                "Value": "'left'"
+              }
+            }
+          },
+          "valueType": {
+            "expr": {
+              "Literal": {
+                "Value": "'numeric'"
+              }
+            }
+          },
+          "title": {
+            "expr": {
+              "Literal": {
+                "Value": "'Amount'"
+              }
+            }
+          },
+          "customRange": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "valueAxis2": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "side": {
+            "expr": {
+              "Literal": {
+                "Value": "'right'"
+              }
+            }
+          },
+          "valueType": {
+            "expr": {
+              "Literal": {
+                "Value": "'percentage'"
+              }
+            }
+          },
+          "percentageDecimal": {
+            "expr": {
+              "Literal": {
+                "Value": "'0'"
+              }
+            }
+          },
+          "title": {
+            "expr": {
+              "Literal": {
+                "Value": "'Margin %'"
+              }
+            }
+          },
+          "customRange": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "legend": [
+      {
+        "properties": {
+          "show": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          },
+          "displayMode": {
+            "expr": {
+              "Literal": {
+                "Value": "'inline'"
+              }
+            }
+          },
+          "position": {
+            "expr": {
+              "Literal": {
+                "Value": "'bottom'"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

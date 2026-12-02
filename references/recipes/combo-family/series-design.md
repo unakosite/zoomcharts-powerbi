@@ -50,6 +50,8 @@ Reference series use a dedicated measure in `ValuesN` and `seriesN.type='referen
 
 ## Thresholds colors and axes
 
+For two side-by-side amount columns plus a ratio line on its own axis, use the [mixed Combo example](mixed-combo.md). It covers actual/reference bindings, direct and normalized series settings, column grouping without forcing line offsets, percentage-axis visibility and root/child review. This is a Combo-specific configuration, not a default for every comparison or an interchangeable Combo Bar recipe.
+
 For a constant threshold inspect `thresholds.show`, `showThresholdN`, `thresholdTypeN='line'`, `thresholdValueTypeN='constant'`, `thresholdLineValueN`, `thresholdValueAxisN` and `showThresholdLabelN`, `thresholdLabelTextN`, `thresholdLabelTypeN`. Label benchmark meaning/value/units. Use actual authorized targets; illustrative values require authorization and disclosure.
 
 For static categorical identities use `dataColors.fill` with verified selectors, distinct from measure-series `fillColor`. A schema does not prove selector behavior. Preserve the authorized palette and dimension/member mapping across visuals; do not hand-author caches or add unnecessary static color DAX.

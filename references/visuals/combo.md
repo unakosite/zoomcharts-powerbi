@@ -22,6 +22,8 @@ Follow [formatting and lookup](../shared/authoring.md#formatting-and-lookup) wit
 
 Use [Combo/Combo Bar recipes](../recipes/combo-family/series-design.md) for orientation-specific label placement, categorical stacks/clusters, automatic sizing, totals, thresholds, references and colors. Keep a categorical Legend split of one additive measure distinct from a genuinely different-metric comparison. Review generated-series inheritance and any saved suffixed overrides before patching.
 
+For two clustered amount columns and a percentage line on a secondary axis, read the [mixed Combo recipe and binding example](../recipes/combo-family/mixed-combo.md).
+
 ## Package-verified binding contract
 
 Read [full capabilities](../capabilities/combo.json) for this product's GUID, package version/hash, exact mappings, descriptions and property types. See [metadata and registration](../shared/authoring.md#metadata-and-registration) for source and package-handling rules.
