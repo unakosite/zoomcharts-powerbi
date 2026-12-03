@@ -7,7 +7,8 @@ from pathlib import Path
 from donut_checks import check_slice_labels
 from planning_checks import check_plan
 from design_requirements import required_outcomes, scoped_exception
-from donut_checks import setting
+from donut_checks import setting as format_setting
+from presentation_checks import typography_requirement, check_series_treatment
 
 
 def read(path):
@@ -270,11 +271,13 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                              f"{path}: inactive fields {inactive}; reconcile intended detail after matrix conversion. No automatic mutation.")
                 if v.get('visual',{}).get('visualType','').removesuffix('_OrgStore')=='ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500':
                     check_slice_labels(v['visual'],v['name'],lambda level,where,message:emit(level,'DONUT_LABEL_CONTRACT',f'{where}: {message}'))
-                    if setting(body.get('objects', {}), 'legend', 'show') is True and not any((p.get('configuration_review') or {}).get('legend_exception') for p in mapped):
+                    if format_setting(body.get('objects', {}), 'legend', 'show') is True and not any((p.get('configuration_review') or {}).get('legend_exception') for p in mapped):
                         emit('error','DONUT_LEGEND_EXCEPTION',f"{v['name']}: category legend needs the mapped plan's explicit or demonstrated exception; use outside category names by default.")
                 if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.3:
                     if not any(scoped_exception(p.get('width_exception')) for p in mapped):
                         emit('error','WIDE_REPORT_BAR',f"{v['name']}: exceeds 30% of {page.get('displayName',page['name'])}; map runtime_visual_ids to an approved scoped width_exception or narrow it.")
+                check_series_treatment(body, v['name'], mapped, emit)
+            typography_requirement(page, rows, acceptance, delivery, outcomes, emit)
             control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
             legend_coordination(rows, emit)
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']

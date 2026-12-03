@@ -82,6 +82,8 @@ Apply the shared typography and mark-proportion rules at the intended page scale
 
 ## Single-series treatment consistency
 
+For eligible single-series styling, follow the [saved typography and series-treatment gate](../shared/layout-and-readability-review.md#saved-typography-and-series-treatment-gate). Check visible area shading after save/reopen, not merely a line boundary or a valid type setting. Reconcile bound direct-series settings with active normalized slot overrides and inheritance before accepting the result; preserve documented explicit alternatives.
+
 Apply the shared single-series area default when no explicit alternative treatment was chosen. Reconcile `seriesDefault.type`, bound `typeN`/inheritance switches and direct `seriesN.type`; a direct line/area setting can lose to a conflicting normalized default. Resolve through the conditional preset helper, then review the intended opening unit, six-month or other source-derived marks, boundary color and derived area fill after save/reopen. Derive temporal coverage and opening zoom from the current source and brief rather than hard-coding months or zoom settings.
 
 ## Fixed reporting periods and exposed controls

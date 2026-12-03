@@ -79,6 +79,8 @@ The existing Combo-family navigation guidance remains applicable to larger sets.
 
 ## Single-series area and supported gradients
 
+For new single un-split time/ordered-series charts, apply the binding-aware resolver rather than copying the base preset envelope (whose base type can be columns or lines). Preserve selected or intentionally existing alternatives with a scoped decision. After merging, inspect all effective bound-slot type/inheritance and fill settings again; a later generator or Desktop save can overwrite the resolved treatment. Use the [saved treatment gate](layout-and-readability-review.md#saved-typography-and-series-treatment-gate).
+
 Donut and Pie use that same supported derived-gradient opacity/start/lightness/hue/saturation profile (100/30/49/52/50); they do not declare the bar direction control. Donut always retains value and percentage slice labels regardless of resolved category legend visibility. Inline legend formatting is required wherever supported. Do not hide all labels to make a compact legend fit. Inspect incoming saved overrides after merging the preset.
 
 The five column/bar families use the approved [8px radius and gradient profile](preferred-defaults.md#column-and-bar-style), including product-specific UI direction mappings. Single-series area resolution explicitly resets its lighter gradient rather than inheriting opaque column endpoints. Scatter's resolver starts with a uniform fixed fill only when no group/color role or explicit node-color treatment exists; choose the actual report color and preserve intended category/rule overrides. These defaults are authored settings, not changes to manufacturer metadata.

@@ -64,6 +64,8 @@ When interaction testing is authorized, change representative slicers, native fi
 
 ## Readable and coordinated text
 
+Treat unreadable text or unjustifiably dominant labels beside subordinate neighboring charts as a failed typography outcome, even when bindings, counts and individual charts are valid. Establish a shared apparent hierarchy by text role; do not make a large panel's labels larger merely to occupy its space. Recompose or selectively omit optional labels when necessary rather than shrinking required text below readability.
+
 Compare equivalent title, axis, category, value and legend roles across every chart and affected page, including native visuals. Resolve apparent size, weight and contrast from actual rendering, accounting for px/pt, responsiveness and customized overrides. Matching numeric settings is insufficient. Do not fix a Timeline in isolation while leaving its legends or neighboring charts inconsistent.
 
 Inspect automatic text fitting and any supported minimum/maximum sizes alongside inherited, customized and saved settings. A configured font size does not prove the label renders at that size: fitting can reduce apparent text when space is tight. Diagnose the effective behavior using the selected product's declared controls and rendered evidence; do not infer a universal autosizing property or cause from one visual. Where fitting makes labels too small, adjust plot allocation, mark/category spacing or the initial viewport, or suppress optional labels under the rule below. Preserve required labels by recomposing the view rather than accepting illegible text.
@@ -218,3 +220,54 @@ Stacked columns/bars must have flush internal joins and only rounded outer corne
 For small ordinal sets compare query membership with initially visible marks. A small required set partially hidden behind continuation arrows fails simultaneous visibility even when every member is in the model. Inspect effective runtime sizing, saved overrides, initial framing, usable plot height, fixed-mode gaps and panel allocation before choosing another supported correction. A numeric sizing setting alone does not establish a working layout. If blocked, retain the exact unresolved count/access limitation; do not promote “populated” or “core report exists” to design passed.
 
 Check settled default and representative selected/child states for requested drill/cross-filter and native controls. Exercise Reset against changed slicers/selections, independently reconciled totals, baseline sort and detail scope. Map cluster expansion, lower-band continuation, page buttons and hover/focus need their own observed outcomes. Unavailable input is not permission to infer them. Blank first-visit frames are not accepted evidence; warm/recapture only affected pages under the selected host's retry rules, then review the whole affected page.
+
+
+## Saved typography and series-treatment gate
+
+Run `review-design.py --plan <plan.json> --report <report.Report>` to obtain
+`required_outcomes`, including each page's `/typography` `saved_fingerprint`.
+The helper needs Python 3 and the distributed skill's relative resources; no
+Desktop access is needed for these static checks. Saved render review still
+requires the report-authoring host's supported capture workflow.
+
+1. Inspect a settled saved whole page at the intended viewing size. Compare
+   titles, categories, axes, values, legends and toolbar text across neighboring
+   charts and against native controls/KPIs. Enlarged crops help diagnosis only.
+2. Record a separate `<page-name>/typography` acceptance entry with `status`,
+   concrete `evidence`, `viewport` (viewing size and fit/zoom), `roles_reviewed`
+   (`titles`, `categories`, `axes`, `values`, `legends`, `toolbar`) and
+   `reviewed_fingerprint` copied from the inspected saved report's review output.
+   Mention absent roles and justified prominence differences in the evidence.
+   A composition pass or “all charts loaded” is insufficient. A fingerprint
+   associates evidence with settings; it does not prove that inspection happened.
+3. Changing panel/canvas dimensions, bindings, text, units, responsive sizing or
+   formatting invalidates that page's typography evidence. Save, capture and
+   compare the whole affected page again, then record the new fingerprint only
+   after review. Do not copy a new digest onto an old observation. Automatic
+   license bookkeeping is excluded; other formatting changes are conservative
+   review triggers. Model/data, viewport or runtime changes can also invalidate
+   readability without changing the fingerprint: recheck manually in those cases.
+4. For a single un-split Timeline/TimeSeries/Line series with no selected or
+   justified alternative, resolve the supported area default. Inspect defaults,
+   active normalized slots, direct overrides, inheritance, boundary color and
+   visible fill. Verify after save/reopen. Keep multi-series, category splits,
+   chosen columns/reference treatments and intentional existing designs governed
+   by their actual semantics. An alternative line needs
+   `configuration_review.series_treatment_decision` with `treatment: "line"`,
+   `basis` (`user_selected`, `analytical` or `preserve_existing`), `scope` and
+   actual `evidence`. This records a decision, not a rendered pass.
+5. Carry `<panel-id>/series-treatment` into acceptance for temporal/ordered-series
+   panels. Record observed shading/treatment and any valid exception. Add exact
+   supported `configuration_review.runtime_checks` for saved type/inheritance/fill
+   where available; never infer a setting name from another product. Run delivery
+   review with the updated acceptance file. Explicit type conflicts, unscoped
+   single-series lines and zero area-fill opacity are findings, not auto-fixes.
+
+For example, a typography entry may record a saved page at its intended fit size,
+all six roles, readable time-axis ticks and proportionate ranking labels, plus
+the emitted digest. A treatment entry may describe visible translucent fill
+beneath a single-series boundary after reopening. These observations must come
+from the actual report; example text is not evidence. Failed outcomes remain
+failed until corrected and reviewed; unavailable checks stay scoped unverified.
+The helper checks evidence completeness/freshness and explicit saved settings;
+it neither judges pixels nor guarantees effective host inheritance or shading.

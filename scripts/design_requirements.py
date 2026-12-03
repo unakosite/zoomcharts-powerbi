@@ -74,8 +74,11 @@ def required_outcomes(plan):
     for page in (plan or {}).get('pages', []):
         page_id = page.get('name', 'page')
         result.append(dict(id=f'{page_id}/composition', outcome='Saved whole-page review: useful coverage, no omitted analysis or unnecessarily large panels, compact complete KPI compositions including context/backgrounds; inspect intended-size readability.'))
+        result.append(dict(id=f'{page_id}/typography', outcome='Separate saved whole-page typography review: compare titles, categories, axes, values, legends and toolbar at intended viewing size; record viewport, roles_reviewed and reviewed_fingerprint from saved-report review.'))
         for p in page.get('panels', []):
             pid = p.get('id', '')
+            if p.get('kind') == 'time' or str(p.get('product', '')).lower() in ('timeline', 'timeseries', 'line'):
+                result.append(dict(id=f'{pid}/series-treatment', outcome='Verify saved temporal/ordered-series treatment after save/reopen, including effective inheritance and visible area shading for an eligible single series; record the scoped reason for a deliberate alternative.'))
             if p.get('width_exception'):
                 result.append(dict(id=f'{pid}/width', outcome=p['width_exception'].get('outcome_check', 'Inspect wide-bar exception in saved render.')))
             if p.get('kind') == 'donut':

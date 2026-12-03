@@ -72,6 +72,8 @@ Use [documentation lookup](references/shared/documentation.md) and [supplied-sou
 
 ## Validate and explain
 
+Apply the [saved typography and series-treatment gate](references/shared/layout-and-readability-review.md#saved-typography-and-series-treatment-gate) before delivery: record a separate whole-page typography outcome, verify effective single-series area shading or its scoped exception, and invalidate prior typography evidence after geometry or formatting changes. Use the shipped review helper for evidence freshness and saved-setting diagnostics; inspect the actual saved render before recording a pass.
+
 Before delivery, run `review-design.py --delivery` with the approved plan, saved report and task-owned acceptance file under the [enforced contract](references/shared/enforced-design-contract.md#review-and-outcome-continuity). Keep failed and unverified outcomes visible.
 
 ```text

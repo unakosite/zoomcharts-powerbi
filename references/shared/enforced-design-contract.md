@@ -100,7 +100,7 @@ python -B <skill>/scripts/review-design.py --plan <task-owned>/plan.json --repor
 ```
 
 The design review returns `required_outcomes`: stable IDs for page composition,
-Donut labels, width exceptions, implemented drill paths and actual/target
+separate page typography, temporal/ordered-series treatments, Donut labels, width exceptions, implemented drill paths and actual/target
 treatments. Carry these IDs through corrections and final review. The acceptance
 file has a `checks` list; each entry has `id`, `status` (`passed`, `failed`,
 `unverified`) and concrete `evidence` for passes or a scoped `note` for unverified
