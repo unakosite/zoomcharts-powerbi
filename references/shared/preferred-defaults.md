@@ -8,7 +8,7 @@ Correct model semantics, valid bindings, honest scales, preserved required conte
 
 ## Selection and page layout
 
-For new overview pages, apply the [3–5 analytical-chart rule and scope exception](exploration-planning.md#analytical-coverage-before-the-first-wireframe). This coverage rule requires a concrete analytical justification for fewer views unless the user restricts content or changes; a detailed requirements list alone does not impose that restriction. Preserve all requested elements and narrow editing scope. Other adaptable design defaults still follow the hierarchy above.
+For new analytical and exploration pages, apply the [3–5 analytical-chart rule and scope exception](exploration-planning.md#analytical-coverage-before-the-first-wireframe) regardless of page label. This coverage guideline requires a concrete analytical justification for fewer views unless the user restricts content or changes; a detailed requirements list alone does not impose that restriction. A genuinely record-focused page may center on a table. Preserve all requested elements and narrow editing scope. Other adaptable design defaults still follow the hierarchy above.
 
 For a broad report-building request, required visual types are inclusions, not a maximum report scope. Inspect the available data and plan complementary analysis, headline context and exploration paths beyond the named charts when useful. Respect explicit page/count/preservation limits; do not add filler or expand scope automatically. Review analytical coverage before declaring the first version ready.
 

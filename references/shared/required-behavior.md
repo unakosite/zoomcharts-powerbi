@@ -4,7 +4,11 @@ Read for every planning, build or design-review task. This is the authoritative 
 
 ## Separate planning decisions
 
+Apply [design decisions and outcome review](design-decisions.md) to broad proposals and corrections. A chart-family request is not an exact configuration selection, and a selection for one visual does not settle another. Check actual conversation evidence and analytical relationships before declaring a choice supplied or unnecessary.
+
 Before layout, audit each proposed ZoomCharts visual in the existing plan/brief: what the user explicitly settled, meaningful configuration decisions still needing input, and capability conflicts or prerequisites. Check exact-product support before promising the requested treatment. A detailed specification or a request to start building does not by itself settle visual configuration or waive planning. Skip choices only for supplied selections, explicit skips/delegation, or an inspected absence of meaningful alternatives. Keep automatic choices out of unnecessary approval questions.
+
+Record this internal audit as `configuration_review` on each ZoomCharts panel and run the [decision and sketch preflight](planning-checks.md) before generating the wireframe. Missing reviews and unresolved choices block layout. Explicit user skips/delegation retain their scope; the check does not add a user questionnaire or establish that a recorded answer really occurred.
 
 Before building, check the actual conversation evidence: each required choice has a user answer or a valid scoped bypass, and a reviewable wireframe was presented before the applicable build approval. A plan's declaration that these steps happened is not evidence. Present the grayscale page-switching wireframe through a supported viewing surface; saving an HTML file alone does not deliver it. Repair a failed presentation or provide a usable fallback before requesting approval. Distinguish user-required content from proposed additions in the accompanying explanation. Explicit instructions to skip planning and an already approved, applicable plan remain authoritative.
 
@@ -57,6 +61,8 @@ Center the combined icon, gap and label group, then compare its visible left and
 Report-data Reset restores its defined slicers, parameters, chart selections and baseline sorting; Graph-local Reset owns its zoom/pan/expansion scope. Define and test each separately.
 
 ## Acceptance and enforcement
+
+- Recheck the failed outcome after a correction, at visual and whole-page scale. Retain the finding until it is resolved with fresh evidence or explicitly remains failed/unverified; changes to unrelated properties do not close it. Follow the [correction and exception contract](design-decisions.md#reviews-must-close-the-failed-outcome).
 
 - Apply the matching preset to actual bindings; record genuine user exceptions or demonstrated rendering adjustments. Resolve conflicts across prose, preset profiles, helper arguments and saved overrides before proceeding.
 - Run product and PBIR validation, then inspect settled saved renders and authorized interactions. Zero structural errors never establishes design or interaction acceptance.

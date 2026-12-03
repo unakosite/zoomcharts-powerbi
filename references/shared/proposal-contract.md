@@ -2,6 +2,8 @@
 
 Use the existing task-owned plan/brief, not a second approval document. Keep actual selections and their defining features from options through wireframe and build. The latest explicit user choice/correction is authoritative. Selection does not replace Microsoft's build approval.
 
+Before generation, use the [decision and sketch preflight contract](planning-checks.md) for per-panel `configuration_review`, defining `sketch_requirements`, explicit cartesian series/axes, hierarchy cues and visible fallback declarations. Do not invent drawing properties or assume a valid panel depicts all promised features. The renderer flags unsupported instructions and exposes insufficient label space; inspect and correct the resulting view before approval.
+
 ## Compact mapping
 
 Give relevant panels stable `id` values. `selected_configurations` entries carry `id`, `choice`, `panel_ids` and `required_features`. A panel's `configuration` and `features` describe the actual sketch treatment, not a wish list. For example:
@@ -71,7 +73,7 @@ For selected styling, record intended rounding independently of gradient and oth
 
 The wireframe accepts optional `number_format` on a panel or data row: `decimals` (0–6), `scale` (positive divisor), `prefix` and `suffix`. Defaults remain compatible; set explicit precision for ratings, currency and rounded thousands. Scatter axes accept their own `number_format`; tables accept `column_formats` aligned with columns. Donuts accept `percentage_decimals` (default 1) and `label_layout: "outside"` for compact slices with connector labels; use the default list when long labels need it. Percentages derive from original values, never from rounded display strings; rounding can still affect totals, so retain exact values in report tooltips.
 
-Optional page `purpose` (`overview` or `detail`) and `composition_reason` explain justified deviations from the overview default of 3–5 analytical charts. `review-design.py` warns on an unreasoned sparse overview, oversized sparse panel or dominant KPI/header allocation. Optional panel `space_reason` records content needs such as meaningful expansion. These geometry heuristics prompt review; they never prove visual usability or waive explicit compact KPI/reference requirements.
+Optional page `purpose`, `composition_reason` and panel `space_reason` document intent; they do not suppress coverage or sizing checks. `review-design.py` flags candidate sparse compositions across page labels, disproportionate tables/plots and dominant KPI/header allocations. A structured `coverage_exception` retains a review warning rather than automatically passing the page. See [shipped checks and worked examples](design-decisions.md#shipped-checks-and-worked-examples) for optional comparison-decision records, exception evidence and correction closure. These heuristics prompt review; their thresholds are not universal layout limits and cannot establish visual quality.
 
 ## Evidence-aware acceptance
 

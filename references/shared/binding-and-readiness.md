@@ -4,7 +4,7 @@ Before binding, use [data-preparation recipes](data-preparation.md) for grain, t
 
 ## Establish a minimal valid query
 
-Before first host load run `check-build-inputs.py --model-metadata <compact-metadata.json> --report <report.Report>` for model-name collisions and known input mistakes. Inspect generated M identifiers: percent-bearing columns require quoted identifiers such as `[#"Discount %"]`. Use Microsoft's model validation for actual M/DAX semantics; this helper is not an M parser.
+Before first host load run `python <skill>/scripts/review-design.py --report <report.Report>` for bookmark filter placement and inactive native-table projections. With actual compact model metadata, add `--model-metadata <compact-metadata.json>` for same-table name collisions; see [build-input safeguards](authoring.md#build-input-and-persistence-safeguards) for the input shape. Inspect generated M identifiers: percent-bearing columns require quoted identifiers such as `[#"Discount %"]`. Use Microsoft's model validation for actual M/DAX semantics; the reviewer is not an M parser.
 
 When converting a matrix to a native table, rebuild roles/projections and reconcile every active flag, hierarchy setting, measure and sort field against native metadata. Changing `visualType` alone can retain a collapsed/team-only result. Exception tables should open at useful individual detail, include the gap measure used for sorting, and retain stable identity/context for duplicate display names. Reconcile visible order and totals, then after Reset where authorized.
 

@@ -14,6 +14,19 @@
           "title": "Requests by month",
           "short_title": "Demand",
           "kind": "time",
+          "id": "time-1",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Requests by month; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Single chronological series",
+              "Multiple series require an explicit comparable second measure"
+            ],
+            "evidence": "This illustrative fixture supplies one additive time series.",
+            "pending": []
+          },
           "product": "Timeline Filter",
           "unit": "requests · Jan–Jun, illustrative",
           "data": [
@@ -50,6 +63,19 @@
           "h": 349,
           "title": "Service mix",
           "kind": "donut",
+          "id": "donut-2",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Service mix; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Slice names with values and shares",
+              "Inline legend is an alternative when names need more space"
+            ],
+            "evidence": "The fixed illustrative fixture uses slice-led identification and a small set of categories.",
+            "pending": []
+          },
           "product": "Donut Filter",
           "unit": "share of requests",
           "data": [
@@ -75,6 +101,19 @@
           "title": "Country → shop ranking",
           "short_title": "Ranking",
           "kind": "bar",
+          "id": "bar-3",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Country → shop ranking; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Ranked contribution",
+              "A target comparison would require a supplied benchmark"
+            ],
+            "evidence": "This illustrative fixture supplies one contribution measure per category.",
+            "pending": []
+          },
           "product": "Combo Bar Filter",
           "unit": "requests · drill country → shop",
           "data": [
@@ -147,6 +186,19 @@
           "title": "Locations with distance contours",
           "short_title": "Map & reach",
           "kind": "map",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Locations with distance contours; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Individual locations",
+              "Distance contours when documented distances exist",
+              "Category identity when supplied"
+            ],
+            "evidence": "The fixed illustrative fixture depicts sourced locations and its explicitly configured geographic treatment.",
+            "pending": []
+          },
           "product": "Map Filter",
           "unit": "km · requires validated shop coordinates",
           "illustrative": true,
@@ -162,6 +214,19 @@
           "title": "Workload vs rating",
           "short_title": "Workload",
           "kind": "scatter",
+          "id": "scatter-2",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Workload vs rating; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Two-measure relationship",
+              "Thresholds need an authorized business boundary"
+            ],
+            "evidence": "The illustrative fixture supplies coordinates without a business threshold.",
+            "pending": []
+          },
           "product": "Scatter Filter",
           "unit": "X: requests/employee · Y: rating /5",
           "data": [

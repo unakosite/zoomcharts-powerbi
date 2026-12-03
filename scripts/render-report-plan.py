@@ -8,6 +8,9 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+checks_spec = importlib.util.spec_from_file_location('planning_checks', ROOT / 'scripts/planning_checks.py')
+planning = importlib.util.module_from_spec(checks_spec)
+checks_spec.loader.exec_module(planning)
 spec = importlib.util.spec_from_file_location('feature_cards', ROOT / 'scripts/render-feature-cards.py')
 cards = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cards)
@@ -108,6 +111,10 @@ def validate(plan, stage='wireframe'):
             for axis in ('x_axis', 'y_axis'):
                 if 'number_format' in panel.get(axis, {}):
                     validate_format(panel[axis]['number_format'])
+            if isinstance(panel.get('axes'), dict):
+                for axis in panel['axes'].values():
+                    if isinstance(axis, dict) and 'number_format' in axis:
+                        validate_format(axis['number_format'])
             if 'percentage_decimals' in panel and (type(panel['percentage_decimals']) is not int or not 0 <= panel['percentage_decimals'] <= 6):
                 raise ValueError('percentage_decimals must be an integer from 0 to 6')
             if panel.get('label_layout', 'list') not in ('list', 'outside'):
@@ -122,7 +129,7 @@ def validate(plan, stage='wireframe'):
                     raise ValueError('Every panel needs title, product and unit')
             if panel['title'].strip().isdigit() or str(panel.get('short_title', '')).strip().isdigit():
                 raise ValueError('Panel titles must communicate meaning, not only numbers')
-            if panel.get('kind') not in ('bar', 'donut', 'time', 'map', 'scatter', 'graph', 'kpi', 'table'):
+            if panel.get('kind') not in ('bar', 'donut', 'time', 'cartesian', 'map', 'scatter', 'graph', 'kpi', 'table'):
                 raise ValueError('Unknown chart sketch kind')
             if not all(number(panel.get(k)) for k in ('x', 'y', 'w', 'h')):
                 raise ValueError('Panel geometry must be finite')
@@ -194,8 +201,9 @@ def validate(plan, stage='wireframe'):
                 for row in rows:
                     if not isinstance(row, dict) or not isinstance(row.get('label'), str) or not row['label'].strip():
                         raise ValueError('Data rows need readable labels')
-                    if not number(row.get('value')) or row['value'] < 0:
-                        raise ValueError('Sketch values must be finite and nonnegative')
+                    if panel['kind'] != 'cartesian' and (not number(row.get('value')) or
+                            row['value'] < 0 and not (panel['kind'] == 'kpi' or panel['kind'] == 'bar' and panel.get('treatment') == 'diverging')):
+                        raise ValueError('Sketch values must be finite and nonnegative; use a signed-capable representation for negative values')
                     if 'number_format' in row:
                         validate_format(row['number_format'])
                     if 'color' in row and (not isinstance(row['color'], str) or not re.fullmatch(r'#[0-9a-fA-F]{6}', row['color'])):
@@ -211,6 +219,9 @@ def validate(plan, stage='wireframe'):
                             raise ValueError('Scatter bounds exclude source points')
                 if panel['kind'] == 'donut' and sum(r['value'] for r in rows) <= 0:
                     raise ValueError('Donut needs a positive whole')
+    errors = [f['message'] for f in planning.check_plan(plan) if f['level'] == 'error']
+    if errors:
+        raise ValueError('; '.join(errors))
     return plan
 
 
@@ -235,10 +246,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage', choices=['options', 'wireframe'], default='wireframe')
     parser.add_argument('--plan', type=Path, required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--check', action='store_true', help='Validate decisions and sketch compatibility without writing a preview')
     args = parser.parse_args()
     try:
         plan = json.loads(args.plan.read_text(encoding='utf-8-sig'))
+        if args.check:
+            validate(plan, args.stage)
+            print(json.dumps({'stage': args.stage, 'ready': True,
+                              'findings': planning.check_plan(plan) if args.stage == 'wireframe' else [],
+                              'limits': 'Declared inputs only; no conversation, render or delivery verification.'}))
+            return
+        if args.output is None:
+            raise ValueError('Provide --output to render, or --check for preflight only')
         result = render(plan, args.stage)
         if args.output.exists():
             raise ValueError('Output exists; use a fresh task-owned path')
@@ -246,6 +266,7 @@ def main():
         args.output.write_text(result, encoding='utf-8')
         print(json.dumps({'output': str(args.output.resolve()), 'stage': args.stage,
                           'pages': len(plan.get('pages', [])) if args.stage == 'wireframe' else 0,
+                          'findings': planning.check_plan(plan) if args.stage == 'wireframe' else [],
                           'evidence': 'Illustrative proposal only'}))
     except (ValueError, OSError, KeyError, TypeError) as error:
         parser.error(str(error))

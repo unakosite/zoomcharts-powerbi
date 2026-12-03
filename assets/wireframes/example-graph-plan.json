@@ -10,6 +10,18 @@
         {
           "id": "relationship",
           "kind": "graph",
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Which sites share trades?; fixed illustrative treatment"
+            ],
+            "considered": [
+              "Full relationship scope versus focused exploration",
+              "Symbols versus cards for the supplied entities"
+            ],
+            "evidence": "This fixed illustrative example demonstrates the declared scope and node treatment; it is not real user approval.",
+            "pending": []
+          },
           "product": "Graph Filter",
           "title": "Which sites share trades?",
           "unit": "Illustrative links · 2 sites and 3 trades",

@@ -46,7 +46,7 @@ Installing this skill does not install Power BI Desktop, Microsoft authoring too
 | `references/` | Visual guides, capability metadata and supporting guidance |
 | `scripts/` | Lookup, planning and validation helpers |
 
-Keep the complete skill structure when installing. Repository maintenance records and generated outputs are not installed skill content.
+Keep the complete skill structure when installing. The repository contains public skill resources and user guides. Local development helpers, experiment records and generated outputs are kept outside it.
 
 ## Dependencies and licensing
 

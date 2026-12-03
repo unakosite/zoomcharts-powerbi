@@ -9,13 +9,15 @@
     "panels": [
       {"id":"people","kind":"kpi","title":"People","product":"Native card","unit":"Distinct people","x":32,"y":140,"w":240,"h":120,"data":[{"label":"People","value":32}]},
       {"id":"assignments","kind":"kpi","title":"Assignments","product":"Native card","unit":"Occupied roles","x":296,"y":140,"w":240,"h":120,"data":[{"label":"Assignments","value":33}]},
-      {"id":"organization","kind":"graph","node_type":"card","title":"Reporting structure","product":"Graph Filter","unit":"Illustrative direct reporting links and child counts","x":32,"y":270,"w":1130,"h":778,"illustrative":true,
+      {"id":"organization","kind":"graph","node_type":"card","title":"Reporting structure","configuration_review": {"status": "supplied", "settled": ["Reporting structure; fixed illustrative treatment"], "considered": ["Full relationship scope versus focused exploration", "Symbols versus cards for the supplied entities"], "evidence": "This fixed illustrative example demonstrates the declared scope and node treatment; it is not real user approval.", "pending": []},
+          "product":"Graph Filter","unit":"Illustrative direct reporting links and child counts","x":32,"y":270,"w":1130,"h":778,"illustrative":true,
        "nodes":[
          {"id":"director","label":"Alex Morgan","role":"Operations Director","x":0.5,"y":0,"color":"#D8EEEB"},
          {"id":"service","label":"Sam Rivera","role":"Service Delivery Manager","x":0,"y":1,"color":"#D8EEEB"},
          {"id":"risk","label":"Jordan Lee","role":"Risk and Assurance Manager","x":1,"y":1,"color":"#D8EEEB"}
        ],"links":[{"source":"director","target":"service"},{"source":"director","target":"risk"}]},
-      {"id":"satisfaction","kind":"donut","title":"Satisfaction across assignments","short_title":"Assignment satisfaction","product":"Donut Filter","unit":"Occupied assignments · illustrative","x":1186,"y":270,"w":702,"h":778,"category_identification":"legend","percentage_decimals":1,
+      {"id":"satisfaction","kind":"donut","title":"Satisfaction across assignments","short_title":"Assignment satisfaction","configuration_review": {"status": "supplied", "settled": ["Satisfaction across assignments; fixed illustrative treatment"], "considered": ["Slice names with values and shares", "Inline legend is an alternative when names need more space"], "evidence": "The fixed illustrative fixture uses slice-led identification and a small set of categories.", "pending": []},
+          "product":"Donut Filter","unit":"Occupied assignments · illustrative","x":1186,"y":270,"w":702,"h":778,"category_identification":"legend","percentage_decimals":1,
        "data":[{"label":"High","value":25,"color":"#237A57"},{"label":"Average","value":6,"color":"#A56A12"},{"label":"Low","value":2,"color":"#B33B3B"}]}
     ]
   }]

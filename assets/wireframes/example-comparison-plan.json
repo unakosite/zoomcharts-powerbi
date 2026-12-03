@@ -1,0 +1,182 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "data_note": "Fictional illustrative values. A static planning sketch, not runtime report behavior.",
+  "pages": [
+    {
+      "name": "Comparison design",
+      "purpose": "detail",
+      "panels": [
+        {
+          "id": "comparison",
+          "title": "Actual, plan and rate",
+          "kind": "cartesian",
+          "product": "Combo Filter",
+          "unit": "Amount and rate %",
+          "x": 32,
+          "y": 176,
+          "w": 1856,
+          "h": 536,
+          "hierarchy": [
+            "Category",
+            "Subcategory",
+            "Product"
+          ],
+          "sketch_requirements": [
+            "multiple-series",
+            "secondary-axis",
+            "hierarchy-cue"
+          ],
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Amount comparison and separate rate axis",
+              "Ordered product hierarchy cue"
+            ],
+            "considered": [
+              "Shared axes for comparable amounts",
+              "A separate axis for the rate with different units"
+            ],
+            "evidence": "Fixed fictional comparison example; not a real user approval.",
+            "pending": []
+          },
+          "series": [
+            {
+              "name": "Actual",
+              "field": "actual",
+              "type": "column",
+              "axis": "primary"
+            },
+            {
+              "name": "Plan",
+              "field": "plan",
+              "type": "column",
+              "axis": "primary"
+            },
+            {
+              "name": "Rate",
+              "field": "rate",
+              "type": "line",
+              "axis": "secondary"
+            }
+          ],
+          "axes": {
+            "primary": {
+              "title": "Amount (k)",
+              "number_format": {
+                "scale": 1000,
+                "decimals": 1,
+                "suffix": "k"
+              }
+            },
+            "secondary": {
+              "title": "Rate %",
+              "number_format": {
+                "scale": 0.01,
+                "decimals": 0,
+                "suffix": "%"
+              }
+            }
+          },
+          "data": [
+            {
+              "label": "Category A",
+              "actual": 12500,
+              "plan": 11000,
+              "rate": 0.32
+            },
+            {
+              "label": "Category B",
+              "actual": 18000,
+              "plan": 21000,
+              "rate": 0.41
+            },
+            {
+              "label": "Category C",
+              "actual": 14000,
+              "plan": 13500,
+              "rate": 0.27
+            }
+          ]
+        },
+        {
+          "id": "variance",
+          "title": "Variance from plan",
+          "kind": "bar",
+          "product": "Combo Bar Filter",
+          "unit": "Amount",
+          "x": 32,
+          "y": 736,
+          "w": 880,
+          "h": 312,
+          "treatment": "diverging",
+          "sketch_requirements": [
+            "signed-values"
+          ],
+          "width_reason": "Illustrates a shared zero baseline and positive/negative differences.",
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "A diverging zero baseline preserves the sign of differences",
+              "Unsigned bars would lose the comparison direction"
+            ],
+            "evidence": "The supplied fictional differences contain both positive and negative values.",
+            "pending": []
+          },
+          "data": [
+            {
+              "label": "Category A",
+              "value": 1500
+            },
+            {
+              "label": "Category B",
+              "value": -3000
+            },
+            {
+              "label": "Category C",
+              "value": 500
+            }
+          ]
+        },
+        {
+          "id": "detail",
+          "title": "Comparison detail",
+          "kind": "table",
+          "product": "Native table",
+          "unit": "Amount",
+          "x": 936,
+          "y": 736,
+          "w": 952,
+          "h": 312,
+          "columns": [
+            "Category",
+            "Actual",
+            "Plan",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "Category A",
+              12500,
+              11000,
+              1500
+            ],
+            [
+              "Category B",
+              18000,
+              21000,
+              -3000
+            ],
+            [
+              "Category C",
+              14000,
+              13500,
+              500
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

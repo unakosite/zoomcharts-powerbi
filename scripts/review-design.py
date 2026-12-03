@@ -5,10 +5,50 @@ import json
 import math
 from pathlib import Path
 from donut_checks import check_slice_labels
+from planning_checks import check_plan
 
 
 def read(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
+
+
+def build_input_checks(model_metadata, report, emit):
+    """Preserve input diagnostics; no model, schema or runtime validation claim."""
+    if model_metadata is not None:
+        if not isinstance(model_metadata, dict) or not isinstance(model_metadata.get('tables'), list):
+            raise ValueError('Model metadata needs a tables list')
+        for table in model_metadata['tables']:
+            if not isinstance(table, dict) or not isinstance(table.get('name'), str) or not table['name'].strip():
+                raise ValueError('Every table needs a nonempty name')
+            names = {}
+            for kind in ('columns', 'measures'):
+                entries = table.get(kind, [])
+                if not isinstance(entries, list):
+                    raise ValueError(f'{kind} must be a list')
+                for entry in entries:
+                    if not isinstance(entry, dict) or not isinstance(entry.get('name'), str) or not entry['name'].strip():
+                        raise ValueError('Columns/measures need nonempty names')
+                    key = entry['name'].casefold()
+                    if key in names:
+                        emit('error', 'MODEL_NAME_COLLISION',
+                             f"{table['name']}: {entry['name']} collides across {names[key]} and {kind}.")
+                    names[key] = kind
+    if report is None:
+        return
+    folder = Path(report) / 'definition'
+    if not (folder / 'pages').is_dir():
+        raise ValueError('Report needs definition/pages; no report checks performed')
+    def walk(value, path, source):
+        if isinstance(value, dict):
+            if isinstance(value.get('singleVisual'), dict) and 'filters' in value['singleVisual']:
+                emit('error', 'BOOKMARK_FILTER_LEVEL', f'{source}: {path}.singleVisual.filters belongs on its visual container.')
+            for key, child in value.items():
+                walk(child, path + '.' + key, source)
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                walk(child, f'{path}[{index}]', source)
+    for source in (folder / 'bookmarks').glob('*.bookmark.json'):
+        walk(read(source), '$', source)
 
 
 def control_clearance(rows, page, gap, emit):
@@ -71,11 +111,81 @@ def legend_coordination(rows, emit):
         emit('warning','PAGE_LEGEND_INCONSISTENT',f'Legend positions differ on this page: {positions}; coordinate placement or record the user exception.')
 
 
-def review(plan=None, report=None, acceptance=None, control_gap=None):
+def comparison_review(panel, emit):
+    """Detect candidates, not business semantics or the truth of user evidence."""
+    analysis = panel.get('analysis') or {}
+    relationships = analysis.get('relationships', []) if isinstance(analysis, dict) else []
+    series = panel.get('series') or []
+    axes = [s.get('axis') for s in series if isinstance(s, dict)]
+    paired = (isinstance(panel.get('comparison'), dict) or
+              any(r in ('comparison', 'actual_reference', 'actual_target') for r in relationships) or
+              any(axes.count(axis) >= 2 for axis in ('primary', 'secondary')))
+    review = panel.get('configuration_review') or {}
+    decision = review.get('comparison_decision') if isinstance(review, dict) else None
+    name = panel.get('id') or panel.get('title', 'panel')
+    if decision is not None:
+        if (not isinstance(decision, dict) or
+                decision.get('basis') not in ('user_selected', 'delegated', 'data_capability') or
+                any(not isinstance(decision.get(k), str) or not decision[k].strip()
+                    for k in ('treatment', 'scope', 'evidence'))):
+            emit('error', 'INVALID_COMPARISON_DECISION',
+                 f'{name}: record treatment, basis, affected scope and actual instruction/data/capability evidence.')
+    elif paired:
+        emit('warning', 'COMPARISON_TREATMENT_REVIEW',
+             f'{name}: candidate comparison needs a scoped treatment decision. Inspect supported alternatives; '
+             'a chart-family request alone does not settle configuration. The helper does not infer actual/target meaning.')
+
+
+def composition_review(page, width, height, emit):
+    """Broad diagnostic triggers; reasons never silently clear a concern."""
+    panels = page['panels']
+    area = width * height
+    charts = [p for p in panels if p.get('kind') not in ('kpi', 'table')]
+    exception = page.get('coverage_exception')
+    valid_exception = (isinstance(exception, dict) and
+                       exception.get('kind') in ('records', 'complexity', 'source_limits', 'user_scope') and
+                       isinstance(exception.get('evidence'), str) and bool(exception['evidence'].strip()))
+    if exception is not None and not valid_exception:
+        emit('error', 'INVALID_COVERAGE_EXCEPTION',
+             f"{page['name']}: coverage_exception needs a supported kind and specific task/data/user evidence.")
+    if len(charts) < 3:
+        emit('warning', 'COVERAGE_EXCEPTION_REVIEW' if valid_exception else 'SPARSE_ANALYTICAL_PAGE',
+             f"{page['name']}: {len(charts)} charts, excluding tables/KPIs/controls and alternate states. "
+             + (f"Inspect the declared {exception['kind']} exception against the task and rendered result; it is not an automatic pass."
+                if valid_exception else
+                'Evaluate complementary questions or substantiate an exception; page labels and reason strings do not waive review.'))
+    if len(charts) > 5:
+        emit('warning', 'ANALYTICAL_DENSITY_REVIEW',
+             f"{page['name']}: inspect the distinct value and readability of {len(charts)} charts; this is not a fixed maximum.")
+    for panel in panels:
+        kind = panel.get('kind')
+        name = panel.get('title', 'panel')
+        if kind in ('bar', 'time', 'donut', 'cartesian') and len(panel.get('data', [])) <= 7 and panel['w'] * panel['h'] / area > .22:
+            emit('warning', 'OVERSIZED_SPARSE_PANEL',
+                 f'{name}: sparse plot occupies a substantial canvas area; compare a compact composition and inspect required states. '
+                 'A recorded space_reason explains intent, not acceptance.')
+        if kind == 'table' and panel.get('columns'):
+            if len(panel['columns']) <= 6 and panel['w'] / width >= .5:
+                emit('warning', 'TABLE_WIDTH_REVIEW',
+                     f'{name}: few columns span much of the page; inspect measured labels and compare a compact width.')
+            if len(panel.get('rows', [])) <= 6 and panel['h'] / height >= .2:
+                emit('warning', 'TABLE_HEIGHT_REVIEW',
+                     f'{name}: few displayed rows occupy a tall panel; inspect opening/expanded states and useful viewport capacity.')
+    kpis = [p for p in panels if p.get('kind') == 'kpi']
+    if sum(p['w'] * p['h'] for p in kpis) / area > .12:
+        emit('warning', 'DOMINANT_KPI_BAND',
+             f"{page['name']}: verify content-sized KPI cards and their surrounding band at whole-page scale.")
+    if charts and min(p['y'] for p in panels) / height > .2:
+        emit('warning', 'LARGE_HEADER_BAND',
+             f"{page['name']}: inspect unused header space and control grouping before content.")
+
+
+def review(plan=None, report=None, acceptance=None, control_gap=None, model_metadata=None):
     if control_gap is not None and (isinstance(control_gap, bool) or not isinstance(control_gap, (int, float)) or not math.isfinite(control_gap) or control_gap < 0):
         raise ValueError('control_gap must be a finite nonnegative number in report canvas units')
     findings=[]
     def emit(level,code,message):findings.append(dict(level=level,code=code,message=message))
+    build_input_checks(model_metadata, report, emit)
     if acceptance is not None:
         if not isinstance(acceptance, dict) or not isinstance(acceptance.get('checks'), list):
             raise ValueError('Acceptance evidence needs a checks list')
@@ -88,9 +198,19 @@ def review(plan=None, report=None, acceptance=None, control_gap=None):
                 emit('warning','ACCEPTANCE_UNVERIFIED',str(check['id']))
             elif not isinstance(check.get('evidence'),str) or not check['evidence'].strip():
                 emit('error','ACCEPTANCE_WITHOUT_EVIDENCE',f"{check['id']}: a declared pass needs a concrete observation or evidence reference")
+            if check.get('previous_status') == 'failed' and check['status'] == 'passed':
+                fields = ('outcome', 'correction', 'prior_evidence', 'evidence', 'page_evidence')
+                if (any(not isinstance(check.get(k), str) or not check[k].strip() for k in fields) or
+                        check.get('prior_evidence', '').strip() == check.get('evidence', '').strip()):
+                    emit('error', 'CORRECTION_NOT_RECHECKED',
+                         f"{check['id']}: closing a failed outcome needs the outcome, correction, distinct before/after evidence and whole-page evidence. "
+                         'Completeness does not prove that the correction works.')
     panels={}
     if plan:
+        findings.extend(check_plan(plan))
         for page in plan['pages']:
+            for panel in page['panels']:
+                comparison_review(panel, emit)
             # Optional exact analytical identities; do not infer sameness from titles.
             analytical = [p for p in page['panels'] if p.get('analysis')]
             for i, panel in enumerate(analytical):
@@ -106,18 +226,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None):
                         emit('warning', 'REPEATED_ANALYSIS', f"{panel['title']} / {other['title']}: combine with a category/measure parameter and reclaim space, or record the benefit of simultaneous views.")
             complete = all(all(k in p for k in ('x','y','w','h')) for p in page['panels'])
             if complete:
-                area = plan['width'] * plan['height']
-                charts = [p for p in page['panels'] if p['kind'] not in ('kpi','table')]
-                if page.get('purpose', 'overview') == 'overview' and len(charts) < 3 and not page.get('composition_reason'):
-                    emit('warning','SPARSE_OVERVIEW',f"{page['name']}: plan 3–5 complementary charts or record an analytical reason for fewer.")
-                for p in charts:
-                    if p['kind'] in ('bar','time','donut') and len(p.get('data', [])) <= 7 and p['w']*p['h']/area > .22 and not p.get('space_reason'):
-                        emit('warning','OVERSIZED_SPARSE_PANEL',f"{p['title']}: sparse content occupies over 22% of the canvas; review compact alternatives or record content needs.")
-                kpis = [p for p in page['panels'] if p['kind'] == 'kpi']
-                if sum(p['w']*p['h'] for p in kpis)/area > .12:
-                    emit('warning','DOMINANT_KPI_BAND',f"{page['name']}: KPIs occupy over 12% of the canvas; verify compact content-sized cards and approved proportions.")
-                if charts and min(p['y'] for p in page['panels'])/plan['height'] > .2:
-                    emit('warning','LARGE_HEADER_BAND',f"{page['name']}: content starts below 20% of the canvas; inspect unused header space and control grouping.")
+                composition_review(page, plan['width'], plan['height'], emit)
             for p in page['panels']:
                 if p.get('id') in panels:emit('error','DUPLICATE_PANEL_ID',str(p['id']))
                 if p.get('id'):panels[p['id']]=p
@@ -140,6 +249,13 @@ def review(plan=None, report=None, acceptance=None, control_gap=None):
             page=read(page_path);rows=[]
             for path in (page_path.parent/'visuals').glob('*/visual.json'):
                 v=read(path);visuals[v['name']]=v;rows.append(v)
+                body = v.get('visual', {})
+                if body.get('visualType') == 'tableEx':
+                    projections = body.get('query', {}).get('queryState', {}).get('Values', {}).get('projections', [])
+                    inactive = [p.get('queryRef', '<unnamed>') for p in projections if p.get('active') is False]
+                    if inactive:
+                        emit('warning', 'TABLE_INACTIVE_PROJECTIONS',
+                             f"{path}: inactive fields {inactive}; reconcile intended detail after matrix conversion. No automatic mutation.")
                 if v.get('visual',{}).get('visualType','').removesuffix('_OrgStore')=='ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500':
                     check_slice_labels(v['visual'],v['name'],lambda level,where,message:emit(level,'DONUT_LABEL_CONTRACT',f'{where}: {message}'))
                 if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
@@ -189,15 +305,17 @@ def review(plan=None, report=None, acceptance=None, control_gap=None):
                     if setting['literal'] not in values:
                         emit('error','SELECTED_SETTING_MISMATCH',f"{choice['choice']}: {setting['object']}.{setting['property']}")
     return dict(errors=sum(f['level']=='error' for f in findings),warnings=sum(f['level']=='warning' for f in findings),findings=findings,
-                limits='Declared plan and PBIR checks only. Inspect saved renders and exercise only authorized interactions; model, schema, visual versions and licenses have separate checks.')
+                limits='Declared plan, optional model-name metadata and PBIR checks only. Model names are not M/DAX validation. Inspect saved renders and exercise only authorized interactions; model semantics, schema, visual versions and licenses have separate checks.')
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);p.add_argument('--acceptance',type=Path)
+    p.add_argument('--model-metadata',type=Path,help='Optional tables/columns/measures JSON for same-table name collisions; not M/DAX validation')
     p.add_argument('--control-gap',type=float,help='External header clearance review gap in canvas units; default heuristic is 1.2%% of page height, not an acceptance threshold');a=p.parse_args()
-    if not a.plan and not a.report and not a.acceptance:p.error('Provide --plan, --report and/or --acceptance')
+    if not a.plan and not a.report and not a.acceptance and not a.model_metadata:p.error('Provide --plan, --report, --acceptance and/or --model-metadata')
     try:
-        result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None,a.control_gap);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+        result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None,a.control_gap,
+                      read(a.model_metadata) if a.model_metadata else None);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
     except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
 
 

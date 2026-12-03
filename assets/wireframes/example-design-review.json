@@ -1,0 +1,461 @@
+{
+  "width": 1200,
+  "height": 900,
+  "data_note": "Self-contained fictional diagnostic examples. Findings are intentional and are not report acceptance.",
+  "pages": [
+    {
+      "name": "Content-sized analytical panels",
+      "purpose": "detail",
+      "review_example": "Three distinct questions; chart count is three, not the number of series or states. This fictional illustration is not a production layout template.",
+      "panels": [
+        {
+          "id": "contribution",
+          "kind": "bar",
+          "title": "Contribution",
+          "product": "Combo Filter",
+          "unit": "Units",
+          "x": 32,
+          "y": 176,
+          "w": 360,
+          "h": 360,
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [
+              "One additive measure"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional input supplies one measure and no comparable reference.",
+            "pending": []
+          },
+          "data": [
+            {
+              "label": "Group A",
+              "value": 42
+            },
+            {
+              "label": "Group B",
+              "value": 31
+            },
+            {
+              "label": "Group C",
+              "value": 27
+            }
+          ]
+        },
+        {
+          "id": "monthly-volume",
+          "kind": "time",
+          "title": "Monthly volume",
+          "product": "Timeline Filter",
+          "unit": "Units",
+          "x": 416,
+          "y": 176,
+          "w": 360,
+          "h": 360,
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [
+              "One additive measure"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional input supplies one measure and no comparable reference.",
+            "pending": []
+          },
+          "data": [
+            {
+              "label": "Jan 2024",
+              "value": 20
+            },
+            {
+              "label": "Feb 2024",
+              "value": 35
+            },
+            {
+              "label": "Mar 2024",
+              "value": 29
+            },
+            {
+              "label": "Apr 2024",
+              "value": 42
+            },
+            {
+              "label": "May 2024",
+              "value": 31
+            },
+            {
+              "label": "Jun 2024",
+              "value": 48
+            }
+          ]
+        },
+        {
+          "id": "composition",
+          "kind": "donut",
+          "title": "Composition",
+          "product": "Donut Filter",
+          "unit": "Units",
+          "x": 800,
+          "y": 176,
+          "w": 360,
+          "h": 360,
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [
+              "One additive measure"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional input supplies one measure and no comparable reference.",
+            "pending": []
+          },
+          "data": [
+            {
+              "label": "Group A",
+              "value": 42
+            },
+            {
+              "label": "Group B",
+              "value": 31
+            },
+            {
+              "label": "Group C",
+              "value": 27
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Disproportionate summary",
+      "purpose": "detail",
+      "composition_reason": "A reason string must not silence diagnostics.",
+      "review_example": "Expect table width/height and coverage review. Compare a compact arrangement; do not automatically add a particular chart.",
+      "panels": [
+        {
+          "id": "small-summary",
+          "kind": "table",
+          "title": "Small summary",
+          "product": "Native table",
+          "unit": "Units",
+          "x": 32,
+          "y": 176,
+          "w": 1136,
+          "h": 392,
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [
+              "One additive measure"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional input supplies one measure and no comparable reference.",
+            "pending": []
+          },
+          "columns": [
+            "Group",
+            "Quantity",
+            "Rate"
+          ],
+          "rows": [
+            [
+              "Group A",
+              42,
+              "42%"
+            ],
+            [
+              "Group B",
+              31,
+              "31%"
+            ],
+            [
+              "Group C",
+              27,
+              "27%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Exploration is still exploration when labeled detail",
+      "purpose": "detail",
+      "composition_reason": "Future drilling is not automatic evidence for this allocation.",
+      "review_example": "Expect analytical coverage, sparse-plot and comparison-treatment review. A chart-family request does not settle the mechanism.",
+      "panels": [
+        {
+          "id": "observed-and-reference",
+          "kind": "cartesian",
+          "title": "Observed and reference",
+          "product": "Combo Filter",
+          "unit": "Units",
+          "x": 32,
+          "y": 176,
+          "w": 1136,
+          "h": 392,
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Column chart requested"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional instruction specifies a chart family, leaving the comparison mechanism unresolved.",
+            "pending": []
+          },
+          "data": [
+            {
+              "label": "Group A",
+              "observed": 42,
+              "reference": 40
+            },
+            {
+              "label": "Group B",
+              "observed": 31,
+              "reference": 36
+            },
+            {
+              "label": "Group C",
+              "observed": 27,
+              "reference": 25
+            }
+          ],
+          "series": [
+            {
+              "name": "Observed",
+              "field": "observed",
+              "type": "column",
+              "axis": "primary"
+            },
+            {
+              "name": "Reference",
+              "field": "reference",
+              "type": "column",
+              "axis": "primary"
+            }
+          ],
+          "axes": {
+            "primary": {
+              "title": "Quantity (units)"
+            }
+          },
+          "analysis": {
+            "relationships": [
+              "comparison"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Record-focused exception",
+      "purpose": "detail",
+      "coverage_exception": {
+        "kind": "records",
+        "evidence": "Fictional task explicitly requests record inspection, not analytical exploration."
+      },
+      "review_example": "Expect a coverage-exception review warning, not a forced chart quota. Check record readability and viewport behavior in the actual render.",
+      "panels": [
+        {
+          "id": "record-inspection",
+          "kind": "table",
+          "title": "Record inspection",
+          "product": "Native table",
+          "unit": "Units",
+          "x": 32,
+          "y": 176,
+          "w": 1136,
+          "h": 392,
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [
+              "One additive measure"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional input supplies one measure and no comparable reference.",
+            "pending": []
+          },
+          "columns": [
+            "ID",
+            "Date",
+            "Owner",
+            "Type",
+            "State",
+            "Units",
+            "Count",
+            "Flag"
+          ],
+          "rows": [
+            [
+              "1",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              3,
+              1,
+              "Yes"
+            ],
+            [
+              "2",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              6,
+              2,
+              "Yes"
+            ],
+            [
+              "3",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              9,
+              3,
+              "Yes"
+            ],
+            [
+              "4",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              12,
+              4,
+              "Yes"
+            ],
+            [
+              "5",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              15,
+              5,
+              "Yes"
+            ],
+            [
+              "6",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              18,
+              6,
+              "Yes"
+            ],
+            [
+              "7",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              21,
+              7,
+              "Yes"
+            ],
+            [
+              "8",
+              "01 Jan",
+              "Owner A",
+              "Type A",
+              "Open",
+              24,
+              8,
+              "Yes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Explicit choice with limited scope",
+      "coverage_exception": {
+        "kind": "user_scope",
+        "evidence": "Fictional task restricts this illustration to one comparison."
+      },
+      "review_example": "The scoped comparison record is present; do not reopen that choice. Verify the instruction in a real task. Coverage exception still needs human review.",
+      "panels": [
+        {
+          "id": "explicit-comparison",
+          "kind": "cartesian",
+          "title": "Observed and reference",
+          "product": "Combo Filter",
+          "unit": "Units",
+          "x": 32,
+          "y": 176,
+          "w": 560,
+          "h": 240,
+          "configuration_review": {
+            "status": "supplied",
+            "settled": [
+              "Column chart requested"
+            ],
+            "considered": [
+              "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
+            ],
+            "evidence": "Fictional instruction specifies a chart family, leaving the comparison mechanism unresolved.",
+            "pending": [],
+            "comparison_decision": {
+              "treatment": "Side-by-side columns",
+              "basis": "user_selected",
+              "scope": "This fictional comparison visual only",
+              "evidence": "Fictional instruction: use side-by-side columns for this comparison."
+            }
+          },
+          "data": [
+            {
+              "label": "Group A",
+              "observed": 42,
+              "reference": 40
+            },
+            {
+              "label": "Group B",
+              "observed": 31,
+              "reference": 36
+            },
+            {
+              "label": "Group C",
+              "observed": 27,
+              "reference": 25
+            }
+          ],
+          "series": [
+            {
+              "name": "Observed",
+              "field": "observed",
+              "type": "column",
+              "axis": "primary"
+            },
+            {
+              "name": "Reference",
+              "field": "reference",
+              "type": "column",
+              "axis": "primary"
+            }
+          ],
+          "axes": {
+            "primary": {
+              "title": "Quantity (units)"
+            }
+          },
+          "analysis": {
+            "relationships": [
+              "comparison"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

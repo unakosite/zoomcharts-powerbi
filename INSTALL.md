@@ -11,7 +11,7 @@ Use $skill-installer to install the skill named zoomcharts-powerbi from
 https://github.com/OWNER/REPOSITORY.
 SKILL.md is at the repository root. Preserve the name zoomcharts-powerbi.
 Install only SKILL.md, agents, assets, references and scripts.
-Exclude maintenance, repository documentation, BASELINE.json, .git and caches.
+Exclude user guides, .git and generated caches from the installed skill directory.
 Do not overwrite an existing installation or install other dependencies
 without explaining the required changes.
 ```
@@ -20,11 +20,11 @@ For a reproducible installation, supply a specific reviewed Git ref when asking 
 
 The built-in installer chooses its configured user skill directory; its default may be `~/.codex/skills`. Do not also make a second manual installation with the same skill name. Review the reported installation path.
 
-Use only the five installable items above; do not install the repository root wholesale. A public skill ZIP excludes development history and includes user guides alongside the skill files. The installer installs the ZoomCharts skill, not the Microsoft toolchain. Verify prerequisites separately.
+Use only the five installable items above; do not install the repository root wholesale. A downloaded copy also includes public user guides; Git history and generated caches are not skill content. The installer installs the ZoomCharts skill, not the Microsoft toolchain. Verify prerequisites separately.
 
 ## Option 2: Install a downloaded copy manually
 
-Download the repository using GitHub's **Code > Download ZIP**, or use a maintainer-provided skill ZIP. Extract it locally. Find the directory containing `SKILL.md` and the four supporting directories; a GitHub download commonly adds a branch name to the outer directory.
+Download the repository using GitHub's **Code > Download ZIP**, or use a public skill ZIP. Extract it locally. Find the directory containing `SKILL.md` and the four supporting directories; a GitHub download commonly adds a branch name to the outer directory.
 
 Choose one scope:
 
@@ -59,7 +59,7 @@ foreach ($part in $skillParts) {
 Write-Output "Installed skill files to $skillTarget"
 ```
 
-For project scope, copy those same five items to the project destination instead. Keep maintainer files, `.git`, caches and generated outputs out of the installation. Use a reviewed download with generated caches excluded from the skill directories.
+For project scope, copy those same five items to the project destination instead. Keep user guides, `.git`, caches and generated outputs out of the installed skill directory. Use a reviewed download with generated caches excluded from the skill directories.
 
 ## Verify the installation
 

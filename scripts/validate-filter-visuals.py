@@ -224,7 +224,7 @@ def check_formatting(visual, cap, emit, where, effective_theme=None, theme_resol
                     if expression != original_expression and (group, prop) in donut_checks.OBSERVED_INSIDE_ENUMS:
                         emit('warning', f'{where}:{group}.{prop}',
                              'Observed Desktop Donut numeric enum normalized for validation only; source unchanged. '
-                             'See references/maintenance/desktop-normalization.md; exact runtime version not inferred.')
+                             'See references/shared/desktop-normalization.md; exact runtime version not inferred.')
                 typ = spec.get('type', {})
                 numeric_font = typ.get('formatting') == {'fontSize': True}
                 text_font = typ.get('formatting') in ({'fontFamily': True}, {'formatString': True})
