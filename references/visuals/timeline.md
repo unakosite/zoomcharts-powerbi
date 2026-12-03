@@ -83,3 +83,9 @@ Apply the shared typography and mark-proportion rules at the intended page scale
 ## Single-series treatment consistency
 
 Apply the shared single-series area default when no explicit alternative treatment was chosen. Reconcile `seriesDefault.type`, bound `typeN`/inheritance switches and direct `seriesN.type`; a direct line/area setting can lose to a conflicting normalized default. Resolve through the conditional preset helper, then review the intended opening unit, six-month or other source-derived marks, boundary color and derived area fill after save/reopen. Derive temporal coverage and opening zoom from the current source and brief rather than hard-coding months or zoom settings.
+
+## Fixed reporting periods and exposed controls
+
+When the brief fixes one reporting period, apply that scope consistently across pages and omit a period slicer that only expands beyond it. Keep prior-period source rows and date relationships needed for comparison measures; a fixed presentation period is not permission to remove comparison history. Preserve useful within-period range/unit navigation and explicit requests for multi-period exploration. State a genuine scope conflict before adding a broader control.
+
+For every exposed period choice, verify nonempty eligible results where data exists, date alignment, chronological monthly totals, prior-period values and targets. Compare with an independent model query in the same filter context. Test boundaries and Reset, then the saved/reopened opening scope where authorized. An empty timeline is a symptom: distinguish an intentional no-data state from date binding, measure, relationship or conflicting filter faults before choosing a remedy. Do not mask a fault by removing a required choice. If runtime access is unavailable, identify the exact unverified selections rather than claiming the control works.

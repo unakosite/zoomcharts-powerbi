@@ -70,6 +70,11 @@ def check_slice_labels(visual, location, emit):
                 if setting(scoped, 'legend', 'show') is True:
                     emit('error', location, 'Donut saved legend selector duplicates category names already on slices; reconcile the selector override.')
     if legend is True:
+        height = setting(objects, 'legend', 'height')
+        if height is None or height == 0:
+            emit('warning', location, 'Donut category legend height is automatic/unresolved; inline alone can still produce multiple rows. Budget one readable row and verify overflow arrows and access to every member, or justify an intentional larger legend.')
+        if setting(objects, 'indicatorLegend', 'show') is True:
+            emit('warning', location, 'Donut shows category and change-indicator legends together. Prefer category names on slices with only the change legend; retain both only for a demonstrated identification/accessibility need or explicit choice, and verify whole-panel fit.')
         display = setting(objects, 'legend', 'displayMode')
         if display is not None and display != 'inline':
             emit('error', location, 'Donut legend must use inline displayMode; inspect the saved effective placement.')

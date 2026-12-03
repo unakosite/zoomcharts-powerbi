@@ -445,7 +445,7 @@
               "height": {
                 "expr": {
                   "Literal": {
-                    "Value": "0L"
+                    "Value": "20L"
                   }
                 }
               }

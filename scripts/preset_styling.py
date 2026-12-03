@@ -1,5 +1,6 @@
 """Resolve conditional styling without modifying a report or inventing bindings."""
 import copy
+import math
 import re
 
 def literal(value):
@@ -10,11 +11,14 @@ def literal(value):
     return {'expr':{'Literal':{'Value':raw}}}
 
 def setting(objects,group,prop):
-    raw=next((entry['properties'][prop].get('expr',{}).get('Literal',{}).get('Value')
-              for entry in objects.get(group,[]) if prop in entry.get('properties',{})),None)
+    properties={key:value for entry in objects.get(group,[]) if not entry.get('selector')
+                for key,value in entry.get('properties',{}).items()}
+    raw=properties.get(prop,{}).get('expr',{}).get('Literal',{}).get('Value')
     if raw in ('true','false'):return raw=='true'
     if isinstance(raw,str) and raw.startswith("'") and raw.endswith("'"):return raw[1:-1].replace("''", "'")
-    if isinstance(raw,str) and re.fullmatch(r'-?\d+L?',raw):return int(raw.rstrip('L'))
+    if isinstance(raw,str) and re.fullmatch(r'-?\d+(?:\.\d+)?[DL]?',raw):
+        number=raw.rstrip('DL')
+        return float(number) if '.' in number else int(number)
     return raw
 
 def put(objects,group,**properties):
@@ -37,6 +41,26 @@ def bindings(visual):
     body=visual.get('visual',visual)
     state=body.get('query',{}).get('queryState',{})
     return body,{role:len(entry.get('projections',[])) for role,entry in state.items()}
+
+def compact_legend_height(objects,incoming):
+    """Starting one-row budget, not proof of responsive host layout.
+
+    Preserve an intentional positive height. Otherwise scale the bundled
+    9pt-font/16px-marker baseline (20px band) to the effective common styling.
+    Member overrides, wrapping and navigation still require rendered review.
+    """
+    explicit=setting(incoming,'legend','height')
+    if type(explicit) in (int,float) and explicit>0:return math.ceil(explicit)
+    effective=copy.deepcopy(objects)
+    for group in ('advanced','legend'):
+        for entry in incoming.get(group,[]):
+            if not entry.get('selector'):merge_objects(effective,{group:[entry]})
+    font=setting(effective,'legend','fontSize')
+    marker=setting(effective,'legend','markerSize')
+    font=font if type(font) in (int,float) and font>0 else 9
+    marker=marker if type(marker) in (int,float) and marker>0 else 16
+    unit=setting(effective,'advanced','fontSizeUnit')
+    return math.ceil(max(marker,font*(1 if unit=='px' else 4/3))*1.25)
 
 def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None):
     if profile not in ('standard','stacked'):raise ValueError('Profile must be standard or stacked.')
@@ -77,7 +101,15 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
                     merge_objects(effective,{'labels':[entry]})
             named=(setting(effective,'labels','show') is True and
                    setting(effective,'labels','enableDataNameLabel') is True)
-            if named:
+            comparison_legend=(preset.get('name')=='donut-standard' and
+                setting(body.get('objects',{}),'indicatorLegend','show') is True)
+            if comparison_legend:
+                put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
+                    mode='name+value+perc',enableDataNameLabel=True,
+                    enableValueLabel=True,enablePercentLabel=True)
+                put(objects,'legend',show=False)
+                decision='Change-indicator legend retained separately; category names on slices by default'
+            elif named:
                 put(objects,'legend',show=False)
                 decision='Named slice labels; verify rendered coverage and independent encodings'
             elif counts.get('Category',0):
@@ -88,7 +120,8 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
                 put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
                     mode='value+perc',enableDataNameLabel=False,
                     enableValueLabel=True,enablePercentLabel=True)
-                put(objects,'legend',displayMode='inline',position='top',width=0,height=0)
+                put(objects,'legend',displayMode='inline',position='top',width=0,
+                    height=compact_legend_height(objects,body.get('objects',{})))
                 decision += '; category names in legend only; slice values and percentages retained'
             elif legend=='hide':
                 put(objects,'labels',show=True,ensureBackwardsCompatibility=False,

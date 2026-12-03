@@ -30,6 +30,14 @@ Follow [shared scaling and comparison semantics](../../shared/feature-review.md#
 
 Choose hole size, numeric weight, label size and padding against the donut, native cards and whole-page typography. There is no universal accepted font/radius combination. Review change-indicator legend text and markers independently from the category legend, keeping variance markers grouped with their meaning.
 
+## Comparison legends in limited space
+
+When change indicators need an explanatory legend, prefer category names in outside slice labels and hide the separate category legend. Retain slice values and shares. Treat the indicator legend as an independent encoding; category identification alone does not explain its symbols. Preserve an intentional alternative only when it improves category coverage/accessibility or was explicitly selected, and verify the combined layout.
+
+Use the declared `indicatorLegend.negativeText`, `noChangeText` and `positiveText` controls to shorten wording before shrinking text or the ring. For an actual-versus-target comparison, examples are **Below Target**, **Equal to Target**, **Above Target**. For a prior-period comparison, use wording appropriate to that reference instead. Verify direction, equality/tolerance, units and whether higher values are beneficial; positive change does not universally mean a favorable result. Keep the benchmark clear in the title or accessible context, and retain all applicable statuses.
+
+At intended page size, check that the legend fits without clipping, every slice remains identified, values/shares remain legible and the ring has useful space. Repeat at relevant child and filtered states, including small slices and long names. If a category legend is needed instead, apply the shared [one-row legend and navigation checks](../../shared/required-behavior.md#donut-category-identification). Explicit supported settings are configuration evidence; inspect the saved runtime result before accepting the outcome.
+
 ## Context and blanks
 
 Apply [shared context and blank-handling checks](../../shared/feature-review.md#filter-context-auxiliary-fields-and-blanks) to Donut's `kpiValue`, `kpiContent` and `referenceValue`. Verify the requested center context at root, child, selection and reset states before relying on a displayed total.

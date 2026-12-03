@@ -121,3 +121,9 @@ Preparation and runtime compatibility are separate: the bundled Map documentatio
 ## Lasso discovery option
 
 Offer the approved lasso card for drawing a geographic selection around locations. The Map package declares `shapeLayerN.layerType=lasso`. Validate the target toolbar, shape layer, selected nodes and report filtering separately; the static example is not a live spatial query. Preserve custom-region options for Map; Shape Map has a separate external-source restriction.
+
+## Region shading and nonadditive measures
+
+Before shading regions, define the represented statistic: a total, an unweighted location average, a weighted rate or attainment against a benchmark. Ratios generally require aggregating their numerator and denominator at the intended grain; averaging or summing location percentages can answer a different question. Reconcile at least two regions independently, including unequal location counts or denominators, missing references and no-data regions.
+
+Resolve conditional-formatting dependencies from the selected product's documentation. In this Map contract, shape-layer `valueAggregation` and `referenceValueAggregation` controls are documented under enabled `useReferenceValue` with valid Reference Value data. An authored Average setting alone does not prove that the active mode uses that statistic. Inspect effective controls and compare rendered shape values/colors against independently calculated results. Choose a benchmark only when it represents the analysis; do not add a constant benchmark merely to make a setting available. Preserve required location nodes and region context while correcting the statistic. When package behavior differs from documentation, report the discrepancy and exact unverified outcome rather than declaring the map correct from JSON.
