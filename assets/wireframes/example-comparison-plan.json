@@ -38,7 +38,11 @@
               "A separate axis for the rate with different units"
             ],
             "evidence": "Fixed fictional comparison example; not a real user approval.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "implemented",
+              "evidence": "The explicitly supplied illustrative ordered levels define the proposal breadcrumb; this is not runtime verification."
+            }
           },
           "series": [
             {
@@ -107,7 +111,7 @@
           "unit": "Amount",
           "x": 32,
           "y": 736,
-          "w": 880,
+          "w": 576.0,
           "h": 312,
           "treatment": "diverging",
           "sketch_requirements": [
@@ -122,7 +126,11 @@
               "Unsigned bars would lose the comparison direction"
             ],
             "evidence": "The supplied fictional differences contain both positive and negative values.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "data": [
             {
@@ -176,7 +184,12 @@
             ]
           ]
         }
-      ]
+      ],
+      "coverage_exception": {
+        "kind": "user_scope",
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
+      }
     }
   ]
 }

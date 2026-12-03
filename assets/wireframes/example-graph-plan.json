@@ -20,7 +20,11 @@
               "Symbols versus cards for the supplied entities"
             ],
             "evidence": "This fixed illustrative example demonstrates the declared scope and node treatment; it is not real user approval.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Graph Filter",
           "title": "Which sites share trades?",
@@ -97,7 +101,12 @@
             }
           ]
         }
-      ]
+      ],
+      "coverage_exception": {
+        "kind": "user_scope",
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
+      }
     }
   ]
 }

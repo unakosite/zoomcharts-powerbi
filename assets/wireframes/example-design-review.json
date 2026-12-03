@@ -27,7 +27,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional input supplies one measure and no comparable reference.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "data": [
             {
@@ -63,7 +67,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional input supplies one measure and no comparable reference.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "data": [
             {
@@ -111,7 +119,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional input supplies one measure and no comparable reference.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "data": [
             {
@@ -126,7 +138,9 @@
               "label": "Group C",
               "value": 27
             }
-          ]
+          ],
+          "category_identification": "slices",
+          "label_layout": "outside"
         }
       ]
     },
@@ -155,7 +169,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional input supplies one measure and no comparable reference.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "columns": [
             "Group",
@@ -207,7 +225,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional instruction specifies a chart family, leaving the comparison mechanism unresolved.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "data": [
             {
@@ -257,8 +279,9 @@
       "name": "Record-focused exception",
       "purpose": "detail",
       "coverage_exception": {
-        "kind": "records",
-        "evidence": "Fictional task explicitly requests record inspection, not analytical exploration."
+        "kind": "user_scope",
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
       },
       "review_example": "Expect a coverage-exception review warning, not a forced chart quota. Check record readability and viewport behavior in the actual render.",
       "panels": [
@@ -281,7 +304,11 @@
               "Choose a readable encoding for the supplied relationship; no extra comparison is implied."
             ],
             "evidence": "Fictional input supplies one measure and no comparable reference.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "columns": [
             "ID",
@@ -382,7 +409,8 @@
       "name": "Explicit choice with limited scope",
       "coverage_exception": {
         "kind": "user_scope",
-        "evidence": "Fictional task restricts this illustration to one comparison."
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
       },
       "review_example": "The scoped comparison record is present; do not reopen that choice. Verify the instruction in a real task. Coverage exception still needs human review.",
       "panels": [
@@ -411,6 +439,10 @@
               "basis": "user_selected",
               "scope": "This fictional comparison visual only",
               "evidence": "Fictional instruction: use side-by-side columns for this comparison."
+            },
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
             }
           },
           "data": [

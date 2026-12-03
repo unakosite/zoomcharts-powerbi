@@ -110,7 +110,7 @@ Apply the [shared acceptance and correction gate](../shared/authoring.md#design-
 
 ## Category options and image preparation
 
-When an unresolved Map configuration has a meaningful category split of locations, always offer category-colored nodes and category-image nodes among the relevant alternatives, alongside workload sizing, factual reach or density-justified clustering as appropriate. Do not omit images because the workbook lacks them. Preserve explicit user selections/skips and delegated design authority; do not reopen settled options. Missing category semantics cannot be invented from a convenient column.
+When an unresolved Map configuration has a meaningful category split of locations, always offer category-colored nodes and category-image nodes among the relevant alternatives, alongside workload sizing, factual reach or density-justified clustering as appropriate. Do not omit images because the workbook lacks them. Preserve explicit user selections/skips and explicitly scoped configuration delegation; do not reopen settled options. Missing category semantics cannot be invented from a convenient column.
 
 Explain what each treatment helps distinguish and show its defining appearance. Keep workload sizing and category identity independently understandable; include the generated Map legend from the same category mapping. Category treatments are not restricted to cluster pies.
 

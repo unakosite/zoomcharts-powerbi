@@ -1,5 +1,7 @@
 # Proposal inputs and selected-feature fidelity
 
+Apply the [enforced planning, composition and delivery contract](enforced-design-contract.md). Generic delegation means applying the skill fully; it does not waive configuration choices or checks. Start analytical pages with five complementary charts, default horizontal bars to at most 30% of page width, and carry applicable outcomes into saved-report review.
+
 Use the existing task-owned plan/brief, not a second approval document. Keep actual selections and their defining features from options through wireframe and build. The latest explicit user choice/correction is authoritative. Selection does not replace Microsoft's build approval.
 
 Before generation, use the [decision and sketch preflight contract](planning-checks.md) for per-panel `configuration_review`, defining `sketch_requirements`, explicit cartesian series/axes, hierarchy cues and visible fallback declarations. Do not invent drawing properties or assume a valid panel depicts all promised features. The renderer flags unsupported instructions and exposes insufficient label space; inspect and correct the resulting view before approval.
@@ -44,7 +46,7 @@ Table panels can use aligned columns and rows directly:
  "rows":[["Example A",120,4.1],["Example B",95,3.9]]}
 ```
 
-Include ordinary panel geometry/title/product/unit fields. Time sketches default to area unless `treatment: "line"` or `"columns"` expresses the approved alternative. Keep values and units representative and explicit. Bar panels wider than 40% of the page need a short `width_reason` based on content or simultaneous comparison.
+Include ordinary panel geometry/title/product/unit fields. Time sketches default to area unless `treatment: "line"` or `"columns"` expresses the approved alternative. Keep values and units representative and explicit. Bar panels wider than 30% of the page need a structured `width_exception` with need, narrower_inadequacy and outcome_check; a width_reason string does not clear the blocking check.
 
 The template's navigation **inside the canvas** switches pages by pointer or keyboard; there is no duplicate navigation above it. A single-page report has no page-switch controls. Top navigation precedes the title and filters; `navigation.placement: "side"` uses a separate rail. Reset includes its icon at the top-right on the top navigation row (or content header with a side rail), not the slicer row. The preview Reset is illustrative; its report action must be authored and tested as a bookmark. Set `reset:false` only for explicit omission/preservation scope.
 
@@ -71,13 +73,13 @@ For selected styling, record intended rounding independently of gradient and oth
 
 ## Precision and composition inputs
 
-The wireframe accepts optional `number_format` on a panel or data row: `decimals` (0–6), `scale` (positive divisor), `prefix` and `suffix`. Defaults remain compatible; set explicit precision for ratings, currency and rounded thousands. Scatter axes accept their own `number_format`; tables accept `column_formats` aligned with columns. Donuts accept `percentage_decimals` (default 1) and `label_layout: "outside"` for compact slices with connector labels; use the default list when long labels need it. Percentages derive from original values, never from rounded display strings; rounding can still affect totals, so retain exact values in report tooltips.
+The wireframe accepts optional `number_format` on a panel or data row: `decimals` (0–6), `scale` (positive divisor), `prefix` and `suffix`. Defaults remain compatible; set explicit precision for ratings, currency and rounded thousands. Scatter axes accept their own `number_format`; tables accept `column_formats` aligned with columns. Donuts accept `percentage_decimals` (default 1) and default to outside category/value/percentage connector labels. Recompose for long labels rather than switching silently to legend identification. Percentages derive from original values, never from rounded display strings; rounding can still affect totals, so retain exact values in report tooltips.
 
 Optional page `purpose`, `composition_reason` and panel `space_reason` document intent; they do not suppress coverage or sizing checks. `review-design.py` flags candidate sparse compositions across page labels, disproportionate tables/plots and dominant KPI/header allocations. A structured `coverage_exception` retains a review warning rather than automatically passing the page. See [shipped checks and worked examples](design-decisions.md#shipped-checks-and-worked-examples) for optional comparison-decision records, exception evidence and correction closure. These heuristics prompt review; their thresholds are not universal layout limits and cannot establish visual quality.
 
 ## Evidence-aware acceptance
 
-Apply [required behavior](required-behavior.md#acceptance-and-enforcement) independently of selected-feature and geometry checks. The optional `--acceptance` argument consumes concise task-owned checks with passed/failed/unverified status and evidence; it does not manufacture rendered proof. Failed rendered or interaction requirements remain errors even when PBIR checks pass. Mark user feedback that invalidates an earlier appearance pass as superseding that pass, and update the current report acceptance status before reuse.
+Apply [required behavior](required-behavior.md#acceptance-and-enforcement) independently of selected-feature and geometry checks. The `--acceptance` argument (required outcome records in delivery mode) consumes concise task-owned checks with passed/failed/unverified status and evidence; it does not manufacture rendered proof. Failed rendered or interaction requirements remain errors even when PBIR checks pass. Mark user feedback that invalidates an earlier appearance pass as superseding that pass, and update the current report acceptance status before reuse.
 
 ## Comparable series in grayscale sketches
 

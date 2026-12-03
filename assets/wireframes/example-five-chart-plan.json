@@ -1,0 +1,245 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "data_note": "Self-contained fictional composition example; questions and chart count are not a template for unrelated datasets. Measures have distinct meanings; response hours must not be added to request counts.",
+  "pages": [
+    {
+      "name": "Service performance",
+      "panels": [
+        {
+          "id": "total",
+          "kind": "kpi",
+          "title": "Requests",
+          "product": "Native card",
+          "unit": "Jan\u2013Jun \u00b7 fictional",
+          "x": 900,
+          "y": 48,
+          "w": 300,
+          "h": 160,
+          "data": [
+            {
+              "label": "Requests",
+              "value": 740
+            }
+          ],
+          "context": "Jan\u2013Jun \u00b7 fictional"
+        },
+        {
+          "id": "demand",
+          "kind": "time",
+          "title": "How is demand changing?",
+          "product": "Timeline Filter",
+          "unit": "Requests",
+          "x": 32,
+          "y": 220,
+          "w": 580,
+          "h": 320,
+          "data": [
+            {
+              "label": "Jan",
+              "value": 90
+            },
+            {
+              "label": "Feb",
+              "value": 110
+            },
+            {
+              "label": "Mar",
+              "value": 100
+            },
+            {
+              "label": "Apr",
+              "value": 130
+            },
+            {
+              "label": "May",
+              "value": 150
+            },
+            {
+              "label": "Jun",
+              "value": 160
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "This deliberately limited teaching dataset supplies one direct treatment per question; no comparable targets, child categories or alternate encodings are supplied."
+            ],
+            "evidence": "Fictional example with fixed additive measures and independent questions; not actual user approval.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            }
+          }
+        },
+        {
+          "id": "mix",
+          "kind": "donut",
+          "title": "Which services account for demand?",
+          "product": "Donut Filter",
+          "unit": "Requests",
+          "x": 636,
+          "y": 220,
+          "w": 580,
+          "h": 320,
+          "data": [
+            {
+              "label": "Access",
+              "value": 320
+            },
+            {
+              "label": "Device",
+              "value": 240
+            },
+            {
+              "label": "Application",
+              "value": 180
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "This deliberately limited teaching dataset supplies one direct treatment per question; no comparable targets, child categories or alternate encodings are supplied."
+            ],
+            "evidence": "Fictional example with fixed additive measures and independent questions; not actual user approval.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            }
+          },
+          "label_layout": "outside"
+        },
+        {
+          "id": "backlog",
+          "kind": "bar",
+          "title": "Where is unresolved work concentrated?",
+          "product": "Combo Bar Filter",
+          "unit": "Open requests",
+          "x": 1240,
+          "y": 220,
+          "w": 560,
+          "h": 320,
+          "data": [
+            {
+              "label": "Application",
+              "value": 21
+            },
+            {
+              "label": "Device",
+              "value": 13
+            },
+            {
+              "label": "Access",
+              "value": 8
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "This deliberately limited teaching dataset supplies one direct treatment per question; no comparable targets, child categories or alternate encodings are supplied."
+            ],
+            "evidence": "Fictional example with fixed additive measures and independent questions; not actual user approval.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            }
+          }
+        },
+        {
+          "id": "speed",
+          "kind": "bar",
+          "title": "Which channels need faster responses?",
+          "product": "Combo Bar Filter",
+          "unit": "Median response hours",
+          "x": 32,
+          "y": 564,
+          "w": 560,
+          "h": 350,
+          "data": [
+            {
+              "label": "Email",
+              "value": 7
+            },
+            {
+              "label": "Portal",
+              "value": 4
+            },
+            {
+              "label": "Phone",
+              "value": 1
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "This deliberately limited teaching dataset supplies one direct treatment per question; no comparable targets, child categories or alternate encodings are supplied."
+            ],
+            "evidence": "Fictional example with fixed additive measures and independent questions; not actual user approval.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            }
+          }
+        },
+        {
+          "id": "quality",
+          "kind": "time",
+          "title": "Is first-contact resolution improving?",
+          "product": "Timeline Filter",
+          "unit": "Percent",
+          "x": 636,
+          "y": 564,
+          "w": 1164,
+          "h": 350,
+          "data": [
+            {
+              "label": "Jan",
+              "value": 61
+            },
+            {
+              "label": "Feb",
+              "value": 65
+            },
+            {
+              "label": "Mar",
+              "value": 66
+            },
+            {
+              "label": "Apr",
+              "value": 68
+            },
+            {
+              "label": "May",
+              "value": 71
+            },
+            {
+              "label": "Jun",
+              "value": 74
+            }
+          ],
+          "configuration_review": {
+            "status": "no_choice",
+            "settled": [],
+            "considered": [
+              "This deliberately limited teaching dataset supplies one direct treatment per question; no comparable targets, child categories or alternate encodings are supplied."
+            ],
+            "evidence": "Fictional example with fixed additive measures and independent questions; not actual user approval.",
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "Only this grouping is supplied in the self-contained fictional example."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

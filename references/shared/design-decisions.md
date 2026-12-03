@@ -1,5 +1,7 @@
 # Design decisions and outcome review
 
+Apply the [enforced planning, composition and delivery contract](enforced-design-contract.md). Generic delegation means applying the skill fully; it does not waive configuration choices or checks. Start analytical pages with five complementary charts, default horizontal bars to at most 30% of page width, and carry applicable outcomes into saved-report review.
+
 Read before proposing a broad layout and when reviewing or correcting one. This
 contract applies to the distributed skill without private notes, prior chats or
 machine-specific resources. Product guides still determine supported mechanisms;
@@ -29,7 +31,7 @@ useful information, or turn a sparse chart into oversized marks to fill its box.
 
 ## Coverage follows the analytical task
 
-Use the 3–5 complementary-chart guideline for pages intended for analysis and
+Use the five-complementary-chart starting requirement for pages intended for analysis and
 exploration, including pages named detail, regional, product or similar. Count
 charts separately from tables, KPIs and controls; several series, drill levels
 or parameter states of one chart still count as one chart. Each chart needs a
@@ -61,8 +63,8 @@ visual and aspect. Cite the relevant words or conversation reference in the
 existing configuration review rather than expanding their meaning.
 
 Offer illustrated alternatives for meaningful unresolved choices under the
-existing one-decision workflow. When configuration is delegated, choose and
-record the rationale without adding permission questions. When no meaningful
+existing one-decision workflow. Only explicit configuration-specific delegation permits choosing that scoped
+treatment without another options turn; generic design delegation does not. When no meaningful
 alternative exists, explain the data/capability reason internally. Detailed
 requirements alone are not evidence of no choice. A helper can check that a
 record exists; it cannot establish that its source or reasoning is true.
@@ -104,8 +106,8 @@ intentional: the file teaches how to interpret findings, not how to obtain a
 warning-free score. No private workbook or platform-specific path is needed.
 
 The helper flags candidate layout/coverage problems using deliberately broad
-heuristics. Its numeric thresholds are diagnostic triggers, not universal panel
-limits. It also detects candidate paired-series comparisons and missing decision
+heuristics. Area heuristics are diagnostic triggers. The 30% horizontal-bar default and
+scoped exception requirements are enforced allocation rules. It also detects candidate paired-series comparisons and missing decision
 records. The agent must inspect semantic opportunities that cannot be inferred
 from the plan and must visually assess exceptions and corrections.
 
@@ -119,7 +121,9 @@ Optional metadata on the existing plan supports that review:
   The evidence identifies the actual instruction or inspected capability/data
   reason. This records a candidate comparison's resolution; it does not draw it.
 - Page `coverage_exception`: `kind` (`records`, `complexity`, `source_limits`
-  or `user_scope`) and `evidence`. The checker retains an exception-review
+  or `user_scope`, plus `content_readability` for four charts) and `evidence`,
+  `outcome_check`; three-chart complexity also needs `central_panel_id` and
+  `space_requirement`. See the enforced contract for applicability. The checker retains an exception-review
   warning; a label or reason string alone cannot disable the coverage check.
 
 For machine-readable correction notes, the existing `--acceptance` input accepts

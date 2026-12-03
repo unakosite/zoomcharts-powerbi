@@ -25,7 +25,11 @@
               "Multiple series require an explicit comparable second measure"
             ],
             "evidence": "This illustrative fixture supplies one additive time series.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Timeline Filter",
           "unit": "requests · Jan–Jun, illustrative",
@@ -74,7 +78,11 @@
               "Inline legend is an alternative when names need more space"
             ],
             "evidence": "The fixed illustrative fixture uses slice-led identification and a small set of categories.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Donut Filter",
           "unit": "share of requests",
@@ -91,12 +99,14 @@
               "label": "Repair",
               "value": 15
             }
-          ]
+          ],
+          "category_identification": "slices",
+          "label_layout": "outside"
         },
         {
           "x": 32,
           "y": 662,
-          "w": 736,
+          "w": 576.0,
           "h": 386,
           "title": "Country → shop ranking",
           "short_title": "Ranking",
@@ -112,7 +122,11 @@
               "A target comparison would require a supplied benchmark"
             ],
             "evidence": "This illustrative fixture supplies one contribution measure per category.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Combo Bar Filter",
           "unit": "requests · drill country → shop",
@@ -171,9 +185,15 @@
               95,
               3.9
             ]
-          ]
+          ],
+          "id": "example-plan-3"
         }
-      ]
+      ],
+      "coverage_exception": {
+        "kind": "user_scope",
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
+      }
     },
     {
       "name": "Locations & capacity",
@@ -197,7 +217,11 @@
               "Category identity when supplied"
             ],
             "evidence": "The fixed illustrative fixture depicts sourced locations and its explicitly configured geographic treatment.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Map Filter",
           "unit": "km · requires validated shop coordinates",
@@ -225,7 +249,11 @@
               "Thresholds need an authorized business boundary"
             ],
             "evidence": "The illustrative fixture supplies coordinates without a business threshold.",
-            "pending": []
+            "pending": [],
+            "hierarchy_review": {
+              "status": "single_level",
+              "evidence": "This fixed illustrative example supplies only the displayed grouping; no additional categorical child level is supplied. Graph links/geo zoom are not a categorical drill hierarchy."
+            }
           },
           "product": "Scatter Filter",
           "unit": "X: requests/employee · Y: rating /5",
@@ -280,9 +308,15 @@
               "label": "Shop C",
               "value": 35
             }
-          ]
+          ],
+          "id": "example-plan-2"
         }
-      ]
+      ],
+      "coverage_exception": {
+        "kind": "user_scope",
+        "evidence": "This self-contained worked example is explicitly limited to demonstrating the named mechanisms, not a complete ordinary analytical page.",
+        "outcome_check": "Confirm the limited demonstration stays readable; do not copy this chart count into an unrestricted report."
+      }
     }
   ],
   "selected_configurations": [

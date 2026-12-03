@@ -3,6 +3,7 @@
 These checks do not establish conversation evidence, visual quality or delivery.
 """
 import math
+from design_requirements import plan_requirements
 
 
 def text(value):
@@ -37,7 +38,9 @@ def check_plan(plan):
         if not isinstance(override, dict) or override.get('mode') not in ('skip', 'delegated') or not text(override.get('evidence')):
             emit('INVALID_PLANNING_OVERRIDE', 'plan', 'planning_override needs skip/delegated mode and explicit user evidence.')
         else:
-            skip = override['mode'] == 'skip'
+            skip = override['mode'] == 'skip' and override.get('scope') == 'configuration_options'
+            if override['mode'] == 'skip' and not skip:
+                emit('UNSCOPED_PLANNING_SKIP', 'plan', 'An explicit skip must name scope configuration_options; generic design delegation does not skip options.')
 
     for page in plan.get('pages', []):
         for panel in page.get('panels', []):
@@ -48,6 +51,10 @@ def check_plan(plan):
                     emit('MISSING_CONFIGURATION_REVIEW', where, 'Record supplied selections, considered alternatives and the decision status before layout.')
                 else:
                     status = review.get('status')
+                    if status == 'delegated' and not (text(review.get('delegation_scope')) and text(review.get('delegation_instruction')) and texts(review.get('settled'))):
+                        emit('UNSCOPED_CONFIGURATION_DELEGATION', where, 'Generic design authority cannot settle configuration choices. Record the actual configuration-specific delegation scope/instruction and selected treatment, or resolve meaningful illustrated choices first.')
+                    if status == 'skipped' and review.get('skip_scope') != 'configuration_options':
+                        emit('UNSCOPED_CONFIGURATION_SKIP', where, 'Record the explicitly skipped configuration_options scope and actual instruction in evidence.')
                     if status not in ('supplied', 'selected', 'no_choice', 'delegated', 'skipped', 'unresolved'):
                         emit('INVALID_CONFIGURATION_REVIEW', where, 'Use supplied, selected, no_choice, delegated, skipped or unresolved status.')
                     if not texts(review.get('settled', []), allow_empty=True):
@@ -65,6 +72,8 @@ def check_plan(plan):
                         emit('UNRESOLVED_CONFIGURATION', where, 'Resolve the illustrated choice before layout, or record actual explicit delegation/skip evidence.')
 
             kind = panel.get('kind')
+            if 'runtime_visual_ids' in panel and not texts(panel['runtime_visual_ids']):
+                emit('INVALID_RUNTIME_MAPPING', where, 'runtime_visual_ids must be a nonempty list of saved visual names for the complete composition.')
             treatment = panel.get('treatment')
             treatments = {'bar': {'bars', 'overlap', 'diverging'}, 'time': {'area', 'line', 'columns', 'overlap'}}
             if treatment is not None and treatment not in treatments.get(kind, set()):
@@ -78,7 +87,8 @@ def check_plan(plan):
                 'legend', 'illustrative', 'configuration', 'preview_data', 'category_identification',
                 'node_type', 'nodes', 'links', 'show_point_labels', 'features', 'analysis',
                 'parameter_group', 'simultaneous_comparison_reason', 'width_reason', 'space_reason',
-                'configuration_review', 'series', 'axes', 'hierarchy', 'sketch_requirements', 'fallback'
+                'configuration_review', 'series', 'axes', 'hierarchy', 'sketch_requirements', 'fallback',
+                'width_exception', 'runtime_visual_ids'
             }
             unknown = sorted(set(panel) - supported)
             if unknown:
@@ -156,4 +166,5 @@ def check_plan(plan):
             for requirement in requirements:
                 if not represented.get(requirement, False) and requirement not in omitted:
                     emit('UNREPRESENTED_SKETCH_REQUIREMENT', where, f'{requirement!r} is not drawn. Configure its supported mechanism or name it in a visible fallback.')
+    findings.extend(plan_requirements(plan))
     return findings

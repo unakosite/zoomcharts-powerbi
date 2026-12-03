@@ -1,5 +1,7 @@
 # Decision and sketch preflight
 
+Apply the [enforced planning, composition and delivery contract](enforced-design-contract.md). Generic delegation means applying the skill fully; it does not waive configuration choices or checks. Start analytical pages with five complementary charts, default horizontal bars to at most 30% of page width, and carry applicable outcomes into saved-report review.
+
 Use the existing task-owned plan, not a second user questionnaire. Before generating a wireframe, run:
 
 ```text
@@ -37,7 +39,11 @@ This example deliberately fails preflight because a meaningful choice remains. P
 
 Statuses are `supplied`, `selected`, `no_choice`, `delegated`, `skipped` and `unresolved`. Every review needs specific `evidence`. Except for an explicit skip, include relevant alternatives in `considered`, explaining their benefit or why they add no useful distinction. `no_choice` needs an inspected data/capability reason; a detailed prompt alone is insufficient. Supplied/selected statuses also need nonempty `settled` selections. Any pending decision or `unresolved` status blocks layout.
 
-Honor explicit user instructions without reopening decisions. A panel-level `skipped` status records a scoped planning skip. For a report-wide instruction, `planning_override:{"mode":"skip","evidence":"actual explicit user instruction or conversation reference"}` bypasses decision reviews, but never sketch/data checks. `mode:"delegated"` records design authority while retaining per-visual internal reviews; make and document useful decisions without asking unnecessary questions. Neither override waives Microsoft's separate build-approval boundary. Sample plans contain illustrative reviews, not evidence of approval for a real task.
+Honor explicit instructions within their actual scope. Generic “use your judgment” or “feel free to decide” means apply the skill fully, including meaningful illustrated options; it is not configuration delegation. Report-wide `planning_override.mode:"delegated"` is metadata and cannot resolve individual reviews. Panel `status:"delegated"` requires `delegation_scope`, `delegation_instruction` (actual configuration-specific user instruction), nonempty `settled`, and evidence. Never fabricate these fields.
+
+An explicit report-wide skip requires `planning_override:{"mode":"skip","scope":"configuration_options","evidence":"actual explicit instruction"}`. A panel skip requires `skip_scope:"configuration_options"` and evidence. These waive only the expressly skipped options stage, not data, composition, hierarchy evaluation, sketch checks or Microsoft's build approval. Pending choices still need resolution under the remaining scope. Neither a detailed prompt nor approval of an agent-created wireframe is an implicit waiver.
+
+Per-panel hierarchy evaluation, actual/target comparison records, coverage and width exceptions, saved visual mappings and delivery outcomes follow the [enforced contract](enforced-design-contract.md). The renderer preflight and design helper both block missing applicable proposal records. Run `review-design.py --delivery --plan ... --report ... --acceptance ...` before handoff; inspect its `required_outcomes` and retain unverified limitations. Sample plans have illustrative selections, never real approval evidence.
 
 ## Represent the selected design
 

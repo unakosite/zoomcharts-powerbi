@@ -4,7 +4,7 @@ Read for relationship-report planning/builds and the related correction checks. 
 
 ## Explain, illustrate, then compose
 
-Explain the report's questions, measures, content and overview-to-detail journey before offering configuration cards. The reader should understand what selecting a site/group will reveal. A chart inventory, terse title or table of options is insufficient. Show illustrated alternatives before the wireframe; preserve the existing selection and Microsoft build-approval boundaries and honor explicit skips/delegation.
+Explain the report's questions, measures, content and overview-to-detail journey before offering configuration cards. The reader should understand what selecting a site/group will reveal. A chart inventory, terse title or table of options is insufficient. Show illustrated alternatives before the wireframe; preserve the existing selection and Microsoft build-approval boundaries and honor explicit configuration-stage skips or configuration-specific delegation.
 
 For a general Graph, offer full-network versus focus-node openings when scope is unresolved. Independently offer group colors, shapes and node images when meaningful groups and an unresolved styling choice exist. Start with different colors and a common shape. Explain image preparation and use illustrative placeholders honestly; do not infer runtime image support from the sketch. Organizational Card-node defaults remain specific to organizational charts. `render-feature-cards.py` accepts `graph_scope_settled` and `category_options_settled` to avoid replaying settled choices. An explicit feature shortlist still receives unresolved relevant alternatives; do not use a limit to hide image options.
 

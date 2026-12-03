@@ -62,7 +62,9 @@ def compact_legend_height(objects,incoming):
     unit=setting(effective,'advanced','fontSizeUnit')
     return math.ceil(max(marker,font*(1 if unit=='px' else 4/3))*1.25)
 
-def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None):
+def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='auto',series_treatment='auto',series_color=None,legend_reason=None):
+    if preset.get('name') in ('donut-standard','pie-standard') and legend == 'show' and not (isinstance(legend_reason, str) and legend_reason.strip()):
+        raise ValueError('A category legend needs --legend-reason: an explicit user request or demonstrated accessibility/readability/member-access need. Default to outside category names, values and percentages.')
     if profile not in ('standard','stacked'):raise ValueError('Profile must be standard or stacked.')
     if legend not in ('auto','show','hide'):raise ValueError('Legend must be auto, show or hide.')
     body,counts=bindings(visual)
@@ -94,27 +96,11 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
         # Named slices and their identifying legend are alternative treatments.
         # Explicit visibility chooses the treatment, not permission to duplicate names.
         if legend=='auto' and preset.get('name') in ('donut-standard','pie-standard'):
-            effective_labels=copy.deepcopy(objects.get('labels',[]))
-            effective={'labels':effective_labels}
-            for entry in body.get('objects',{}).get('labels',[]):
-                if not entry.get('selector'):
-                    merge_objects(effective,{'labels':[entry]})
-            named=(setting(effective,'labels','show') is True and
-                   setting(effective,'labels','enableDataNameLabel') is True)
-            comparison_legend=(preset.get('name')=='donut-standard' and
-                setting(body.get('objects',{}),'indicatorLegend','show') is True)
-            if comparison_legend:
-                put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
-                    mode='name+value+perc',enableDataNameLabel=True,
-                    enableValueLabel=True,enablePercentLabel=True)
-                put(objects,'legend',show=False)
-                decision='Change-indicator legend retained separately; category names on slices by default'
-            elif named:
-                put(objects,'legend',show=False)
-                decision='Named slice labels; verify rendered coverage and independent encodings'
-            elif counts.get('Category',0):
-                merge_objects(objects,preset['conditionalProfiles']['legend']['objects'])
-                decision='Category names disabled; native legend identifies slices'
+            put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
+                mode='name+value+perc',enableDataNameLabel=True,
+                enableValueLabel=True,enablePercentLabel=True)
+            put(objects,'legend',show=False)
+            decision='Outside category names, values and percentages; no category legend by default'
         if preset.get('name') in ('donut-standard','pie-standard'):
             if setting(objects,'legend','show') is True:
                 put(objects,'labels',show=True,ensureBackwardsCompatibility=False,
@@ -237,6 +223,6 @@ def resolve_preset(preset,visual,profile='standard',legend='auto',label_series='
             put(objects,'legend',position='bottom')
     result['resolution']={'labelSeriesPolicy':label_series,'labelledSeries':labelled,'profile':profile,'legend':setting(objects,'legend','show'),
         'seriesTreatment':treatment,'seriesColor':series_color,
-        'legendReason':decision,'boundComparableSeries':series,'categoricalSplit':categorical,
+        'legendReason':decision,'legendException':legend_reason,'boundComparableSeries':series,'categoricalSplit':categorical,
         'limits':'Resolved configuration only; validate schema/model and review the rendered report. Existing overrides and generated series still need reconciliation.'}
     return result

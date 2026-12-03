@@ -6,6 +6,8 @@ import math
 from pathlib import Path
 from donut_checks import check_slice_labels
 from planning_checks import check_plan
+from design_requirements import required_outcomes, scoped_exception
+from donut_checks import setting
 
 
 def read(path):
@@ -143,12 +145,12 @@ def composition_review(page, width, height, emit):
     charts = [p for p in panels if p.get('kind') not in ('kpi', 'table')]
     exception = page.get('coverage_exception')
     valid_exception = (isinstance(exception, dict) and
-                       exception.get('kind') in ('records', 'complexity', 'source_limits', 'user_scope') and
+                       exception.get('kind') in ('records', 'complexity', 'source_limits', 'user_scope', 'content_readability') and
                        isinstance(exception.get('evidence'), str) and bool(exception['evidence'].strip()))
     if exception is not None and not valid_exception:
         emit('error', 'INVALID_COVERAGE_EXCEPTION',
              f"{page['name']}: coverage_exception needs a supported kind and specific task/data/user evidence.")
-    if len(charts) < 3:
+    if len(charts) < 5:
         emit('warning', 'COVERAGE_EXCEPTION_REVIEW' if valid_exception else 'SPARSE_ANALYTICAL_PAGE',
              f"{page['name']}: {len(charts)} charts, excluding tables/KPIs/controls and alternate states. "
              + (f"Inspect the declared {exception['kind']} exception against the task and rendered result; it is not an automatic pass."
@@ -180,12 +182,23 @@ def composition_review(page, width, height, emit):
              f"{page['name']}: inspect unused header space and control grouping before content.")
 
 
-def review(plan=None, report=None, acceptance=None, control_gap=None, model_metadata=None):
+def review(plan=None, report=None, acceptance=None, control_gap=None, model_metadata=None, delivery=False):
     if control_gap is not None and (isinstance(control_gap, bool) or not isinstance(control_gap, (int, float)) or not math.isfinite(control_gap) or control_gap < 0):
         raise ValueError('control_gap must be a finite nonnegative number in report canvas units')
     findings=[]
     def emit(level,code,message):findings.append(dict(level=level,code=code,message=message))
     build_input_checks(model_metadata, report, emit)
+    outcomes = required_outcomes(plan)
+    if delivery:
+        if not plan or not report:
+            emit('error', 'DELIVERY_INPUTS', 'Delivery review requires the approved plan and saved PBIR report.')
+        checks = {c.get('id'): c for c in (acceptance or {}).get('checks', []) if isinstance(c, dict)}
+        for requirement in outcomes:
+            check = checks.get(requirement['id'])
+            if not check:
+                emit('error', 'MISSING_OUTCOME_REVIEW', f"{requirement['id']}: {requirement['outcome']}")
+            elif check.get('status') == 'unverified' and not check.get('note'):
+                emit('error', 'UNSCOPED_UNVERIFIED', f"{requirement['id']}: explain the limitation and affected scope; do not claim compliance.")
     if acceptance is not None:
         if not isinstance(acceptance, dict) or not isinstance(acceptance.get('checks'), list):
             raise ValueError('Acceptance evidence needs a checks list')
@@ -230,8 +243,6 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
             for p in page['panels']:
                 if p.get('id') in panels:emit('error','DUPLICATE_PANEL_ID',str(p['id']))
                 if p.get('id'):panels[p['id']]=p
-                if p['kind']=='bar' and p['w']/plan['width']>.4 and not p.get('width_reason'):
-                    emit('warning','WIDE_BAR',f"{p['title']}: exceeds 40% of page width; narrow it or record a content-based reason.")
         for choice in plan.get('selected_configurations',[]):
             for panel_id in choice['panel_ids']:
                 p=panels.get(panel_id)
@@ -249,6 +260,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
             page=read(page_path);rows=[]
             for path in (page_path.parent/'visuals').glob('*/visual.json'):
                 v=read(path);visuals[v['name']]=v;rows.append(v)
+                mapped = [p for p in panels.values() if v['name'] in p.get('runtime_visual_ids', [])]
                 body = v.get('visual', {})
                 if body.get('visualType') == 'tableEx':
                     projections = body.get('query', {}).get('queryState', {}).get('Values', {}).get('projections', [])
@@ -258,8 +270,11 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                              f"{path}: inactive fields {inactive}; reconcile intended detail after matrix conversion. No automatic mutation.")
                 if v.get('visual',{}).get('visualType','').removesuffix('_OrgStore')=='ZoomChartsPieChartPaidE77E4ED357DC402ABA005987437CF500':
                     check_slice_labels(v['visual'],v['name'],lambda level,where,message:emit(level,'DONUT_LABEL_CONTRACT',f'{where}: {message}'))
-                if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.4:
-                    emit('warning','WIDE_REPORT_BAR',f"{v['name']}: exceeds 40% of {page.get('displayName',page['name'])}; review the brief's exception reason.")
+                    if setting(body.get('objects', {}), 'legend', 'show') is True and not any((p.get('configuration_review') or {}).get('legend_exception') for p in mapped):
+                        emit('error','DONUT_LEGEND_EXCEPTION',f"{v['name']}: category legend needs the mapped plan's explicit or demonstrated exception; use outside category names by default.")
+                if v.get('visual',{}).get('visualType','').startswith('ZoomChartsDrillDownComboBar') and v['position']['width']/page['width']>.3:
+                    if not any(scoped_exception(p.get('width_exception')) for p in mapped):
+                        emit('error','WIDE_REPORT_BAR',f"{v['name']}: exceeds 30% of {page.get('displayName',page['name'])}; map runtime_visual_ids to an approved scoped width_exception or narrow it.")
             control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
             legend_coordination(rows, emit)
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']
@@ -304,18 +319,50 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                     values=[e.get('properties',{}).get(setting['property'],{}).get('expr',{}).get('Literal',{}).get('Value') for e in entries if not e.get('selector')]
                     if setting['literal'] not in values:
                         emit('error','SELECTED_SETTING_MISMATCH',f"{choice['choice']}: {setting['object']}.{setting['property']}")
-    return dict(errors=sum(f['level']=='error' for f in findings),warnings=sum(f['level']=='warning' for f in findings),findings=findings,
+    if delivery:
+        for p in panels.values():
+            ids = p.get('runtime_visual_ids', [])
+            if not ids or any(i not in visuals for i in ids):
+                emit('error', 'DELIVERY_VISUAL_MAPPING', f"{p.get('id')}: map the complete saved composition, including KPI context/background visuals, with real runtime_visual_ids.")
+            config = p.get('configuration_review') or {}
+            needs_drill = (config.get('hierarchy_review') or {}).get('status') == 'implemented'
+            needs_target = 'actual_target' in (p.get('analysis') or {}).get('relationships', [])
+            runtime = config.get('runtime_checks', [])
+            if (needs_drill or needs_target) and not runtime:
+                emit('error', 'MISSING_IMPLEMENTATION_CHECKS', f"{p.get('id')}: supply configuration_review.runtime_checks with exact-product role_counts and settings for the intended hierarchy/target mechanism.")
+            for check in runtime:
+                vid = check.get('visual_id')
+                body = visuals.get(vid, {}).get('visual', {})
+                counts = check.get('role_counts', {})
+                settings = check.get('settings', [])
+                if vid not in ids or not body or not counts or (needs_target and not settings):
+                    emit('error', 'INVALID_IMPLEMENTATION_CHECK', f"{p.get('id')}: checks need mapped real visual IDs, nonempty role_counts and target mechanism settings.")
+                    continue
+                for role, minimum in counts.items():
+                    if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+                        emit('error', 'INVALID_ROLE_COUNT', f'{vid}: role_counts must use positive integer minimums.')
+                    elif len(body.get('query', {}).get('queryState', {}).get(role, {}).get('projections', [])) < minimum:
+                        emit('error', 'IMPLEMENTATION_ROLE_COUNT', f'{vid}: {role} needs at least {minimum} saved projections.')
+                if needs_drill and sum(n for n in counts.values() if isinstance(n, int)) < 2:
+                    emit('error', 'DRILL_BINDINGS_UNCHECKED', f'{vid}: check the ordered hierarchy projections, not just one populated role.')
+                for setting_check in settings:
+                    values = [e.get('properties', {}).get(setting_check['property'], {}).get('expr', {}).get('Literal', {}).get('Value')
+                              for e in body.get('objects', {}).get(setting_check['object'], []) if not e.get('selector')]
+                    if setting_check['literal'] not in values:
+                        emit('error', 'IMPLEMENTATION_SETTING', f"{vid}: saved {setting_check['object']}.{setting_check['property']} differs from selected mechanism.")
+    return dict(errors=sum(f['level']=='error' for f in findings),warnings=sum(f['level']=='warning' for f in findings),findings=findings,required_outcomes=outcomes,
                 limits='Declared plan, optional model-name metadata and PBIR checks only. Model names are not M/DAX validation. Inspect saved renders and exercise only authorized interactions; model semantics, schema, visual versions and licenses have separate checks.')
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--plan',type=Path);p.add_argument('--report',type=Path);p.add_argument('--acceptance',type=Path)
     p.add_argument('--model-metadata',type=Path,help='Optional tables/columns/measures JSON for same-table name collisions; not M/DAX validation')
+    p.add_argument('--delivery', action='store_true', help='Require saved-report mappings and outcome reviews; unverified outcomes remain explicit limitations, never passes')
     p.add_argument('--control-gap',type=float,help='External header clearance review gap in canvas units; default heuristic is 1.2%% of page height, not an acceptance threshold');a=p.parse_args()
     if not a.plan and not a.report and not a.acceptance and not a.model_metadata:p.error('Provide --plan, --report, --acceptance and/or --model-metadata')
     try:
         result=review(read(a.plan) if a.plan else None,a.report,read(a.acceptance) if a.acceptance else None,a.control_gap,
-                      read(a.model_metadata) if a.model_metadata else None);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
+                      read(a.model_metadata) if a.model_metadata else None,a.delivery);print(json.dumps(result,ensure_ascii=True,indent=2));return 1 if result['errors'] else 0
     except (ValueError,OSError,KeyError,TypeError) as exc:p.error(str(exc))
 
 
