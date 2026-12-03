@@ -4,11 +4,11 @@ Read [PREREQUISITES.md](PREREQUISITES.md) first. These steps install guidance an
 
 ## Option 1: Ask Codex to install from GitHub
 
-Once the repository is available, replace `OWNER/REPOSITORY` with its real GitHub location and give Codex this prompt:
+Give Codex this prompt to install from the public GitHub repository:
 
 ```text
 Use $skill-installer to install the skill named zoomcharts-powerbi from
-https://github.com/OWNER/REPOSITORY.
+https://github.com/unakosite/zoomcharts-powerbi
 SKILL.md is at the repository root. Preserve the name zoomcharts-powerbi.
 Install only SKILL.md, agents, assets, references and scripts.
 Exclude user guides, .git and generated caches from the installed skill directory.
