@@ -25,6 +25,8 @@ A design reference supplies styling, not analytical content or functional select
 
 Use grayscale planning wireframes to settle layout, chart structure and exploration. Assign and refine report colors during creation, then verify every applicable color rule in the actual saved result; wireframe approval does not lock a palette. Keep extra explanations in info buttons or a consistent report footer, only when needed; do not repeat dates already visible in a slicer. Apply sizing, spacing and layout rules in the initial wireframe. Approval alone does not waive an agent-created deviation; deliberate user changes override the affected rules. See the [planning and annotation contract](references/shared/required-behavior.md#skill-compliant-wireframes-and-user-overrides). Review compact KPIs, Donut composition, Reset clearance and visible legend markers separately from technical validity.
 
+Use **1920 × 1080** for report pages unless the user specifically states another size or explicitly authorizes adjusting canvas sizes. A reference image, readability rationale, general design delegation or ordinary wireframe approval does not authorize a departure. Apply the public [canvas, reference-feature, palette and button-composition safeguards](references/shared/design-safeguards.md) during planning and saved-report review; review rendered outcomes separately from structural validity.
+
 ## Choose the task
 
 | Request | Read and do |

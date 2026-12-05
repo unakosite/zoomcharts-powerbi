@@ -4,6 +4,8 @@ An AI workflow for planning, building and reviewing interactive Power BI reports
 
 Use it to choose charts for a business question, plan exploration and drill paths, prepare supporting data, configure visuals in PBIR/PBIP projects and review the resulting report. New visuals default to Filter variants; Pin variants are used when explicitly requested.
 
+Report pages use **1920 × 1080** unless you specifically request another size or explicitly permit canvas-size adjustments. Reference-led work inventories defining design features and palette roles, then reviews their saved appearance and icon/text button composition separately. See the distributed [design safeguards](references/shared/design-safeguards.md) for the checks and their limits.
+
 ## Get started
 
 1. Check [prerequisites](PREREQUISITES.md). The Microsoft Power BI authoring skills and their tools are installed separately.

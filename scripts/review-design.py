@@ -9,6 +9,7 @@ from planning_checks import check_plan
 from design_requirements import required_outcomes, scoped_exception
 from donut_checks import setting as format_setting
 from presentation_checks import typography_requirement, check_series_treatment
+from design_safeguards import saved_checks
 
 
 def read(path):
@@ -255,6 +256,10 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                 if missing:emit('error','SELECTION_NOT_IN_WIREFRAME',f"{choice['choice']}: missing {sorted(missing)}")
     visuals={}
     if report:
+        # Include saved theme sources in evidence freshness without private tooling.
+        theme_paths = [Path(report)/'definition/report.json']
+        theme_paths += list((Path(report)/'StaticResources').rglob('*.json'))
+        theme_state = {str(p.relative_to(report)): read(p) for p in theme_paths if p.is_file()}
         page_paths=list((Path(report)/'definition/pages').glob('*/page.json'))
         if not page_paths:raise ValueError('Report needs definition/pages/*/page.json; no review performed')
         for page_path in page_paths:
@@ -278,6 +283,7 @@ def review(plan=None, report=None, acceptance=None, control_gap=None, model_meta
                         emit('error','WIDE_REPORT_BAR',f"{v['name']}: exceeds 30% of {page.get('displayName',page['name'])}; map runtime_visual_ids to an approved scoped width_exception or narrow it.")
                 check_series_treatment(body, v['name'], mapped, emit)
             typography_requirement(page, rows, acceptance, delivery, outcomes, emit)
+            saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, emit)
             control_clearance(rows, page, page['height'] * .012 if control_gap is None else control_gap, emit)
             legend_coordination(rows, emit)
             nav=[v for v in rows if v.get('visual',{}).get('visualType')=='pageNavigator']

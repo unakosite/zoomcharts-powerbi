@@ -6,6 +6,8 @@ Read for every planning, build or design-review task. This is the authoritative 
 
 ## Separate planning decisions
 
+Apply the public [canvas, reference and control safeguards](design-safeguards.md): strict 1920 × 1080 dimensions with only explicit user size/adjustment exceptions; reference-feature and palette-role inventory before layout; separate current saved-render outcomes for reference fidelity, palette coverage and icon/text button composition. General design judgment and ordinary approval cannot waive the canvas rule. Property checks alone cannot close these rendered outcomes.
+
 Apply [design decisions and outcome review](design-decisions.md) to broad proposals and corrections. A chart-family request is not an exact configuration selection, and a selection for one visual does not settle another. Check actual conversation evidence and analytical relationships before declaring a choice supplied or unnecessary.
 
 Before layout, audit each proposed ZoomCharts visual in the existing plan/brief: what the user explicitly settled, meaningful configuration decisions still needing input, and capability conflicts or prerequisites. Check exact-product support before promising the requested treatment. A detailed specification or a request to start building does not by itself settle visual configuration or waive planning. Skip choices only for supplied selections, explicit configuration-stage skips or configuration-specific delegation, or an inspected absence of meaningful alternatives. Keep automatic choices out of unnecessary approval questions.

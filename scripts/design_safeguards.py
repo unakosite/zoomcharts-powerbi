@@ -1,0 +1,120 @@
+"""Portable canvas and saved-design review gates; declarations are not pixels."""
+import copy
+import hashlib
+import json
+
+
+def text(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def canvas_checks(plan, width, height, where, emit, page=None):
+    authorization = (page or {}).get('canvas_authorization', (plan or {}).get('canvas_authorization'))
+    valid = isinstance(authorization, dict) and text(authorization.get('instruction'))
+    kind = authorization.get('kind') if isinstance(authorization, dict) else None
+    if authorization is not None and (not valid or kind not in ('user_specified_size', 'user_authorized_adjustment')):
+        emit('error', 'CANVAS_AUTHORIZATION', f'{where}: quote the actual user size instruction or explicit permission to adjust canvas sizes; design discretion is insufficient.')
+        return
+    if valid and kind == 'user_specified_size':
+        if (width, height) != (authorization.get('width'), authorization.get('height')):
+            emit('error', 'CANVAS_SIZE_MISMATCH', f'{where}: dimensions differ from the recorded user-specified width and height.')
+    elif (width, height) != (1920, 1080) and not (valid and kind == 'user_authorized_adjustment'):
+        emit('error', 'CANVAS_SIZE', f'{where}: use 1920 x 1080 unless the user specifically states another size or explicitly permits adjusting canvas sizes.')
+
+
+def plan_checks(plan):
+    findings = []
+    def emit(level, code, message):
+        findings.append(dict(level=level, code=code, message=message))
+    canvas_checks(plan, plan.get('width'), plan.get('height'), 'plan', emit)
+    # The shipped wireframe has one common canvas; page overrides cannot be ignored.
+    for page in plan.get('pages', []):
+        if any(k in page for k in ('width', 'height', 'canvas_authorization')):
+            emit('error', 'PAGE_CANVAS_OVERRIDE', 'Use the common plan canvas and authorization; split differently sized proposals rather than silently ignoring page overrides.')
+    style = plan.get('reference_style')
+    if plan.get('design_reference') and not style:
+        emit('error', 'MISSING_REFERENCE_STYLE', 'A supplied design_reference needs a reference_style feature inventory before layout.')
+    if style is not None:
+        features = style.get('features') if isinstance(style, dict) else None
+        if not isinstance(features, list) or not features:
+            emit('error', 'REFERENCE_STYLE', 'reference_style needs a nonempty features list.')
+        else:
+            seen = set()
+            for f in features:
+                if not isinstance(f, dict):
+                    emit('error', 'REFERENCE_FEATURE', 'Each reference feature must be an object.'); continue
+                fid = f.get('id')
+                if not text(fid) or fid in seen or not all(text(f.get(k)) for k in ('aspect', 'observed', 'implementation')) or f.get('treatment') not in ('preserve', 'adapt', 'omit'):
+                    emit('error', 'REFERENCE_FEATURE', 'Features need unique id, aspect, observed, implementation and preserve/adapt/omit treatment.')
+                seen.add(str(fid))
+                if f.get('treatment') in ('adapt', 'omit') and not text(f.get('reason')):
+                    emit('error', 'REFERENCE_DEPARTURE', f'{fid}: explain why adapting or omitting the observed feature benefits this report and respects user requirements.')
+            aspects = {f.get('aspect') for f in features if isinstance(f, dict)}
+            if not {'navigation', 'palette', 'surfaces', 'typography', 'spacing', 'controls'}.issubset(aspects):
+                emit('error', 'REFERENCE_COVERAGE', 'Inventory navigation, palette, surfaces, typography, spacing and controls; record absence rather than inventing reference features.')
+        palette = style.get('palette_roles') if isinstance(style, dict) else None
+        if not isinstance(palette, list) or not palette or any(not isinstance(p, dict) or not all(text(p.get(k)) for k in ('role', 'treatment', 'application')) for p in palette):
+            emit('error', 'PALETTE_ROLES', 'Record palette_roles with role, treatment and application; include structural, accent and semantic roles where applicable.')
+    return findings
+
+
+def fingerprint(page, rows, theme_state):
+    state = copy.deepcopy(rows)
+    for row in state:
+        row.get('visual', {}).get('objects', {}).pop('license', None)
+    payload = dict(page=page, visuals=sorted(state, key=lambda v: v['name']), theme=theme_state)
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def saved_checks(plan, page, rows, theme_state, acceptance, delivery, outcomes, emit):
+    name = page.get('displayName', page['name'])
+    canvas_checks(plan, page['width'], page['height'], name, emit)
+    digest = fingerprint(page, rows, {'saved': theme_state, 'reference_style': (plan or {}).get('reference_style'),
+                                      'button_compositions': (plan or {}).get('button_compositions', [])})
+    requirements = []
+    style = (plan or {}).get('reference_style')
+    if isinstance(style, dict):
+        requirements.append((f'{name}/reference-fidelity', ['navigation', 'palette', 'surfaces', 'typography', 'spacing', 'controls'],
+                             'Compare every reference feature and recorded departure against the saved whole page, including navigation orientation and icon use.'))
+        requirements.append((f'{name}/palette', ['role_coverage', 'contrast', 'consistent_meaning'],
+                             'Inspect visible structural, secondary, accent and semantic palette roles; justify absent roles. Theme entries alone do not prove coverage.'))
+    for row in rows:
+        body = row.get('visual', {})
+        if body.get('visualType') != 'actionButton':
+            continue
+        objects = body.get('objects', {})
+        has_text = any(text(e.get('properties', {}).get('text', {}).get('expr', {}).get('Literal', {}).get('Value', '').strip("'")) for e in objects.get('text', []))
+        # Include conditional/theme-inherited icon visibility conservatively. Explicitly hidden icons are excluded.
+        icons = objects.get('icon', [])
+        has_icon = any(e.get('properties', {}).get('show', {}).get('expr', {}).get('Literal', {}).get('Value') != 'false' for e in icons)
+        if has_text and has_icon:
+            requirements.append((f"{name}/{row['name']}/button-composition", ['icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'],
+                                 'Inspect the saved icon-plus-text button at intended scale: visible gap, balanced combined group, vertical alignment and no clipping. Review default and authorized hover/focus states.'))
+    # Declared compositions cover separately drawn icons/text or theme-only controls.
+    for composition in (plan or {}).get('button_compositions', []):
+        if composition.get('page') != name:
+            continue
+        ids = composition.get('visual_ids', [])
+        if not composition.get('id') or not ids or not set(ids).issubset({r['name'] for r in rows}):
+            emit('error', 'BUTTON_MAPPING', f'{name}: button_compositions needs id and existing visual_ids.'); continue
+        requirements.append((f"{name}/{composition['id']}/button-composition", ['icon_text_gap', 'group_centering', 'vertical_alignment', 'clipping'], 'Inspect the entire saved composite button, its visible gap, alignment and clipping.'))
+    for outcome_id, aspects, description in requirements:
+        outcomes.append(dict(id=outcome_id, outcome=description, saved_fingerprint=digest, aspects=aspects))
+        if not delivery:
+            continue
+        check = next((c for c in (acceptance or {}).get('checks', []) if c.get('id') == outcome_id), None)
+        if not check:
+            emit('error', 'MISSING_DESIGN_REVIEW', f'{outcome_id}: record a separate saved-render outcome.'); continue
+        if check.get('status') == 'passed':
+            if not text(check.get('viewport')) or not set(aspects).issubset(check.get('aspects_reviewed', [])) or not text(check.get('evidence')):
+                emit('error', 'INCOMPLETE_DESIGN_REVIEW', f'{outcome_id}: supply viewport, concrete rendered evidence and all aspects_reviewed.')
+            if outcome_id.endswith('/reference-fidelity'):
+                feature_ids = {f.get('id') for f in style.get('features', []) if isinstance(f, dict)}
+                if not feature_ids.issubset(check.get('features_reviewed', [])):
+                    emit('error', 'REFERENCE_FEATURE_REVIEW', f'{outcome_id}: review each inventoried feature, including departures.')
+            if outcome_id.endswith('/button-composition') and ('default' not in check.get('states_reviewed', []) or not text(check.get('state_scope'))):
+                emit('error', 'BUTTON_STATE_REVIEW', f'{outcome_id}: record default in states_reviewed and state_scope explaining reviewed or unavailable hover/focus states; do not interact without authorization.')
+            if check.get('reviewed_fingerprint') != digest:
+                emit('error', 'STALE_DESIGN_REVIEW', f'{outcome_id}: saved page/settings/theme changed or fingerprint absent; review the current saved render again.')
+        elif check.get('status') == 'unverified' and not text(check.get('note')):
+            emit('error', 'UNSCOPED_DESIGN_REVIEW', f'{outcome_id}: explain affected scope and why review is unavailable.')

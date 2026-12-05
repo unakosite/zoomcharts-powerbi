@@ -12,6 +12,8 @@ that stage without presenting alternatives. Quote or reference the actual instru
 
 ## Five-chart starting composition
 
+Apply [canvas, reference and control safeguards](design-safeguards.md) alongside the outcomes below. Canvas authorization is checked at proposal and saved-PBIR review. Saved reference fidelity, palette coverage and icon/text button composition have independent required outcome IDs and freshness checks; composition approval does not substitute for them.
+
 Start ordinary analytical pages with five complementary charts and compact
 supporting KPIs. Count charts, not tables, KPIs, controls or alternate states.
 Four needs a content/readability rationale; three needs an identified central

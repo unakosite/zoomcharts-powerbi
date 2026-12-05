@@ -1,6 +1,6 @@
 {
-  "width": 1280,
-  "height": 720,
+  "width": 1920,
+  "height": 1080,
   "reset": true,
   "pages": [
     {
@@ -36,10 +36,10 @@
             "all-actual-links",
             "category-colors"
           ],
-          "x": 32,
-          "y": 180,
-          "w": 1216,
-          "h": 496,
+          "x": 48,
+          "y": 270,
+          "w": 1824,
+          "h": 744,
           "nodes": [
             {
               "id": "A",

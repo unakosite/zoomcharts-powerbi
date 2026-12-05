@@ -4,6 +4,8 @@ Use for reference-led planning, authoring and review. Read current Microsoft car
 
 ## Separate the two contracts
 
+Before layout, create the feature-by-feature inventory and palette-role mapping in [design safeguards](design-safeguards.md#reference-inventory-before-layout). Include navigation orientation and icon use; record preserved, adapted and omitted features with reasons for departures. Carry the inventory into separate saved whole-page reference and palette outcomes, plus independent icon/text button composition outcomes. A matching theme or approved wireframe alone cannot close those reviews. Reference proportions never authorize changing the strict canvas size.
+
 Extract a compact **style contract**: surfaces/palette, typography, spacing, navigation and control composition, gradients/mark rounding, label treatment and KPI detail. Separately record the **analytical contract** from the user's decisions and data: page questions, measures, chart families, configurations and interactions. A screenshot does not settle that second contract. Explicit requests for the same charts/setup do, within the stated scope. Proactively offer useful configuration alternatives under exploration planning before the wireframe.
 
 Compare the approved structure and reference style at equal aspect ratio and whole-page scale. Preserve rich detail rather than matching only colors and rounded rectangles. Reuse the reference's arrangement where it serves the new content; do not copy irrelevant measures or page inventory. If a required detail cannot be implemented, resolve the specific limitation instead of silently substituting a basic component.
